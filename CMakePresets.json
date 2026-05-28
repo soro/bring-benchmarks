@@ -1,0 +1,27 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "clang-mold-release",
+      "displayName": "Clang + mold Release",
+      "binaryDir": "${sourceDir}/build/clang-mold-release",
+      "cacheVariables": {
+        "BRING_SOURCE_DIR": "${sourceDir}/../bring",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_EXE_LINKER_FLAGS": "-fuse-ld=mold"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-mold-release",
+      "configurePreset": "clang-mold-release"
+    }
+  ]
+}

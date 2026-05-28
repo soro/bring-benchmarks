@@ -1,0 +1,12 @@
+[submodule "contrib/benchmark"]
+	path = contrib/benchmark
+	url = https://github.com/google/benchmark.git
+	shallow = true
+[submodule "contrib/disruptor4cpp"]
+	path = contrib/disruptor4cpp
+	url = https://github.com/alexleemanfui/disruptor4cpp.git
+	shallow = true
+[submodule "contrib/folly"]
+	path = contrib/folly
+	url = https://github.com/facebook/folly.git
+	shallow = true
