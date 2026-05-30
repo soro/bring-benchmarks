@@ -56,20 +56,67 @@ struct TestData {
 };
 
 template <typename QueueType>
+concept FactoryWriterQueue =
+    requires(typename QueueType::Writer &writer, const TestData &value) {
+      typename QueueType::Instance;
+      QueueType::create();
+      writer.try_write(value);
+    };
+
+template <typename QueueType, bool = FactoryWriterQueue<QueueType>>
+class BenchmarkQueueOwner;
+
+template <typename QueueType> class BenchmarkQueueOwner<QueueType, true> {
+public:
+  BenchmarkQueueOwner() : instance_(QueueType::create()) {}
+
+  QueueType *get() const noexcept { return instance_.queue.get(); }
+
+  typename QueueType::Writer &writer() const noexcept {
+    return *instance_.writer;
+  }
+
+private:
+  typename QueueType::Instance instance_;
+};
+
+template <typename QueueType> class BenchmarkQueueOwner<QueueType, false> {
+public:
+  BenchmarkQueueOwner() : queue_(std::make_unique<QueueType>()) {}
+
+  QueueType *get() const noexcept { return queue_.get(); }
+
+  void reset() { queue_ = std::make_unique<QueueType>(); }
+
+private:
+  std::unique_ptr<QueueType> queue_;
+};
+
+template <typename QueueType>
 void BM_WriteOnlyThroughput(benchmark::State &state) {
   pin_thread(0);
-  auto buffer = std::make_unique<QueueType>();
+  BenchmarkQueueOwner<QueueType> owner;
   TestData test_data;
   test_data.sequence_number = 0;
 
-  for (auto _ : state) {
-    auto write_guard = buffer->allocate();
-    if (write_guard) {
-      write_guard->emplace(test_data);
+  if constexpr (FactoryWriterQueue<QueueType>) {
+    auto &writer = owner.writer();
+    for (auto _ : state) {
+      while (!writer.try_write(test_data)) {
+        benchmark_writer_wait();
+      }
       test_data.sequence_number++;
-    } else {
-      // Reset if full to continue benchmark
-      buffer = std::make_unique<QueueType>();
+    }
+  } else {
+    for (auto _ : state) {
+      auto write_guard = owner.get()->allocate();
+      if (write_guard) {
+        write_guard->emplace(test_data);
+        test_data.sequence_number++;
+      } else {
+        // Reset if full to continue benchmark
+        owner.reset();
+      }
     }
   }
   state.SetBytesProcessed(state.iterations() * sizeof(TestData));
@@ -79,12 +126,9 @@ template <typename QueueType>
 void BM_MultiReaderThroughput(benchmark::State &state) {
   pin_thread(0); // Pin writer to core 0
   const int num_readers = static_cast<int>(state.range(0));
-  auto buffer = std::make_unique<QueueType>();
+  BenchmarkQueueOwner<QueueType> owner;
 
-  std::vector<std::atomic<size_t>> received_counts(num_readers);
-  for (auto &count : received_counts) {
-    count.store(0, std::memory_order_relaxed);
-  }
+  std::vector<size_t> received_counts(num_readers);
 
   std::atomic<bool> start_benchmark(false);
   std::atomic<bool> stop_readers(false);
@@ -94,8 +138,8 @@ void BM_MultiReaderThroughput(benchmark::State &state) {
 
   std::vector<std::thread> readers;
   for (int reader_id = 0; reader_id < num_readers; ++reader_id) {
-    readers.emplace_back([&buffer, reader_id, &received_counts,
-                          &start_benchmark, &stop_readers, &sync_point]() {
+    readers.emplace_back([&owner, reader_id, &received_counts, &start_benchmark,
+                          &stop_readers, &sync_point]() {
       // Map readers to avoid Core 0 (Writer) and its sibling (Core 1).
       // Writer is on 0. Sibling is 1.
       // Available: 2..15.
@@ -109,7 +153,8 @@ void BM_MultiReaderThroughput(benchmark::State &state) {
       }
       pin_thread(core);
 
-      auto subscriber = buffer->subscribe();
+      auto subscriber = owner.get()->subscribe();
+      size_t local_received_count = 0;
 
       sync_point.arrive_and_wait(); // Ready
 
@@ -120,11 +165,13 @@ void BM_MultiReaderThroughput(benchmark::State &state) {
       while (!stop_readers.load(std::memory_order_acquire)) {
         auto *val = subscriber.poll();
         if (val) {
-          received_counts[reader_id].fetch_add(1, std::memory_order_relaxed);
+          ++local_received_count;
         } else {
           benchmark_reader_wait();
         }
       }
+
+      received_counts[reader_id] = local_received_count;
     });
   }
 
@@ -134,16 +181,26 @@ void BM_MultiReaderThroughput(benchmark::State &state) {
   TestData test_data;
   test_data.sequence_number = 0;
 
-  for (auto _ : state) {
-    while (true) {
-      auto write_guard = buffer->allocate();
-      if (write_guard) {
-        write_guard->emplace(test_data);
-        test_data.sequence_number++;
-        break;
-      } else {
-        // If full, spin.
+  if constexpr (FactoryWriterQueue<QueueType>) {
+    auto &writer = owner.writer();
+    for (auto _ : state) {
+      while (!writer.try_write(test_data)) {
         benchmark_writer_wait();
+      }
+      test_data.sequence_number++;
+    }
+  } else {
+    for (auto _ : state) {
+      while (true) {
+        auto write_guard = owner.get()->allocate();
+        if (write_guard) {
+          write_guard->emplace(test_data);
+          test_data.sequence_number++;
+          break;
+        } else {
+          // If full, spin.
+          benchmark_writer_wait();
+        }
       }
     }
   }
@@ -155,7 +212,7 @@ void BM_MultiReaderThroughput(benchmark::State &state) {
 
   size_t total_read = 0;
   for (const auto &count : received_counts) {
-    total_read += count.load(std::memory_order_relaxed);
+    total_read += count;
   }
 
   state.SetBytesProcessed(state.iterations() * sizeof(TestData));

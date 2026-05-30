@@ -10,3 +10,7 @@
 	path = contrib/folly
 	url = https://github.com/facebook/folly.git
 	shallow = true
+[submodule "contrib/bbq"]
+	path = contrib/bbq
+	url = https://github.com/likewise/BBQ.git
+	shallow = true

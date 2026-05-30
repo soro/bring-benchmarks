@@ -30,10 +30,7 @@ static void BM_OptimizedBuffer_MultiReader(benchmark::State &state) {
   const int num_readers = static_cast<int>(state.range(0));
   auto buffer = std::make_unique<BenchBuffer>();
 
-  std::vector<std::atomic<size_t>> received_counts(num_readers);
-  for (auto &count : received_counts) {
-    count.store(0, std::memory_order_relaxed);
-  }
+  std::vector<size_t> received_counts(num_readers);
 
   std::atomic<bool> start_benchmark(false);
   std::atomic<bool> stop_readers(false);
@@ -54,6 +51,7 @@ static void BM_OptimizedBuffer_MultiReader(benchmark::State &state) {
       pin_thread(core);
 
       auto subscriber = buffer->subscribe();
+      size_t local_received_count = 0;
 
       sync_point.arrive_and_wait(); // Ready
 
@@ -64,11 +62,13 @@ static void BM_OptimizedBuffer_MultiReader(benchmark::State &state) {
       while (!stop_readers.load(std::memory_order_acquire)) {
         auto res = subscriber.poll();
         if (res) {
-          received_counts[reader_id].fetch_add(1, std::memory_order_relaxed);
+          ++local_received_count;
         } else {
           benchmark_reader_wait();
         }
       }
+
+      received_counts[reader_id] = local_received_count;
     });
   }
 
@@ -98,7 +98,7 @@ static void BM_OptimizedBuffer_MultiReader(benchmark::State &state) {
 
   size_t total_read = 0;
   for (const auto &count : received_counts) {
-    total_read += count.load(std::memory_order_relaxed);
+    total_read += count;
   }
 
   state.SetBytesProcessed(state.iterations() * sizeof(TestData));

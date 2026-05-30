@@ -72,9 +72,7 @@ void BM_Disruptor_MultiReader(benchmark::State &state) {
     gating_sequences.push_back(seq.get());
   buffer->add_gating_sequences(gating_sequences);
 
-  std::vector<std::atomic<size_t>> received_counts(num_readers);
-  for (auto &count : received_counts)
-    count.store(0, std::memory_order_relaxed);
+  std::vector<size_t> received_counts(num_readers);
 
   std::atomic<bool> start_benchmark(false);
   std::atomic<bool> stop_readers(false);
@@ -96,6 +94,7 @@ void BM_Disruptor_MultiReader(benchmark::State &state) {
 
       int64_t next_sequence = 0;
       auto &my_sequence = *reader_sequences[i];
+      size_t local_received_count = 0;
 
       sync_point.arrive_and_wait();
 
@@ -111,7 +110,7 @@ void BM_Disruptor_MultiReader(benchmark::State &state) {
             while (next_sequence <= available_sequence) {
               const auto &data = (*buffer)[next_sequence];
               (void)data;
-              received_counts[i].fetch_add(1, std::memory_order_relaxed);
+              ++local_received_count;
               next_sequence++;
             }
             my_sequence.set(available_sequence);
@@ -120,6 +119,8 @@ void BM_Disruptor_MultiReader(benchmark::State &state) {
           // Ignore alerts
         }
       }
+
+      received_counts[i] = local_received_count;
     });
   }
 
@@ -144,7 +145,7 @@ void BM_Disruptor_MultiReader(benchmark::State &state) {
 
   size_t total_read = 0;
   for (const auto &c : received_counts)
-    total_read += c.load(std::memory_order_relaxed);
+    total_read += c;
 
   state.SetBytesProcessed(state.iterations() * sizeof(TestData));
   state.counters["ReadPerWriter"] =

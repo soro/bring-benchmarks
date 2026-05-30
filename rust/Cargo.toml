@@ -1,0 +1,14 @@
+[package]
+name = "bring-benchmarks-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "benchmark_spsc"
+path = "src/bin/benchmark_spsc.rs"
+
+[dependencies]
+bring = { path = "../../bring/rust/bring" }
+libc = "0.2"
+rtrb = "0.3.4"
