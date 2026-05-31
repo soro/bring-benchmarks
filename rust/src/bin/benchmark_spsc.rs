@@ -33,11 +33,12 @@ impl TestData {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct Config {
     items: usize,
     repetitions: usize,
     validate: bool,
+    benchmark: Option<String>,
 }
 
 struct RunResult {
@@ -67,8 +68,13 @@ fn main() {
     ];
 
     println!(
-        "items={} repetitions={} queue_size={} reader_segments={} validate={}",
-        config.items, config.repetitions, QUEUE_SIZE, READER_SEGMENTS, config.validate
+        "items={} repetitions={} queue_size={} reader_segments={} validate={} benchmark={}",
+        config.items,
+        config.repetitions,
+        QUEUE_SIZE,
+        READER_SEGMENTS,
+        config.validate,
+        config.benchmark.as_deref().unwrap_or("all")
     );
     println!();
     println!(
@@ -77,6 +83,14 @@ fn main() {
     );
 
     for (name, run) in benchmarks {
+        if config
+            .benchmark
+            .as_deref()
+            .is_some_and(|selected| selected != name)
+        {
+            continue;
+        }
+
         let mut best: Option<RunResult> = None;
         for rep in 0..config.repetitions {
             let result = run(config.items, config.validate);
@@ -123,6 +137,7 @@ fn parse_args() -> Config {
         items: DEFAULT_ITEMS,
         repetitions: DEFAULT_REPETITIONS,
         validate: false,
+        benchmark: None,
     };
 
     let mut args = std::env::args().skip(1);
@@ -136,6 +151,12 @@ fn parse_args() -> Config {
             }
             "--validate" => {
                 config.validate = true;
+            }
+            "--benchmark" => {
+                config.benchmark = Some(args.next().unwrap_or_else(|| {
+                    eprintln!("--benchmark requires a value");
+                    print_help_and_exit();
+                }));
             }
             "--help" | "-h" => {
                 print_help_and_exit();
@@ -171,7 +192,7 @@ fn parse_positive_usize(name: &str, value: Option<String>) -> usize {
 
 fn print_help_and_exit() -> ! {
     eprintln!(
-        "usage: benchmark_spsc [--items N] [--repetitions N] [--validate]\n\
+        "usage: benchmark_spsc [--items N] [--repetitions N] [--validate] [--benchmark NAME]\n\
          defaults: --items {DEFAULT_ITEMS} --repetitions {DEFAULT_REPETITIONS}"
     );
     std::process::exit(2);
