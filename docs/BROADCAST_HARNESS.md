@@ -2,7 +2,7 @@
 
 The broadcast executables use one runner in
 `cpp/comparisons/broadcast_harness.hpp`. The SPMC queue and optional
-Disruptor comparison run the workload described below. Git commit `93763ed`
+Disruptor comparison run the workload described below. Bring commit `93763ed`
 also contains the historical fixed-entry broadcast queue adapters used for
 earlier measurements. The Folly/BBQ/SPSC executable uses a different workload.
 
@@ -81,11 +81,16 @@ adapter across wraparound and a partial final segment. It needs three allowed
 logical CPUs for its threaded cases and skips those cases otherwise. It does not
 require Google Benchmark.
 
-Build the optional comparisons using the dependency configuration in the root
-README. These commands are examples for a later idle-machine session; CPU IDs
-must match the machine's topology and allowed mask:
+From the root of `bring-bench`, initialize the library and Google Benchmark,
+then build the timed and validation executables. For a Disruptor comparison,
+also initialize `contrib/disruptor4cpp` before configuring. Choose CPU IDs
+from the measurement machine's allowed affinity mask.
 
 ```sh
+git submodule update --init deps/bring contrib/benchmark
+cmake --preset clang-mold-release -DBRING_BUILD_COMPARISONS=ON -DBUILD_TESTING=OFF
+cmake --build --preset clang-mold-release --parallel --target benchmark_spmc_queue benchmark_spmc_queue_validate
+
 # Short correctness exercise: one round, several wraps, partial final segment.
 BRING_BENCH_CPUS=0,2 BRING_BENCH_MESSAGES=65539 \
   timeout 15s ./build/clang-mold-release/cpp/comparisons/benchmark_spmc_queue_validate \
@@ -119,17 +124,17 @@ The current SPMC cases hold publication blocks at eight entries and cover:
 The 32K/two-segment case has 16K conservative backlog capacity versus 12K for
 16K/four segments; it is a larger-headroom comparison, not an exact match.
 
-At commit `93763ed`, both historical fixed-entry queues used 16K entries,
-four reader segments, and eight-entry publication blocks. To build those
-targets, use `git worktree add --detach ../bring-archive 93763ed` and follow
-the build instructions in that checkout. Earlier runs used different block
-sizes and an older workload.
+At Bring commit `93763ed`, both historical fixed-entry queues used 16K entries,
+four reader segments, and eight-entry publication blocks. To build those targets,
+run `git -C deps/bring worktree add --detach /tmp/bring-archive 93763ed` from
+the benchmark root and follow the build instructions in the new worktree.
+Earlier runs used different block sizes and an older workload.
 
-The byte buffer retains its 2 MiB allocation and four segments. Record headers
+The legacy `benchmark_optimized_broadcast_buffer` uses a 2 MiB allocation and four segments. Record headers
 and padding make its capacity different from the fixed-entry rings. Its reader
 adapter checks record size and copies bytes into a properly aligned payload
-before consumption. Existing byte-buffer correctness defects remain; a repaired
-harness does not make the implementation safe.
+before consumption. This prototype has known segment-reuse defects. The selected
+SPMC byte buffers have their own [comparison driver](../cpp/buffers/spmc/spmc_byte_compare.cpp).
 
 The Disruptor adapter retains cached-availability batching: it publishes each
 reader's position after consuming the acquired available range. Readers poll its

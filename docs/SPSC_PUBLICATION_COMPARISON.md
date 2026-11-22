@@ -1,9 +1,10 @@
 # Evaluating two-position publication
 
-**Current measurement status:** the user reported concurrent OpenROAD circuit
-layout work during the initial runs. Those timings are retained as contended
-exploratory data, not evidence for ranking the designs. Further timed runs are
-deferred. See [assembly findings](SPSC_PUBLICATION_ASSEMBLY.md).
+OpenROAD layout ran concurrently with the October publication sweep. Use those
+timings only as exploratory data. The archived environment records the original
+source hashes, compiler and working tree. The commands below run the comparison
+against the Bring revision pinned by this benchmark checkout.
+[October measurements](results/2026-10-08-publication/README.md) · [Assembly findings](SPSC_PUBLICATION_ASSEMBLY.md)
 
 The comparison uses `bring::TwoTierSpscQueue` and the eight-bank
 `bring::BankedSpscQueue`. The runner calls them `dual` and `banked`. Older
@@ -25,7 +26,7 @@ immediately readable. Both fields are 64-byte aligned and occupy separate lines.
 |---|---|---|
 | C++ `spsc_codegen.cpp` | Stable entry points for individual queue paths | Standalone wrappers miss loop-level optimization and do not measure coherence. New matched banked/dual/single wrappers read one payload word. |
 | C++ `spsc_probe.cpp` | Complete transfers, all-word validation, optional checked affinity, same-thread instruction profiling | All-word validation and checksumming are timed; single/batch selection is inside the operation loop. Only one publication geometry and no independent client-work controls. |
-| Rust `benchmark_spsc.rs` | Several implementations, same-thread controls, complete draining, dependent reader work | Varies only reader work; retries use pause/compiler barriers; validation and black boxes change endpoint costs; fixed CPUs, nonfatal affinity errors, fixed ordering, and best-run summaries. Different storage/reclamation/API implementations prevent attributing differences to publication alone. |
+| Historical Rust `benchmark_spsc.rs` | Several implementations, same-thread controls, complete draining, dependent reader work | Varies only reader work; retries use pause/compiler barriers; validation and black boxes change endpoint costs; fixed CPUs, nonfatal affinity errors, fixed ordering, and best-run summaries. Different storage/reclamation/API implementations prevent attributing differences to publication alone. |
 | Historical C++ Google Benchmark comparisons | External queue/API comparisons | Per-iteration shared stop polling, pause-based retries, ignored affinity errors, fixed CPUs, and termination without guaranteed draining. Timed writer counts need not equal consumed items. Not a suitable publication-policy experiment. |
 
 Historical results are preserved. The new comparison is a separate executable;
@@ -34,9 +35,10 @@ those historical tables.
 
 ## Questions and staged series
 
-Use all three implementations: `single` is the existing banked implementation
-with one bank, `banked` has eight, and `dual` has two positions. The single-bank
-control helps distinguish any benefit from its added publication machinery.
+The `banked` implementation has eight banks and `dual` has two positions.
+The benchmark's `single` control instantiates the pinned Bring implementation
+with one bank to isolate the cost of selecting a bank. It uses a private C++
+type whose name and template arguments may change between Bring revisions.
 Compare banked and dual at each of B=4,8,16,64 before comparing each design's best
 choice. Metadata is respectively 64,512,128 bytes, excluding the common
 reclamation line and endpoint-private state. Storage is always N*sizeof(T).
@@ -104,10 +106,17 @@ not identify which line caused a stall.
 
 ## Running
 
+From the root of `bring-bench`, build the comparison and its assembly probes.
+
 ```sh
-cmake --preset clang-mold-release -DBRING_BUILD_BENCHMARKS=ON
-cmake --build --preset clang-mold-release --target spsc_compare spsc_compare_diagnostics spsc_codegen test_spsc_queue --parallel
-./build/clang-mold-release/cpp/tests/test_spsc_queue
+git submodule update --init deps/bring
+cmake --preset clang-mold-release -DBUILD_TESTING=OFF
+cmake --build --preset clang-mold-release --parallel --target spsc_compare spsc_compare_diagnostics spsc_codegen
+
+# Run the SPSC implementation tests from the same Bring revision.
+cmake -S deps/bring/cpp -B build/bring-tests -DBRING_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build/bring-tests --parallel --target test_spsc_queue
+ctest --test-dir build/bring-tests -R '^test_spsc_queue$' --output-on-failure
 
 # CPU numbers are examples: inspect topology/allowed affinity first.
 python3 cpp/queues/spsc/run_spsc_comparison.py --suite work \
@@ -116,7 +125,7 @@ python3 cpp/queues/spsc/run_spsc_comparison.py --suite work \
 
 # Separate correctness and retry diagnostics, including partial final batches.
 ./build/clang-mold-release/cpp/spsc_compare_diagnostics \
-  --implementation dual --block 64 --payload 256 --batch 64 \
+  --implementation dual --block 64 --payload 256 --batch 64 --burst 64 \
   --items 1000003 --writer-cpu 2 --reader-cpu 4
 ```
 

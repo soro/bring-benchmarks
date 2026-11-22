@@ -1,11 +1,10 @@
 # Publication and payload code generation
 
-The two-position candidate is ready for review, but there is **no timing-based
-recommendation to replace the banked queue**. The user reported concurrent
-OpenROAD layout work during the measurements. All collected timings are marked
-as contended exploratory data; further timed runs were stopped. The
-[benchmark review and planned series](SPSC_PUBLICATION_COMPARISON.md) and
-[raw measurement archive](results/2026-10-08-publication/README.md) are retained.
+This report records the October comparison of two-position and banked
+publication. OpenROAD layout ran concurrently, so the measurements could
+not establish a throughput ranking. The environment record includes the
+base Bring commit and local changes used for the experiment.
+[Benchmark design](SPSC_PUBLICATION_COMPARISON.md) · [Measurement archive](results/2026-10-08-publication/README.md) · [Recorded environment](results/2026-10-08-publication/work/environment.json)
 
 The results below concern generated code, not measured queue throughput.
 Toolchains: GCC 16.2.1 (20260819 Red Hat) and Clang 22.1.8, x86-64,
@@ -102,17 +101,20 @@ were already inlined, and a trivial move still copies the record's value.
 For the next timed series, compare existing-record copies and generated-in-place
 records separately, keeping the same API within each publication comparison.
 
-Reproduce one assembly case:
+To inspect the same probe against the Bring revision pinned by the current
+benchmark checkout, run the following from the root of `bring-bench`.
 
 ```sh
+git submodule update --init deps/bring
 g++ -std=c++23 -O3 -DNDEBUG -DBRING_PAYLOAD_CASE=4 \
   -Ideps/bring/cpp/include -S -masm=intel -fdump-tree-sra-details \
   cpp/queues/spsc/spsc_payload_codegen.cpp -o /tmp/payload-case4.s
 ```
 
 Repeat cases 0..5 and substitute `clang++` (omitting the GCC dump option).
-The [saved assembly](results/2026-10-08-publication/assembly) and command JSON
-contain every case. This is an assembly probe, not a runnable benchmark by itself.
+The October archive contains the [saved assembly](results/2026-10-08-publication/assembly)
+and [exact compiler invocations](results/2026-10-08-publication/assembly/payload-commands.json)
+for every case.
 
 ## Publication-only wrapper comparison
 
@@ -159,7 +161,7 @@ lines. The candidate currently tries coarse publication on every exhausted
 prefix; checking it only at selected block boundaries would be a separate
 reader-policy experiment.
 
-## Verification and scope
+## Verification of the October working tree
 
 - Production `spsc_queue.hpp` remains identical to commit `2ed31c7`.
 - The candidate's endpoint operation bodies match the baseline; publication

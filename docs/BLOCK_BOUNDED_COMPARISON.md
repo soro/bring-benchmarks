@@ -9,10 +9,15 @@ benchmark therefore compares it with the [two masked MPMC queues](https://github
 
 ## Building the comparison
 
+Run these commands from the root of `bring-bench`. The `contrib/bbq`
+submodule supplies the historical Folly benchmark's BBQ implementation.
+The comparison below builds Martin Georgiev's queue from a separate checkout.
+
 ```sh
+git submodule update --init deps/bring
 git clone https://github.com/martin-r-georgiev/block-bounded-queue.git ../block-bounded-queue
 git -C ../block-bounded-queue checkout 38a90ca258df3e924d803f284b4c0d6e944a201d
-cmake --preset clang-mold-release -DBRING_BUILD_BENCHMARKS=ON \
+cmake --preset clang-mold-release -DBUILD_TESTING=OFF \
   -DBRING_BLOCK_BOUNDED_QUEUE_SOURCE_DIR="$PWD/../block-bounded-queue"
 cmake --build --preset clang-mold-release --parallel --target \
   spsc_compare spsc_compare_diagnostics mpmc_compare mpmc_compare_diagnostics
@@ -118,7 +123,7 @@ via `-DBRING_DISRUPTOR_BOOST_INCLUDE_DIR=...`.
 ```sh
 git clone https://github.com/Abc-Arbitrage/Disruptor-cpp.git ../Disruptor-cpp
 git -C ../Disruptor-cpp checkout 7d5b3c232a2209a3b7cb1d879b50f8aac398ac19
-cmake --preset clang-mold-release -DBRING_BUILD_BENCHMARKS=ON \
+cmake --preset clang-mold-release -DBUILD_TESTING=OFF \
   -DBRING_BLOCK_BOUNDED_QUEUE_SOURCE_DIR="$PWD/../block-bounded-queue" \
   -DBRING_WORKER_POOL_DISRUPTOR_SOURCE_DIR="$PWD/../Disruptor-cpp"
 cmake --build --preset clang-mold-release --parallel --target mpmc_compare mpmc_compare_diagnostics
