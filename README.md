@@ -33,11 +33,35 @@ python3 cpp/buffers/spmc/run_spmc_byte_comparison.py --binary "$bench" --cpus 2,
 
 Use CPU numbers from different physical cores on the measurement machine.
 
+The SPSC comparisons include controls for two specific questions. The
+[`single` queue](cpp/queues/spsc/spsc_compare.cpp) fixes the bank count at one
+to measure the cost and benefit of rotating publication. The
+[`byte` and `byte-wide` buffers](cpp/buffers/spsc/spsc_byte_compare.cpp)
+select banks by byte offset to compare that policy with record-based banking.
+These cases instantiate implementation details from the pinned Bring headers.
+If those details change, the recorded pair of commits still builds the original
+experiment. Applications can use the public queue and buffer types independently.
+
 ## Rust
 
+The Rust SPSC driver compares the banked and two-tier Bring queues with `rtrb`
+using 64-byte records. It exercises copied and borrowed reads both across two
+pinned Linux threads and on one thread. Separate cases measure construction
+through `try_push_with` and `rtrb` publication in chunks of up to 64 records.
+Use `--consumer-work N` to give every reader the same number of dependent
+arithmetic iterations per record. `--validate` also checks the sequence and
+payload of every record in the timed loop.
+
 ```sh
-cargo run --locked --release -p bring-benchmarks-rust --bin benchmark_spsc -- --items 100000 --repetitions 1 --validate
+cargo run --locked --release -p bring-benchmarks-rust --bin benchmark_spsc -- --help
+python3 rust/run_spsc.py --output /tmp/bring-rust-spsc.json -- \
+  --writer-cpu 2 --reader-cpu 4 --items 100000 --repetitions 1 --validate
 ```
+
+The runner records every trial, the two Git revisions and dirty flags, source
+and binary hashes, compiler version and workload settings in the output JSON.
+Use `--bring-source /path/to/bring` before `--` for a local library override.
+Benchmark commit `ec319ee` retains the retired Rust controls and their library pin.
 
 ## Reproducing earlier experiments
 

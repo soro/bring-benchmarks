@@ -1,1443 +1,529 @@
+//! Compare the same 64-byte SPSC workload through the two Bring publishers and rtrb.
+
+use bring::queues::spsc::{BankedSpscQueue, TwoTierSpscQueue};
+use rtrb::RingBuffer;
 use std::hint::black_box;
-use std::mem::MaybeUninit;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Barrier};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Barrier, OnceLock};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use bring::queues::spsc::block_array::SpscQueue as BlockArraySpscQueue;
-use bring::queues::spsc::single_cursor::SpscQueue as SingleCursorSpscQueue;
-use bring::queues::spsc::two_tier::SpscQueue;
-use rtrb::RingBuffer;
+const CAPACITY: usize = 16_384;
+const SEGMENTS: usize = 4;
+const BLOCK: usize = 4;
+const CHUNK: usize = 64;
 
-const QUEUE_SIZE: usize = 16_384;
-const READER_SEGMENTS: usize = 4;
-const WRITE_BLOCK_SIZE: usize = 4;
-const CHUNK_BATCH: usize = 64;
-const DEFAULT_ITEMS: usize = 50_000_000;
-const DEFAULT_REPETITIONS: usize = 5;
-const WRITER_CORE: usize = 0;
-const READER_CORE: usize = 2;
-
-static CONSUMER_WORK: AtomicUsize = AtomicUsize::new(0);
-
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 #[repr(C)]
-struct TestData {
-    sequence_number: u64,
+struct Item {
+    sequence: u64,
     payload: [u64; 7],
 }
 
-impl TestData {
-    #[inline(always)]
-    fn new(sequence_number: u64) -> Self {
+impl Item {
+    fn new(seq: usize) -> Self {
+        let sequence = seq as u64;
         Self {
-            sequence_number,
-            payload: [sequence_number, 0, 0, 0, 0, 0, 0],
+            sequence,
+            payload: [sequence, 0, 0, 0, 0, 0, 0],
         }
     }
 }
 
-#[inline(always)]
-fn read_work(value: &TestData) -> u64 {
-    value.sequence_number.wrapping_add(value.payload[0])
-}
-
-#[inline(always)]
-fn expected_work(sequence_number: u64) -> u64 {
-    sequence_number.wrapping_add(sequence_number)
-}
-
-#[inline(always)]
-fn reader_work(value: &TestData, consumer_work: usize) -> u64 {
-    let checksum = read_work(value);
-    if consumer_work != 0 {
-        consumer_delay(checksum, consumer_work);
-    }
-    checksum
-}
-
-#[inline(always)]
-fn consumer_delay(mut state: u64, iterations: usize) {
-    if iterations == 0 {
-        return;
-    }
-
-    for _ in 0..iterations {
-        state = state
-            .wrapping_mul(0x9E37_79B9_7F4A_7C15)
-            .rotate_left(17)
-            .wrapping_add(0xD1B5_4A32_D192_ED03);
-    }
-    black_box(state);
-}
-
-#[inline(always)]
-fn configured_consumer_work() -> usize {
-    CONSUMER_WORK.load(Ordering::Relaxed)
-}
-
-#[derive(Clone)]
 struct Config {
     items: usize,
     repetitions: usize,
     consumer_work: usize,
     validate: bool,
-    benchmark: Option<String>,
+    filter: Option<String>,
+    writer_cpu: usize,
+    reader_cpu: usize,
 }
 
-struct RunResult {
-    elapsed: Duration,
-    reader_checksum: u64,
-    writer_checksum: u64,
-}
-
-impl RunResult {
-    fn ns_per_item(&self, items: usize) -> f64 {
-        self.elapsed.as_nanos() as f64 / items as f64
-    }
-
-    fn million_items_per_second(&self, items: usize) -> f64 {
-        items as f64 / self.elapsed.as_secs_f64() / 1_000_000.0
-    }
-}
-
-fn main() {
-    let config = parse_args();
-    CONSUMER_WORK.store(config.consumer_work, Ordering::Relaxed);
-    let benchmarks: [(&str, fn(usize, bool) -> RunResult); 18] = [
-        ("bring_allocate_view", run_bring_allocate_view),
-        ("bring_copy", run_bring_copy),
-        ("bring_write_view", run_bring_write_view),
-        ("bring_block_array_copy", run_bring_block_array_copy),
-        (
-            "bring_block_array_write_view",
-            run_bring_block_array_write_view,
-        ),
-        ("bring_single_cursor_copy", run_bring_single_cursor_copy),
-        (
-            "bring_single_cursor_write_view",
-            run_bring_single_cursor_write_view,
-        ),
-        ("rtrb_push_pop", run_rtrb_push_pop),
-        ("rtrb_chunk_view", run_rtrb_chunk_view),
-        ("rtrb_chunk_view_64", run_rtrb_chunk_view_64),
-        ("bring_logic_copy", run_bring_logic_copy),
-        ("bring_logic_write_view", run_bring_logic_write_view),
-        (
-            "bring_block_array_logic_copy",
-            run_bring_block_array_logic_copy,
-        ),
-        (
-            "bring_block_array_logic_write_view",
-            run_bring_block_array_logic_write_view,
-        ),
-        (
-            "bring_single_cursor_logic_copy",
-            run_bring_single_cursor_logic_copy,
-        ),
-        (
-            "bring_single_cursor_logic_write_view",
-            run_bring_single_cursor_logic_write_view,
-        ),
-        ("rtrb_logic_push_pop", run_rtrb_logic_push_pop),
-        ("rtrb_logic_chunk_view", run_rtrb_logic_chunk_view),
-    ];
-
-    println!(
-        "items={} repetitions={} queue_size={} reader_segments={} write_block_size={} consumer_work={} validate={} benchmark={}",
-        config.items,
-        config.repetitions,
-        QUEUE_SIZE,
-        READER_SEGMENTS,
-        WRITE_BLOCK_SIZE,
-        config.consumer_work,
-        config.validate,
-        config.benchmark.as_deref().unwrap_or("all")
-    );
-    println!();
-    println!(
-        "{:<36} {:>4} {:>12} {:>12} {:>12} {:>18}",
-        "benchmark", "run", "ms", "M items/s", "ns/item", "checksum"
-    );
-
-    for (name, run) in benchmarks {
-        if config
-            .benchmark
-            .as_deref()
-            .is_some_and(|selected| selected != name)
-        {
-            continue;
-        }
-
-        let mut best: Option<RunResult> = None;
-        for rep in 0..config.repetitions {
-            let result = run(config.items, config.validate);
-            println!(
-                "{:<36} {:>4} {:>12.3} {:>12.3} {:>12.3} {:>18}",
-                name,
-                rep + 1,
-                result.elapsed.as_secs_f64() * 1_000.0,
-                result.million_items_per_second(config.items),
-                result.ns_per_item(config.items),
-                result.reader_checksum,
-            );
-
-            if config.validate && result.reader_checksum != result.writer_checksum {
-                panic!(
-                    "{name} checksum mismatch: reader={} writer={}",
-                    result.reader_checksum, result.writer_checksum
-                );
-            }
-
-            if best
-                .as_ref()
-                .is_none_or(|current| result.elapsed < current.elapsed)
-            {
-                best = Some(result);
-            }
-        }
-
-        let best = best.expect("at least one repetition");
-        println!(
-            "{:<36} {:>4} {:>12.3} {:>12.3} {:>12.3} {:>18}",
-            format!("{name}_best"),
-            "",
-            best.elapsed.as_secs_f64() * 1_000.0,
-            best.million_items_per_second(config.items),
-            best.ns_per_item(config.items),
-            best.reader_checksum,
-        );
-    }
-}
-
-fn parse_args() -> Config {
-    let mut config = Config {
-        items: DEFAULT_ITEMS,
-        repetitions: DEFAULT_REPETITIONS,
+fn arguments() -> Result<Config, String> {
+    let mut c = Config {
+        items: 50_000_000,
+        repetitions: 5,
         consumer_work: 0,
         validate: false,
-        benchmark: None,
+        filter: None,
+        writer_cpu: 0,
+        reader_cpu: 2,
     };
-
     let mut args = std::env::args().skip(1);
-    while let Some(arg) = args.next() {
-        match arg.as_str() {
-            "--items" => {
-                config.items = parse_positive_usize("--items", args.next());
-            }
-            "--repetitions" => {
-                config.repetitions = parse_positive_usize("--repetitions", args.next());
-            }
-            "--consumer-work" => {
-                config.consumer_work = parse_usize("--consumer-work", args.next());
-            }
-            "--validate" => {
-                config.validate = true;
-            }
-            "--benchmark" => {
-                config.benchmark = Some(args.next().unwrap_or_else(|| {
-                    eprintln!("--benchmark requires a value");
-                    print_help_and_exit();
-                }));
-            }
+    while let Some(key) = args.next() {
+        match key.as_str() {
             "--help" | "-h" => {
-                print_help_and_exit();
-            }
-            _ => {
-                eprintln!("unknown argument: {arg}");
-                print_help_and_exit();
-            }
-        }
-    }
-
-    config
-}
-
-fn parse_positive_usize(name: &str, value: Option<String>) -> usize {
-    let value = value.unwrap_or_else(|| {
-        eprintln!("{name} requires a value");
-        print_help_and_exit();
-    });
-
-    let parsed = value.parse::<usize>().unwrap_or_else(|error| {
-        eprintln!("invalid {name} value {value:?}: {error}");
-        print_help_and_exit();
-    });
-
-    if parsed == 0 {
-        eprintln!("{name} must be greater than zero");
-        print_help_and_exit();
-    }
-
-    parsed
-}
-
-fn parse_usize(name: &str, value: Option<String>) -> usize {
-    let value = value.unwrap_or_else(|| {
-        eprintln!("{name} requires a value");
-        print_help_and_exit();
-    });
-
-    value.parse::<usize>().unwrap_or_else(|error| {
-        eprintln!("invalid {name} value {value:?}: {error}");
-        print_help_and_exit();
-    })
-}
-
-fn print_help_and_exit() -> ! {
-    eprintln!(
-        "usage: benchmark_spsc [--items N] [--repetitions N] [--consumer-work N] [--validate] [--benchmark NAME]\n\
-         defaults: --items {DEFAULT_ITEMS} --repetitions {DEFAULT_REPETITIONS}"
-    );
-    std::process::exit(2);
-}
-
-fn run_bring_allocate_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            loop {
-                if let Some(slot) = writer.try_allocate() {
-                    slot.write(value);
-                    break;
-                }
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(&value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let view = loop {
-                if let Some(view) = reader.poll_view() {
-                    break view;
-                }
-                benchmark_pause();
-            };
-            let value = &*view;
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_allocate_view sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
+                println!(
+                    "benchmark_spsc [--items N] [--repetitions N] [--consumer-work N] [--validate] [--benchmark NAME] [--writer-cpu N] [--reader-cpu N]"
                 );
+                println!("Available cases:");
+                for case in cases() {
+                    println!("  {}", case.name);
+                }
+                std::process::exit(0);
             }
-
-            checksum = checksum.wrapping_add(reader_work(value, consumer_work));
-            black_box(value);
+            "--validate" => c.validate = true,
+            "--benchmark" => c.filter = Some(args.next().ok_or("missing benchmark name")?),
+            "--items" | "--repetitions" | "--consumer-work" | "--writer-cpu" | "--reader-cpu" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| format!("missing value for {key}"))?
+                    .parse::<usize>()
+                    .map_err(|_| format!("invalid nonnegative integer for {key}"))?;
+                match key.as_str() {
+                    "--items" => c.items = value,
+                    "--repetitions" => c.repetitions = value,
+                    "--consumer-work" => c.consumer_work = value,
+                    "--writer-cpu" => c.writer_cpu = value,
+                    _ => c.reader_cpu = value,
+                }
+            }
+            _ => return Err(format!("unknown argument {key}")),
         }
-        checksum
-    });
+    }
+    if c.items == 0 || c.repetitions == 0 {
+        return Err("items and repetitions must be positive".into());
+    }
+    if c.writer_cpu == c.reader_cpu {
+        return Err("select distinct CPUs for the writer and reader".into());
+    }
+    if let Some(name) = &c.filter
+        && !cases().iter().any(|case| case.name == name)
+    {
+        return Err(format!(
+            "unknown benchmark {name}; use --help to list the cases"
+        ));
+    }
+    Ok(c)
+}
 
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
+#[derive(Default)]
+struct Observations {
+    checksum: u64,
+    corrupt: bool,
+}
 
-    let writer_checksum = writer_thread.join().expect("bring writer thread panicked");
-    let reader_checksum = reader_thread.join().expect("bring reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
+impl Observations {
+    #[inline]
+    fn read(&mut self, item: &Item, expected: usize, c: &Config) {
+        if c.validate {
+            self.corrupt |= *item != Item::new(expected);
+        }
+        let sum = item.sequence.wrapping_add(item.payload[0]);
+        self.checksum = self.checksum.wrapping_add(sum);
+        if c.consumer_work > 0 {
+            let mut state = sum;
+            for _ in 0..c.consumer_work {
+                state = state
+                    .wrapping_mul(0x9E37_79B9_7F4A_7C15)
+                    .rotate_left(17)
+                    .wrapping_add(0xD1B5_4A32_D192_ED03);
+            }
+            black_box(state);
+        }
     }
 }
 
-fn run_bring_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let value = loop {
-                if let Some(value) = reader.poll() {
-                    break value;
-                }
-                benchmark_pause();
-            };
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_copy sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(&value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring copy writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring copy reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
+struct ResultRow {
+    elapsed: Duration,
+    reads: Observations,
+    written: u64,
 }
 
-fn run_bring_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let view = loop {
-                if let Some(view) = reader.poll_view() {
-                    break view;
-                }
-                benchmark_pause();
-            };
-            let value = &*view;
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_write_view sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring write view writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring write view reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
+#[derive(Clone, Copy)]
+enum Mode {
+    Threaded,
+    SameThread,
 }
 
-fn run_bring_block_array_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        BlockArraySpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let value = loop {
-                if let Some(value) = reader.poll() {
-                    break value;
-                }
-                benchmark_pause();
-            };
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_block_array_copy sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(&value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring block array copy writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring block array copy reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
+#[derive(Clone, Copy)]
+enum Access {
+    Copy,
+    Borrow,
+    Construct,
 }
 
-fn run_bring_block_array_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        BlockArraySpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let view = loop {
-                if let Some(view) = reader.poll_view() {
-                    break view;
-                }
-                benchmark_pause();
-            };
-            let value = &*view;
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_block_array_write_view sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring block array write view writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring block array write view reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
+#[derive(Clone, Copy)]
+enum Queue {
+    Banked,
+    TwoTier,
+    Rtrb,
 }
 
-fn run_bring_single_cursor_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SingleCursorSpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let value = loop {
-                if let Some(value) = reader.poll() {
-                    break value;
-                }
-                benchmark_pause();
-            };
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_single_cursor_copy sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(&value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring single cursor copy writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring single cursor copy reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn run_bring_single_cursor_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SingleCursorSpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let view = loop {
-                if let Some(view) = reader.poll_view() {
-                    break view;
-                }
-                benchmark_pause();
-            };
-            let value = &*view;
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "bring_single_cursor_write_view sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("bring single cursor write view writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("bring single cursor write view reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn run_bring_logic_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_copy(items, validate, "bring_logic_copy", |value| {
-        while !writer.try_write(value) {
-            benchmark_pause();
-        }
-        loop {
-            if let Some(value) = reader.poll() {
-                break value;
-            }
-            benchmark_pause();
-        }
-    })
-}
-
-fn run_bring_logic_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_view(items, validate, "bring_logic_write_view", |value| {
-        while !writer.try_write(value) {
-            benchmark_pause();
-        }
-        loop {
-            if let Some(view) = reader.poll_view() {
-                let checksum = read_work(&view);
-                let sequence_number = view.sequence_number;
-                black_box(&*view);
-                break (sequence_number, checksum);
-            }
-            benchmark_pause();
-        }
-    })
-}
-
-fn run_bring_block_array_logic_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        BlockArraySpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_copy(items, validate, "bring_block_array_logic_copy", |value| {
-        while !writer.try_write(value) {
-            benchmark_pause();
-        }
-        loop {
-            if let Some(value) = reader.poll() {
-                break value;
-            }
-            benchmark_pause();
-        }
-    })
-}
-
-fn run_bring_block_array_logic_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        BlockArraySpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS, WRITE_BLOCK_SIZE>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_view(
-        items,
-        validate,
-        "bring_block_array_logic_write_view",
-        |value| {
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            loop {
-                if let Some(view) = reader.poll_view() {
-                    let checksum = read_work(&view);
-                    let sequence_number = view.sequence_number;
-                    black_box(&*view);
-                    break (sequence_number, checksum);
-                }
-                benchmark_pause();
-            }
-        },
-    )
-}
-
-fn run_bring_single_cursor_logic_copy(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SingleCursorSpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_copy(items, validate, "bring_single_cursor_logic_copy", |value| {
-        while !writer.try_write(value) {
-            benchmark_pause();
-        }
-        loop {
-            if let Some(value) = reader.poll() {
-                break value;
-            }
-            benchmark_pause();
-        }
-    })
-}
-
-fn run_bring_single_cursor_logic_write_view(items: usize, validate: bool) -> RunResult {
-    let endpoints =
-        SingleCursorSpscQueue::<TestData, QUEUE_SIZE, READER_SEGMENTS>::create_endpoints();
-    let mut writer = endpoints.writer;
-    let mut reader = endpoints.reader;
-
-    run_same_thread_view(
-        items,
-        validate,
-        "bring_single_cursor_logic_write_view",
-        |value| {
-            while !writer.try_write(value) {
-                benchmark_pause();
-            }
-            loop {
-                if let Some(view) = reader.poll_view() {
-                    let checksum = read_work(&view);
-                    let sequence_number = view.sequence_number;
-                    black_box(&*view);
-                    break (sequence_number, checksum);
-                }
-                benchmark_pause();
-            }
-        },
-    )
-}
-
-fn run_rtrb_logic_push_pop(items: usize, validate: bool) -> RunResult {
-    let (mut producer, mut consumer) = RingBuffer::<TestData>::new(QUEUE_SIZE);
-
-    run_same_thread_copy(items, validate, "rtrb_logic_push_pop", |value| {
-        while producer.push(value).is_err() {
-            benchmark_pause();
-        }
-        loop {
-            if let Ok(value) = consumer.pop() {
-                break value;
-            }
-            benchmark_pause();
-        }
-    })
-}
-
-fn run_rtrb_logic_chunk_view(items: usize, validate: bool) -> RunResult {
-    let (mut producer, mut consumer) = RingBuffer::<TestData>::new(QUEUE_SIZE);
-
-    run_same_thread_view(items, validate, "rtrb_logic_chunk_view", |value| {
-        loop {
-            match producer.write_chunk_uninit(1) {
-                Ok(mut chunk) => {
-                    let (first, second) = chunk.as_mut_slices();
-                    first_available_uninit(first, second).write(value);
-                    // SAFETY: exactly one requested slot was initialized.
-                    unsafe { chunk.commit_all() };
-                    break;
-                }
-                Err(_) => benchmark_pause(),
-            }
-        }
-
-        loop {
-            match consumer.read_chunk(1) {
-                Ok(chunk) => {
-                    let (first, second) = chunk.as_slices();
-                    let value = first_available(first, second);
-                    let checksum = read_work(value);
-                    let sequence_number = value.sequence_number;
-                    black_box(value);
-                    chunk.commit_all();
-                    break (sequence_number, checksum);
-                }
-                Err(_) => benchmark_pause(),
-            }
-        }
-    })
-}
-
-fn run_rtrb_push_pop(items: usize, validate: bool) -> RunResult {
-    let (mut producer, mut consumer) = RingBuffer::<TestData>::new(QUEUE_SIZE);
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            while producer.push(value).is_err() {
-                benchmark_pause();
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            let value = loop {
-                if let Ok(value) = consumer.pop() {
-                    break value;
-                }
-                benchmark_pause();
-            };
-
-            if validate && value.sequence_number != expected as u64 {
-                panic!(
-                    "rtrb_push_pop sequence mismatch: got {}, expected {}",
-                    value.sequence_number, expected
-                );
-            }
-
-            checksum = checksum.wrapping_add(reader_work(&value, consumer_work));
-            black_box(value);
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread.join().expect("rtrb writer thread panicked");
-    let reader_checksum = reader_thread.join().expect("rtrb reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn run_rtrb_chunk_view(items: usize, validate: bool) -> RunResult {
-    let (mut producer, mut consumer) = RingBuffer::<TestData>::new(QUEUE_SIZE);
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        for seq in 0..items {
-            let value = TestData::new(seq as u64);
-            loop {
-                match producer.write_chunk_uninit(1) {
-                    Ok(mut chunk) => {
-                        let (first, second) = chunk.as_mut_slices();
-                        first_available_uninit(first, second).write(value);
-                        // SAFETY: exactly one requested slot was initialized.
-                        unsafe { chunk.commit_all() };
-                        break;
-                    }
-                    Err(_) => benchmark_pause(),
-                }
-            }
-            checksum = checksum.wrapping_add(expected_work(seq as u64));
-            black_box(&value);
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        for expected in 0..items {
-            loop {
-                match consumer.read_chunk(1) {
-                    Ok(chunk) => {
-                        let (first, second) = chunk.as_slices();
-                        let value = first_available(first, second);
-
-                        if validate && value.sequence_number != expected as u64 {
-                            panic!(
-                                "rtrb_chunk_view sequence mismatch: got {}, expected {}",
-                                value.sequence_number, expected
-                            );
-                        }
-
-                        let read_checksum = read_work(value);
-                        black_box(value);
-                        chunk.commit_all();
-                        consumer_delay(read_checksum, consumer_work);
-                        checksum = checksum.wrapping_add(read_checksum);
-                        break;
-                    }
-                    Err(_) => benchmark_pause(),
-                }
-            }
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("rtrb chunk writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("rtrb chunk reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn run_rtrb_chunk_view_64(items: usize, validate: bool) -> RunResult {
-    let (mut producer, mut consumer) = RingBuffer::<TestData>::new(QUEUE_SIZE);
-
-    let start = Arc::new(AtomicBool::new(false));
-    let ready = Arc::new(Barrier::new(3));
-
-    let writer_start = start.clone();
-    let writer_ready = ready.clone();
-    let writer_thread = thread::spawn(move || {
-        pin_thread(WRITER_CORE);
-        writer_ready.wait();
-        wait_for_start(&writer_start);
-
-        let mut checksum = 0_u64;
-        let mut seq = 0_usize;
-        while seq < items {
-            let n = (items - seq).min(CHUNK_BATCH);
-            loop {
-                match producer.write_chunk_uninit(n) {
-                    Ok(mut chunk) => {
-                        let (first, second) = chunk.as_mut_slices();
-                        for slot in first {
-                            let value = TestData::new(seq as u64);
-                            slot.write(value);
-                            checksum = checksum.wrapping_add(expected_work(seq as u64));
-                            black_box(&value);
-                            seq += 1;
-                        }
-                        for slot in second {
-                            let value = TestData::new(seq as u64);
-                            slot.write(value);
-                            checksum = checksum.wrapping_add(expected_work(seq as u64));
-                            black_box(&value);
-                            seq += 1;
-                        }
-                        // SAFETY: all requested chunk slots were initialized.
-                        unsafe { chunk.commit_all() };
-                        break;
-                    }
-                    Err(_) => benchmark_pause(),
-                }
-            }
-        }
-        checksum
-    });
-
-    let reader_start = start.clone();
-    let reader_ready = ready.clone();
-    let reader_thread = thread::spawn(move || {
-        pin_thread(READER_CORE);
-        reader_ready.wait();
-        wait_for_start(&reader_start);
-
-        let consumer_work = configured_consumer_work();
-        let mut checksum = 0_u64;
-        let mut expected = 0_usize;
-        while expected < items {
-            let n = (items - expected).min(CHUNK_BATCH);
-            loop {
-                match consumer.read_chunk(n) {
-                    Ok(chunk) => {
-                        {
-                            let (first, second) = chunk.as_slices();
-                            for value in first {
-                                if validate && value.sequence_number != expected as u64 {
-                                    panic!(
-                                        "rtrb_chunk_view_64 sequence mismatch: got {}, expected {}",
-                                        value.sequence_number, expected
-                                    );
-                                }
-
-                                let read_checksum = read_work(value);
-                                black_box(value);
-                                checksum = checksum.wrapping_add(read_checksum);
-                                consumer_delay(read_checksum, consumer_work);
-                                expected += 1;
-                            }
-                            for value in second {
-                                if validate && value.sequence_number != expected as u64 {
-                                    panic!(
-                                        "rtrb_chunk_view_64 sequence mismatch: got {}, expected {}",
-                                        value.sequence_number, expected
-                                    );
-                                }
-
-                                let read_checksum = read_work(value);
-                                black_box(value);
-                                checksum = checksum.wrapping_add(read_checksum);
-                                consumer_delay(read_checksum, consumer_work);
-                                expected += 1;
-                            }
-                        }
-                        chunk.commit_all();
-                        break;
-                    }
-                    Err(_) => benchmark_pause(),
-                }
-            }
-        }
-        checksum
-    });
-
-    ready.wait();
-    let started = Instant::now();
-    start.store(true, Ordering::Release);
-
-    let writer_checksum = writer_thread
-        .join()
-        .expect("rtrb chunk 64 writer thread panicked");
-    let reader_checksum = reader_thread
-        .join()
-        .expect("rtrb chunk 64 reader thread panicked");
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn run_same_thread_copy<F>(
-    items: usize,
-    validate: bool,
+struct Case {
     name: &'static str,
-    mut transfer: F,
-) -> RunResult
-where
-    F: FnMut(TestData) -> TestData,
-{
-    pin_thread(WRITER_CORE);
-
-    let consumer_work = configured_consumer_work();
-    let mut writer_checksum = 0_u64;
-    let mut reader_checksum = 0_u64;
-    let started = Instant::now();
-
-    for seq in 0..items {
-        let sequence_number = seq as u64;
-        let value = black_box(TestData::new(sequence_number));
-        let value = transfer(value);
-
-        if validate && value.sequence_number != sequence_number {
-            panic!(
-                "{name} sequence mismatch: got {}, expected {}",
-                value.sequence_number, seq
-            );
-        }
-
-        writer_checksum = writer_checksum.wrapping_add(expected_work(sequence_number));
-        reader_checksum = reader_checksum.wrapping_add(reader_work(&value, consumer_work));
-        black_box(value);
-    }
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
+    queue: Queue,
+    mode: Mode,
+    access: Access,
+    chunk: usize,
 }
 
-fn run_same_thread_view<F>(
-    items: usize,
-    validate: bool,
-    name: &'static str,
-    mut transfer: F,
-) -> RunResult
-where
-    F: FnMut(TestData) -> (u64, u64),
-{
-    pin_thread(WRITER_CORE);
-
-    let consumer_work = configured_consumer_work();
-    let mut writer_checksum = 0_u64;
-    let mut reader_checksum = 0_u64;
-    let started = Instant::now();
-
-    for seq in 0..items {
-        let sequence_number = seq as u64;
-        let value = black_box(TestData::new(sequence_number));
-        let (read_sequence_number, read_checksum) = transfer(value);
-
-        if validate && read_sequence_number != sequence_number {
-            panic!(
-                "{name} sequence mismatch: got {}, expected {}",
-                read_sequence_number, seq
-            );
-        }
-
-        writer_checksum = writer_checksum.wrapping_add(expected_work(sequence_number));
-        reader_checksum = reader_checksum.wrapping_add(read_checksum);
-        consumer_delay(read_checksum, consumer_work);
-        black_box(read_checksum);
-    }
-
-    RunResult {
-        elapsed: started.elapsed(),
-        reader_checksum,
-        writer_checksum,
-    }
-}
-
-fn first_available_uninit<'a>(
-    first: &'a mut [MaybeUninit<TestData>],
-    second: &'a mut [MaybeUninit<TestData>],
-) -> &'a mut MaybeUninit<TestData> {
-    first.first_mut().unwrap_or_else(|| {
-        second
-            .first_mut()
-            .expect("single-slot chunk must contain one slot")
+fn cases() -> Vec<Case> {
+    use Access::{Borrow, Construct, Copy};
+    use Mode::{SameThread, Threaded};
+    use Queue::{Banked, Rtrb, TwoTier};
+    [
+        ("bring_banked_copy", Banked, Threaded, Copy, 1),
+        ("bring_banked_write_view", Banked, Threaded, Borrow, 1),
+        (
+            "bring_banked_construct_view",
+            Banked,
+            Threaded,
+            Construct,
+            1,
+        ),
+        ("bring_two_tier_copy", TwoTier, Threaded, Copy, 1),
+        ("bring_two_tier_write_view", TwoTier, Threaded, Borrow, 1),
+        (
+            "bring_two_tier_construct_view",
+            TwoTier,
+            Threaded,
+            Construct,
+            1,
+        ),
+        ("rtrb_push_pop", Rtrb, Threaded, Copy, 1),
+        ("rtrb_chunk_view", Rtrb, Threaded, Borrow, 1),
+        ("rtrb_chunk_view_64", Rtrb, Threaded, Borrow, CHUNK),
+        ("bring_banked_logic_copy", Banked, SameThread, Copy, 1),
+        (
+            "bring_banked_logic_write_view",
+            Banked,
+            SameThread,
+            Borrow,
+            1,
+        ),
+        ("bring_two_tier_logic_copy", TwoTier, SameThread, Copy, 1),
+        (
+            "bring_two_tier_logic_write_view",
+            TwoTier,
+            SameThread,
+            Borrow,
+            1,
+        ),
+        ("rtrb_logic_push_pop", Rtrb, SameThread, Copy, 1),
+        ("rtrb_logic_chunk_view", Rtrb, SameThread, Borrow, 1),
+    ]
+    .into_iter()
+    .map(|(name, queue, mode, access, chunk)| Case {
+        name,
+        queue,
+        mode,
+        access,
+        chunk,
     })
+    .collect()
 }
 
-fn first_available<'a>(first: &'a [TestData], second: &'a [TestData]) -> &'a TestData {
-    first.first().unwrap_or_else(|| {
-        second
-            .first()
-            .expect("single-slot chunk must contain one slot")
+// The worker threads report affinity errors before the shared start. Both workers
+// leave the barrier even if pinning fails, so a rejected configuration cannot hang.
+fn threaded(
+    c: &Config,
+    produce: impl FnOnce() -> u64 + Send,
+    consume: impl FnOnce() -> Observations + Send,
+) -> Result<ResultRow, String> {
+    let ready = Barrier::new(3);
+    let start = AtomicBool::new(false);
+    let failure = OnceLock::new();
+    let prepare = |cpu| {
+        if let Err(error) = pin_thread(cpu) {
+            let _ = failure.set(error);
+        }
+        ready.wait();
+        while !start.load(Ordering::Acquire) {
+            std::hint::spin_loop();
+        }
+        failure.get().is_none()
+    };
+    thread::scope(|scope| {
+        let writer = scope.spawn(|| if prepare(c.writer_cpu) { produce() } else { 0 });
+        let reader = scope.spawn(|| {
+            if prepare(c.reader_cpu) {
+                consume()
+            } else {
+                Observations::default()
+            }
+        });
+        ready.wait();
+        let now = Instant::now();
+        start.store(true, Ordering::Release);
+        let written = writer.join().expect("writer thread panicked");
+        let reads = reader.join().expect("reader thread panicked");
+        if let Some(err) = failure.get() {
+            return Err(err.clone());
+        }
+        Ok(ResultRow {
+            elapsed: now.elapsed(),
+            reads,
+            written,
+        })
     })
-}
-
-#[inline(always)]
-fn wait_for_start(start: &AtomicBool) {
-    while !start.load(Ordering::Acquire) {
-        benchmark_pause();
-    }
-}
-
-#[inline(always)]
-fn benchmark_pause() {
-    // No `nomem` option: the asm acts as a compiler memory clobber, matching
-    // the C++ benchmark pause loops.
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    unsafe {
-        core::arch::asm!("pause", options(nostack, preserves_flags));
-    }
-
-    #[cfg(any(target_arch = "arm", target_arch = "aarch64"))]
-    unsafe {
-        core::arch::asm!("yield", options(nostack, preserves_flags));
-    }
-
-    #[cfg(not(any(
-        target_arch = "x86",
-        target_arch = "x86_64",
-        target_arch = "arm",
-        target_arch = "aarch64"
-    )))]
-    std::sync::atomic::compiler_fence(Ordering::SeqCst);
 }
 
 #[cfg(target_os = "linux")]
-fn pin_thread(core_id: usize) {
-    unsafe {
-        let mut cpuset: libc::cpu_set_t = std::mem::zeroed();
-        libc::CPU_ZERO(&mut cpuset);
-        libc::CPU_SET(core_id, &mut cpuset);
-        let result = libc::pthread_setaffinity_np(
-            libc::pthread_self(),
-            std::mem::size_of::<libc::cpu_set_t>(),
-            &cpuset,
-        );
-        if result != 0 {
-            eprintln!("failed to pin thread to core {core_id}: errno {result}");
+fn pin_thread(cpu: usize) -> Result<(), String> {
+    if cpu >= libc::CPU_SETSIZE as usize {
+        return Err(format!("CPU {cpu} exceeds cpu_set_t"));
+    }
+    // SAFETY: the CPU index fits the initialized set and this call targets the current thread.
+    let result = unsafe {
+        let mut cpus: libc::cpu_set_t = std::mem::zeroed();
+        libc::CPU_SET(cpu, &mut cpus);
+        libc::pthread_setaffinity_np(libc::pthread_self(), std::mem::size_of_val(&cpus), &cpus)
+    };
+    if result != 0 {
+        return Err(format!(
+            "pinning CPU {cpu}: {}",
+            std::io::Error::from_raw_os_error(result)
+        ));
+    }
+    Ok(())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn pin_thread(_cpu: usize) -> Result<(), String> {
+    Err("threaded measurements with fixed affinity require Linux".into())
+}
+
+// Each queue supplies monomorphized operations. Selection of the publisher,
+// copy/borrow API and threaded/same-thread mode happens before the timed loops.
+fn stream(
+    c: &Config,
+    mode: Mode,
+    mut push: impl FnMut(Item) -> bool + Send,
+    mut read: impl FnMut(usize, &mut Observations) -> bool + Send,
+) -> Result<ResultRow, String> {
+    match mode {
+        Mode::Threaded => threaded(
+            c,
+            move || {
+                let mut sum = 0u64;
+                for seq in 0..c.items {
+                    let item = Item::new(seq);
+                    while !push(item) {
+                        std::hint::spin_loop();
+                    }
+                    sum = sum.wrapping_add(2u64.wrapping_mul(seq as u64));
+                    black_box(item);
+                }
+                sum
+            },
+            move || {
+                let mut reads = Observations::default();
+                for seq in 0..c.items {
+                    while !read(seq, &mut reads) {
+                        std::hint::spin_loop();
+                    }
+                }
+                reads
+            },
+        ),
+        Mode::SameThread => {
+            pin_thread(c.writer_cpu)?;
+            let mut reads = Observations::default();
+            let mut written = 0u64;
+            let now = Instant::now();
+            for seq in 0..c.items {
+                let item = black_box(Item::new(seq));
+                assert!(push(item), "single-record handoff found a full ring");
+                assert!(read(seq, &mut reads), "published record missing");
+                written = written.wrapping_add(2u64.wrapping_mul(seq as u64));
+            }
+            Ok(ResultRow {
+                elapsed: now.elapsed(),
+                reads,
+                written,
+            })
         }
     }
 }
 
-#[cfg(not(target_os = "linux"))]
-fn pin_thread(core_id: usize) {
-    let _ = core_id;
+// Named queue aliases hide their internal publication types. Let the compiler
+// infer the endpoint types while exercising the same client for both policies.
+macro_rules! run_bring {
+    ($queue:ty, $case:expr, $c:expr) => {{
+        let (mut writer, mut reader) = <$queue>::create();
+        let push = |item| writer.try_push(item).is_ok();
+        match $case.access {
+            Access::Copy => stream($c, $case.mode, push, |seq, out| {
+                reader
+                    .try_pop()
+                    .map(|item| {
+                        out.read(&item, seq, $c);
+                        black_box(item);
+                    })
+                    .is_some()
+            }),
+            Access::Borrow => stream($c, $case.mode, push, |seq, out| {
+                reader
+                    .try_consume(|item| {
+                        out.read(item, seq, $c);
+                        black_box(item);
+                    })
+                    .is_some()
+            }),
+            Access::Construct => stream(
+                $c,
+                $case.mode,
+                |item| writer.try_push_with(|| item),
+                |seq, out| {
+                    reader
+                        .try_consume(|item| {
+                            out.read(item, seq, $c);
+                            black_box(item);
+                        })
+                        .is_some()
+                },
+            ),
+        }
+    }};
+}
+
+fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
+    let (mut writer, mut reader) = RingBuffer::<Item>::new(CAPACITY);
+    if case.chunk == CHUNK {
+        return threaded(
+            c,
+            move || {
+                let mut seq = 0;
+                let mut checksum = 0u64;
+                while seq < c.items {
+                    let count = (c.items - seq).min(CHUNK);
+                    let Ok(mut chunk) = writer.write_chunk_uninit(count) else {
+                        std::hint::spin_loop();
+                        continue;
+                    };
+                    let (a, b) = chunk.as_mut_slices();
+                    for slot in a.iter_mut().chain(b) {
+                        let item = Item::new(seq);
+                        slot.write(item);
+                        checksum = checksum.wrapping_add(2u64.wrapping_mul(seq as u64));
+                        black_box(item);
+                        seq += 1;
+                    }
+                    // SAFETY: initialized every slot of both slices of this chunk.
+                    unsafe {
+                        chunk.commit_all();
+                    }
+                }
+                checksum
+            },
+            move || {
+                let mut seq = 0;
+                let mut out = Observations::default();
+                while seq < c.items {
+                    let count = (c.items - seq).min(CHUNK);
+                    let Ok(chunk) = reader.read_chunk(count) else {
+                        std::hint::spin_loop();
+                        continue;
+                    };
+                    let (a, b) = chunk.as_slices();
+                    for item in a.iter().chain(b) {
+                        out.read(item, seq, c);
+                        black_box(item);
+                        seq += 1;
+                    }
+                    chunk.commit_all();
+                }
+                out
+            },
+        );
+    }
+    match case.access {
+        Access::Copy => stream(
+            c,
+            case.mode,
+            |item| writer.push(item).is_ok(),
+            |seq, out| {
+                reader
+                    .pop()
+                    .map(|item| {
+                        out.read(&item, seq, c);
+                        black_box(item);
+                    })
+                    .is_ok()
+            },
+        ),
+        _ => stream(
+            c,
+            case.mode,
+            |item| {
+                let Ok(mut chunk) = writer.write_chunk_uninit(1) else {
+                    return false;
+                };
+                let (a, b) = chunk.as_mut_slices();
+                a.first_mut().or_else(|| b.first_mut()).unwrap().write(item);
+                // SAFETY: exactly one slot was requested and initialized.
+                unsafe {
+                    chunk.commit_all();
+                }
+                true
+            },
+            |seq, out| {
+                let Ok(chunk) = reader.read_chunk(1) else {
+                    return false;
+                };
+                let (a, b) = chunk.as_slices();
+                let item = a.first().or_else(|| b.first()).unwrap();
+                out.read(item, seq, c);
+                black_box(item);
+                chunk.commit_all();
+                true
+            },
+        ),
+    }
+}
+
+fn benchmark() -> Result<(), String> {
+    let c = arguments()?;
+    println!(
+        "items={} repetitions={} capacity={} segments={} block={} consumer_work={} validate={} cpus={},{}",
+        c.items,
+        c.repetitions,
+        CAPACITY,
+        SEGMENTS,
+        BLOCK,
+        c.consumer_work,
+        c.validate,
+        c.writer_cpu,
+        c.reader_cpu
+    );
+    println!("benchmark,run,elapsed_ns,million_items_per_second,ns_per_item,checksum");
+    for case in cases()
+        .into_iter()
+        .filter(|case| c.filter.as_deref().is_none_or(|name| name == case.name))
+    {
+        for rep in 1..=c.repetitions {
+            let row = match case.queue {
+                Queue::Banked => {
+                    run_bring!(BankedSpscQueue<Item,CAPACITY,SEGMENTS,BLOCK>, case, &c)
+                }
+                Queue::TwoTier => {
+                    run_bring!(TwoTierSpscQueue<Item,CAPACITY,SEGMENTS,BLOCK>, case, &c)
+                }
+                Queue::Rtrb => run_rtrb(&case, &c),
+            }?;
+            if row.reads.corrupt || row.reads.checksum != row.written {
+                return Err(format!("{} payload/order or checksum mismatch", case.name));
+            }
+            let elapsed = row.elapsed.as_secs_f64();
+            println!(
+                "{},{},{},{:.3},{:.3},{}",
+                case.name,
+                rep,
+                row.elapsed.as_nanos(),
+                c.items as f64 / elapsed / 1e6,
+                elapsed * 1e9 / c.items as f64,
+                row.reads.checksum
+            );
+        }
+    }
+    Ok(())
+}
+
+fn main() {
+    if let Err(error) = benchmark() {
+        eprintln!("{error}");
+        std::process::exit(1);
+    }
 }
