@@ -1,0 +1,1490 @@
+[
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.141057717,
+    "outer_seconds": 0.141842548,
+    "process_cpu_seconds": 0.281419,
+    "publications_per_second": 475754644.462,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 0,
+    "utc": "2026-10-09T17:20:19.019983+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.912509623,
+    "outer_seconds": 0.912946858,
+    "process_cpu_seconds": 1.818747,
+    "publications_per_second": 73543184.9797,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 1,
+    "utc": "2026-10-09T17:20:19.935151+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.184765208,
+    "outer_seconds": 0.186283974,
+    "process_cpu_seconds": 0.367387,
+    "publications_per_second": 363211584.726,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 2,
+    "utc": "2026-10-09T17:20:20.124009+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.820165667,
+    "outer_seconds": 0.820573857,
+    "process_cpu_seconds": 1.634629,
+    "publications_per_second": 81823546.9981,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 3,
+    "utc": "2026-10-09T17:20:20.947461+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.863174009,
+    "outer_seconds": 0.863617175,
+    "process_cpu_seconds": 1.72081,
+    "publications_per_second": 77746622.6975,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 4,
+    "utc": "2026-10-09T17:20:21.813842+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.900017155,
+    "outer_seconds": 0.900411388,
+    "process_cpu_seconds": 1.795067,
+    "publications_per_second": 74563983.1721,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 5,
+    "utc": "2026-10-09T17:20:22.716437+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.895573889,
+    "outer_seconds": 0.895891358,
+    "process_cpu_seconds": 1.785435,
+    "publications_per_second": 74933922.063,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 6,
+    "utc": "2026-10-09T17:20:23.615429+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.74417245,
+    "outer_seconds": 0.744542258,
+    "process_cpu_seconds": 1.483704,
+    "publications_per_second": 90179183.6019,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 7,
+    "utc": "2026-10-09T17:20:24.362834+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.670670035,
+    "outer_seconds": 0.671008704,
+    "process_cpu_seconds": 1.33724,
+    "publications_per_second": 100062415.939,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 8,
+    "utc": "2026-10-09T17:20:25.036748+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.151190591,
+    "outer_seconds": 0.151526234,
+    "process_cpu_seconds": 0.301475,
+    "publications_per_second": 443869314.592,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 9,
+    "utc": "2026-10-09T17:20:25.190990+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.51618164,
+    "outer_seconds": 0.516487978,
+    "process_cpu_seconds": 1.028909,
+    "publications_per_second": 130010172.388,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 10,
+    "utc": "2026-10-09T17:20:25.710264+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.177621034,
+    "outer_seconds": 0.177943564,
+    "process_cpu_seconds": 0.354281,
+    "publications_per_second": 377820478.176,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 11,
+    "utc": "2026-10-09T17:20:25.891265+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.159161245,
+    "outer_seconds": 0.159435231,
+    "process_cpu_seconds": 0.317439,
+    "publications_per_second": 421640732.956,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 12,
+    "utc": "2026-10-09T17:20:26.053150+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.561207199,
+    "outer_seconds": 0.561596343,
+    "process_cpu_seconds": 1.118864,
+    "publications_per_second": 119579478.167,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 13,
+    "utc": "2026-10-09T17:20:26.617389+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.204566069,
+    "outer_seconds": 0.204908246,
+    "process_cpu_seconds": 0.407826,
+    "publications_per_second": 328054717.618,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 14,
+    "utc": "2026-10-09T17:20:26.825028+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.677612157,
+    "outer_seconds": 0.677937741,
+    "process_cpu_seconds": 1.351061,
+    "publications_per_second": 99037278.6361,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 15,
+    "utc": "2026-10-09T17:20:27.505808+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.773145552,
+    "outer_seconds": 0.773550637,
+    "process_cpu_seconds": 1.542341,
+    "publications_per_second": 86799780.2308,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 16,
+    "utc": "2026-10-09T17:20:28.282013+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.780040185,
+    "outer_seconds": 0.780419511,
+    "process_cpu_seconds": 1.555017,
+    "publications_per_second": 86032572.7962,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 17,
+    "utc": "2026-10-09T17:20:29.065432+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.527136195,
+    "outer_seconds": 0.527489341,
+    "process_cpu_seconds": 1.050338,
+    "publications_per_second": 127308397.026,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 18,
+    "utc": "2026-10-09T17:20:29.596175+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.745301751,
+    "outer_seconds": 0.746748252,
+    "process_cpu_seconds": 1.486735,
+    "publications_per_second": 90042541.7087,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 19,
+    "utc": "2026-10-09T17:20:30.346154+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.863400797,
+    "outer_seconds": 0.86374701,
+    "process_cpu_seconds": 1.722319,
+    "publications_per_second": 77726201.126,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 20,
+    "utc": "2026-10-09T17:20:31.212591+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.900401179,
+    "outer_seconds": 0.900848994,
+    "process_cpu_seconds": 1.796099,
+    "publications_per_second": 74532181.3933,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 21,
+    "utc": "2026-10-09T17:20:32.116009+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.514245906,
+    "outer_seconds": 0.514548978,
+    "process_cpu_seconds": 1.025196,
+    "publications_per_second": 130499559.096,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 22,
+    "utc": "2026-10-09T17:20:32.633204+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200471291,
+    "outer_seconds": 0.201716651,
+    "process_cpu_seconds": 0.400616,
+    "publications_per_second": 334755483.767,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 23,
+    "utc": "2026-10-09T17:20:32.837710+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.925895386,
+    "outer_seconds": 0.926304238,
+    "process_cpu_seconds": 1.847117,
+    "publications_per_second": 72479963.7353,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 24,
+    "utc": "2026-10-09T17:20:33.767181+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.889972256,
+    "outer_seconds": 0.890384745,
+    "process_cpu_seconds": 1.775549,
+    "publications_per_second": 75405568.5979,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 25,
+    "utc": "2026-10-09T17:20:34.660350+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.63227518,
+    "outer_seconds": 0.632658713,
+    "process_cpu_seconds": 1.260688,
+    "publications_per_second": 106138697.394,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 26,
+    "utc": "2026-10-09T17:20:35.295461+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.768967738,
+    "outer_seconds": 0.769253757,
+    "process_cpu_seconds": 1.533103,
+    "publications_per_second": 87271364.8229,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 27,
+    "utc": "2026-10-09T17:20:36.067754+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.204045177,
+    "outer_seconds": 0.204393454,
+    "process_cpu_seconds": 0.407023,
+    "publications_per_second": 328892184.499,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 28,
+    "utc": "2026-10-09T17:20:36.275208+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.872641417,
+    "outer_seconds": 0.872982571,
+    "process_cpu_seconds": 1.740903,
+    "publications_per_second": 76903138.7838,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-spmc",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 29,
+    "utc": "2026-10-09T17:20:37.151034+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.211569738,
+    "outer_seconds": 0.21192595,
+    "process_cpu_seconds": 0.421862,
+    "publications_per_second": 317195004.514,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 30,
+    "utc": "2026-10-09T17:20:37.365624+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.187289843,
+    "outer_seconds": 0.188838597,
+    "process_cpu_seconds": 0.374862,
+    "publications_per_second": 358315554.784,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 31,
+    "utc": "2026-10-09T17:20:37.557327+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.513490661,
+    "outer_seconds": 0.513789274,
+    "process_cpu_seconds": 1.023428,
+    "publications_per_second": 130691498.594,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 32,
+    "utc": "2026-10-09T17:20:38.074318+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.826497978,
+    "outer_seconds": 0.826820897,
+    "process_cpu_seconds": 1.648862,
+    "publications_per_second": 81196646.3153,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-reader-padding/add-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 33,
+    "utc": "2026-10-09T17:20:38.904035+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.475386875,
+    "outer_seconds": 0.475827057,
+    "process_cpu_seconds": 0.947651,
+    "publications_per_second": 141166842.269,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 34,
+    "utc": "2026-10-09T17:20:39.382864+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.193853621,
+    "outer_seconds": 0.195113829,
+    "process_cpu_seconds": 0.387375,
+    "publications_per_second": 346183185.301,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 35,
+    "utc": "2026-10-09T17:20:39.580683+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19367821,
+    "outer_seconds": 0.19488617,
+    "process_cpu_seconds": 0.386946,
+    "publications_per_second": 346496717.416,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 36,
+    "utc": "2026-10-09T17:20:39.778160+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205462191,
+    "outer_seconds": 0.205798555,
+    "process_cpu_seconds": 0.409679,
+    "publications_per_second": 326623909.116,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 37,
+    "utc": "2026-10-09T17:20:39.987043+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.936214552,
+    "outer_seconds": 0.936630016,
+    "process_cpu_seconds": 1.867954,
+    "publications_per_second": 71681073.3786,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-reader-padding/nop-4",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 38,
+    "utc": "2026-10-09T17:20:40.926543+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.185060285,
+    "outer_seconds": 0.18687476,
+    "process_cpu_seconds": 0.370676,
+    "publications_per_second": 362632447.043,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 39,
+    "utc": "2026-10-09T17:20:41.116636+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.134808071,
+    "outer_seconds": 0.135147813,
+    "process_cpu_seconds": 0.269068,
+    "publications_per_second": 497810431.543,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 40,
+    "utc": "2026-10-09T17:20:41.254315+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.531819383,
+    "outer_seconds": 0.532157412,
+    "process_cpu_seconds": 1.05977,
+    "publications_per_second": 126187322.511,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 41,
+    "utc": "2026-10-09T17:20:41.789777+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.204902936,
+    "outer_seconds": 0.205249209,
+    "process_cpu_seconds": 0.408747,
+    "publications_per_second": 327515385.138,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 42,
+    "utc": "2026-10-09T17:20:41.998349+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.44945366,
+    "outer_seconds": 0.449833257,
+    "process_cpu_seconds": 0.896213,
+    "publications_per_second": 149312087.035,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 43,
+    "utc": "2026-10-09T17:20:42.451138+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.515894718,
+    "outer_seconds": 0.516231994,
+    "process_cpu_seconds": 1.028557,
+    "publications_per_second": 130082479.348,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-reader-padding/add-32",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 44,
+    "utc": "2026-10-09T17:20:42.970037+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.449172349,
+    "outer_seconds": 0.449519404,
+    "process_cpu_seconds": 0.895554,
+    "publications_per_second": 149405599.319,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-reader-padding/nop-0",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 45,
+    "utc": "2026-10-09T17:20:43.422144+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.133198884,
+    "outer_seconds": 0.133521202,
+    "process_cpu_seconds": 0.265844,
+    "publications_per_second": 503824521.533,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-reader-padding/nop-24",
+      "spmc2",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "cpus": "4,6",
+    "index": 46,
+    "utc": "2026-10-09T17:20:43.558493+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205815528,
+    "outer_seconds": 0.206207707,
+    "process_cpu_seconds": 0.410495,
+    "publications_per_second": 326063172.454,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-reader-padding/add-12",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "cpus": "0,2",
+    "index": 47,
+    "utc": "2026-10-09T17:20:43.767303+00:00"
+  }
+]

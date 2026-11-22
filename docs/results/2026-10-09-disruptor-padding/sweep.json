@@ -1,0 +1,5977 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.213668891,
+    "outer_seconds": 0.215021874,
+    "process_cpu_seconds": 0.426682,
+    "publications_per_second": 314078777.149,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-6",
+    "sha256": "a136da7e9dcb89037ebf948df2dea03ba79f0fb29ff2e39c318e26c06f2aed89",
+    "method": "direct",
+    "label": "nop-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 0,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 5,
+        "instructions": 2024007115,
+        "cycles": 905609546,
+        "branch_misses": 414776,
+        "enabled_ns": 213655023,
+        "running_ns": 213655023,
+        "instructions_per_message": 30.16005627810955,
+        "cycles_per_message": 13.494633823633194,
+        "branch_misses_per_message": 0.0061806440353393555
+      },
+      {
+        "counter_role": "producer",
+        "tid": 4,
+        "instructions": 2709136780,
+        "cycles": 905954750,
+        "branch_misses": 11271,
+        "enabled_ns": 214863468,
+        "running_ns": 214863468,
+        "instructions_per_message": 40.369283854961395,
+        "cycles_per_message": 13.499777764081955,
+        "branch_misses_per_message": 0.00016795098781585693
+      }
+    ],
+    "utc": "2026-10-09T17:50:50.811427+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.199804947,
+    "outer_seconds": 0.201223695,
+    "process_cpu_seconds": 0.399186,
+    "publications_per_second": 335871884.093,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-12",
+    "sha256": "0d1dba46c1143ecd402a54d681014bb4e9518728e36716e7e7c23b959244bc77",
+    "method": "direct",
+    "label": "nop-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 1,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 7,
+        "instructions": 2418083464,
+        "cycles": 813222252,
+        "branch_misses": 99740,
+        "enabled_ns": 199823219,
+        "running_ns": 199823219,
+        "instructions_per_message": 36.032251477241516,
+        "cycles_per_message": 12.1179558634758,
+        "branch_misses_per_message": 0.0014862418174743652
+      },
+      {
+        "counter_role": "producer",
+        "tid": 6,
+        "instructions": 2736474614,
+        "cycles": 817181010,
+        "branch_misses": 14729,
+        "enabled_ns": 201081539,
+        "running_ns": 201081539,
+        "instructions_per_message": 40.776649326086044,
+        "cycles_per_message": 12.176945954561234,
+        "branch_misses_per_message": 0.00021947920322418213
+      }
+    ],
+    "utc": "2026-10-09T17:50:51.015271+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.194990431,
+    "outer_seconds": 0.196649652,
+    "process_cpu_seconds": 0.389436,
+    "publications_per_second": 344164909.303,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-12",
+    "sha256": "0d1dba46c1143ecd402a54d681014bb4e9518728e36716e7e7c23b959244bc77",
+    "method": "direct",
+    "label": "nop-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 2,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 9,
+        "instructions": 2417705008,
+        "cycles": 809428535,
+        "branch_misses": 50071,
+        "enabled_ns": 194987180,
+        "running_ns": 194987180,
+        "instructions_per_message": 36.02661204338074,
+        "cycles_per_message": 12.06142507493496,
+        "branch_misses_per_message": 0.000746116042137146
+      },
+      {
+        "counter_role": "producer",
+        "tid": 8,
+        "instructions": 2729026177,
+        "cycles": 809776533,
+        "branch_misses": 13407,
+        "enabled_ns": 196156853,
+        "running_ns": 196156853,
+        "instructions_per_message": 40.665658965706825,
+        "cycles_per_message": 12.066610649228096,
+        "branch_misses_per_message": 0.00019977986812591553
+      }
+    ],
+    "utc": "2026-10-09T17:50:51.214675+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198526604,
+    "outer_seconds": 0.199814736,
+    "process_cpu_seconds": 0.396482,
+    "publications_per_second": 338034614.242,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-4",
+    "sha256": "9fcf27d2369e8c7491fbfaca94015865baaaeabc2af53284c1b0c27c4c27e75b",
+    "method": "direct",
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 3,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 11,
+        "instructions": 1880216707,
+        "cycles": 822924100,
+        "branch_misses": 41521,
+        "enabled_ns": 198537068,
+        "running_ns": 198537068,
+        "instructions_per_message": 28.01741223037243,
+        "cycles_per_message": 12.262524664402008,
+        "branch_misses_per_message": 0.0006187111139297485
+      },
+      {
+        "counter_role": "producer",
+        "tid": 10,
+        "instructions": 2731729818,
+        "cycles": 826512104,
+        "branch_misses": 11409,
+        "enabled_ns": 199685771,
+        "running_ns": 199685771,
+        "instructions_per_message": 40.70594635605812,
+        "cycles_per_message": 12.315990090370178,
+        "branch_misses_per_message": 0.0001700073480606079
+      }
+    ],
+    "utc": "2026-10-09T17:50:51.416988+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.206035625,
+    "outer_seconds": 0.207304219,
+    "process_cpu_seconds": 0.411524,
+    "publications_per_second": 325714856.351,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-32",
+    "sha256": "f4490574861810e3391492c61f7a7e2a734573a6663dc037efa20cae958ae1df",
+    "method": "direct",
+    "label": "nop-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 4,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 13,
+        "instructions": 3764853313,
+        "cycles": 854259073,
+        "branch_misses": 460522,
+        "enabled_ns": 206051822,
+        "running_ns": 206051822,
+        "instructions_per_message": 56.100686088204384,
+        "cycles_per_message": 12.729452148079872,
+        "branch_misses_per_message": 0.00686231255531311
+      },
+      {
+        "counter_role": "producer",
+        "tid": 12,
+        "instructions": 2882763584,
+        "cycles": 857528121,
+        "branch_misses": 17223,
+        "enabled_ns": 207213521,
+        "running_ns": 207213521,
+        "instructions_per_message": 42.95652484893799,
+        "cycles_per_message": 12.778164759278297,
+        "branch_misses_per_message": 0.0002566426992416382
+      }
+    ],
+    "utc": "2026-10-09T17:50:51.626688+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.26618593,
+    "outer_seconds": 0.267668358,
+    "process_cpu_seconds": 0.530549,
+    "publications_per_second": 252112739.392,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-12",
+    "sha256": "520d7485866db912393120f9570fbe9e178326e339c3042e4c551b4cb4807737",
+    "method": "direct",
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 5,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 15,
+        "instructions": 2423713312,
+        "cycles": 1058589570,
+        "branch_misses": 480765,
+        "enabled_ns": 266118880,
+        "running_ns": 266118880,
+        "instructions_per_message": 36.11614274978638,
+        "cycles_per_message": 15.774213820695877,
+        "branch_misses_per_message": 0.0071639567613601685
+      },
+      {
+        "counter_role": "producer",
+        "tid": 14,
+        "instructions": 3176318322,
+        "cycles": 1059849475,
+        "branch_misses": 33195,
+        "enabled_ns": 267495562,
+        "running_ns": 267495562,
+        "instructions_per_message": 47.330831319093704,
+        "cycles_per_message": 15.792987868189812,
+        "branch_misses_per_message": 0.000494644045829773
+      }
+    ],
+    "utc": "2026-10-09T17:50:51.896824+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.593286456,
+    "outer_seconds": 0.59485693,
+    "process_cpu_seconds": 1.180721,
+    "publications_per_second": 113113763.716,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-32",
+    "sha256": "eb1a8569a2069dd6446436b168f6f8658279629bd0674f428886e68daa1eb7bd",
+    "method": "direct",
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 6,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 17,
+        "instructions": 3758182263,
+        "cycles": 2348127044,
+        "branch_misses": 9966,
+        "enabled_ns": 593306519,
+        "running_ns": 593306519,
+        "instructions_per_message": 56.001279696822166,
+        "cycles_per_message": 34.98981958627701,
+        "branch_misses_per_message": 0.00014850497245788574
+      },
+      {
+        "counter_role": "producer",
+        "tid": 16,
+        "instructions": 9606294324,
+        "cycles": 2349045156,
+        "branch_misses": 233320,
+        "enabled_ns": 594630265,
+        "running_ns": 594630265,
+        "instructions_per_message": 143.1449401974678,
+        "cycles_per_message": 35.003500521183014,
+        "branch_misses_per_message": 0.003476738929748535
+      }
+    ],
+    "utc": "2026-10-09T17:50:52.494822+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.796583684,
+    "outer_seconds": 0.797011982,
+    "process_cpu_seconds": 1.585403,
+    "publications_per_second": 84245843.0268,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-spmc",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 22,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 7,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 19,
+        "instructions": 2170355951,
+        "cycles": 3291868351,
+        "branch_misses": 12247700,
+        "enabled_ns": 796514124,
+        "running_ns": 796514124,
+        "instructions_per_message": 32.340823873877525,
+        "cycles_per_message": 49.052660927176476,
+        "branch_misses_per_message": 0.18250495195388794
+      },
+      {
+        "counter_role": "producer",
+        "tid": 18,
+        "instructions": 2098270024,
+        "cycles": 3294156697,
+        "branch_misses": 13648,
+        "enabled_ns": 796809899,
+        "running_ns": 796809899,
+        "instructions_per_message": 31.26665985584259,
+        "cycles_per_message": 49.08675993978977,
+        "branch_misses_per_message": 0.0002033710479736328
+      }
+    ],
+    "utc": "2026-10-09T17:50:53.295235+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205395467,
+    "outer_seconds": 0.207299561,
+    "process_cpu_seconds": 0.410654,
+    "publications_per_second": 326730014.933,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-16",
+    "sha256": "a62c56d8abebeeb5503e610420d5f768f6c5fe38e950f52394f4652479955ef3",
+    "method": "direct",
+    "label": "nop-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 8,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 21,
+        "instructions": 2689716444,
+        "cycles": 848175071,
+        "branch_misses": 203466,
+        "enabled_ns": 205429614,
+        "running_ns": 205429614,
+        "instructions_per_message": 40.07989829778671,
+        "cycles_per_message": 12.63879345357418,
+        "branch_misses_per_message": 0.0030318796634674072
+      },
+      {
+        "counter_role": "producer",
+        "tid": 20,
+        "instructions": 2725581880,
+        "cycles": 851665368,
+        "branch_misses": 14403,
+        "enabled_ns": 207072936,
+        "running_ns": 207072936,
+        "instructions_per_message": 40.61433494091034,
+        "cycles_per_message": 12.690802931785583,
+        "branch_misses_per_message": 0.0002146214246749878
+      }
+    ],
+    "utc": "2026-10-09T17:50:53.505225+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.210677395,
+    "outer_seconds": 0.212014639,
+    "process_cpu_seconds": 0.420559,
+    "publications_per_second": 318538512.402,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-32",
+    "sha256": "f4490574861810e3391492c61f7a7e2a734573a6663dc037efa20cae958ae1df",
+    "method": "direct",
+    "label": "nop-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 9,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 23,
+        "instructions": 3770458192,
+        "cycles": 877476264,
+        "branch_misses": 840703,
+        "enabled_ns": 210674712,
+        "running_ns": 210674712,
+        "instructions_per_message": 56.184205293655396,
+        "cycles_per_message": 13.075415253639221,
+        "branch_misses_per_message": 0.012527450919151306
+      },
+      {
+        "counter_role": "producer",
+        "tid": 22,
+        "instructions": 2764295904,
+        "cycles": 878512198,
+        "branch_misses": 12949,
+        "enabled_ns": 211858813,
+        "running_ns": 211858813,
+        "instructions_per_message": 41.191218852996826,
+        "cycles_per_message": 13.090851873159409,
+        "branch_misses_per_message": 0.0001929551362991333
+      }
+    ],
+    "utc": "2026-10-09T17:50:53.719796+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.210249357,
+    "outer_seconds": 0.21201544,
+    "process_cpu_seconds": 0.41997,
+    "publications_per_second": 319187011.83,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-2",
+    "sha256": "2cfaa4b2925c948d18312e3a63d82316fe33bae7d2145c261ef07fab78fb7a5e",
+    "method": "direct",
+    "label": "add-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 10,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 25,
+        "instructions": 1754737081,
+        "cycles": 856964059,
+        "branch_misses": 547025,
+        "enabled_ns": 210237443,
+        "running_ns": 210237443,
+        "instructions_per_message": 26.14762009680271,
+        "cycles_per_message": 12.769759580492973,
+        "branch_misses_per_message": 0.008151307702064514
+      },
+      {
+        "counter_role": "producer",
+        "tid": 24,
+        "instructions": 2876798335,
+        "cycles": 860677538,
+        "branch_misses": 24254,
+        "enabled_ns": 211870414,
+        "running_ns": 211870414,
+        "instructions_per_message": 42.86763571202755,
+        "cycles_per_message": 12.825094729661942,
+        "branch_misses_per_message": 0.00036141276359558105
+      }
+    ],
+    "utc": "2026-10-09T17:50:53.934910+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.915753808,
+    "outer_seconds": 0.916209098,
+    "process_cpu_seconds": 1.825006,
+    "publications_per_second": 73282648.0368,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-spmc",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 22,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 11,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 27,
+        "instructions": 2404189743,
+        "cycles": 3969701194,
+        "branch_misses": 13780652,
+        "enabled_ns": 915692269,
+        "running_ns": 915692269,
+        "instructions_per_message": 35.82521890103817,
+        "cycles_per_message": 59.15315738320351,
+        "branch_misses_per_message": 0.2053477168083191
+      },
+      {
+        "counter_role": "producer",
+        "tid": 26,
+        "instructions": 2098278272,
+        "cycles": 3970499974,
+        "branch_misses": 14349,
+        "enabled_ns": 916022001,
+        "running_ns": 916022001,
+        "instructions_per_message": 31.266782760620117,
+        "cycles_per_message": 59.16506013274193,
+        "branch_misses_per_message": 0.00021381676197052002
+      }
+    ],
+    "utc": "2026-10-09T17:50:54.853984+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.207641747,
+    "outer_seconds": 0.208922002,
+    "process_cpu_seconds": 0.414733,
+    "publications_per_second": 323195431.408,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-6",
+    "sha256": "502983a7c1f119b3cab5a6f59ce11d2d26293980b7fdf77e6b6070038f7983b3",
+    "method": "direct",
+    "label": "add-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 12,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 29,
+        "instructions": 2017748706,
+        "cycles": 873968030,
+        "branch_misses": 194436,
+        "enabled_ns": 207641533,
+        "running_ns": 207641533,
+        "instructions_per_message": 30.066798716783524,
+        "cycles_per_message": 13.023138493299484,
+        "branch_misses_per_message": 0.002897322177886963
+      },
+      {
+        "counter_role": "producer",
+        "tid": 28,
+        "instructions": 2840324433,
+        "cycles": 877489016,
+        "branch_misses": 23335,
+        "enabled_ns": 208806879,
+        "running_ns": 208806879,
+        "instructions_per_message": 42.32413221895695,
+        "cycles_per_message": 13.075605273246765,
+        "branch_misses_per_message": 0.00034771859645843506
+      }
+    ],
+    "utc": "2026-10-09T17:50:55.066354+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.434742516,
+    "outer_seconds": 0.436652581,
+    "process_cpu_seconds": 0.866946,
+    "publications_per_second": 154364621.656,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-24",
+    "sha256": "71ff4e746e7e1cd7364404b650dc47e4ae4126af02562a25cb45a3fa5f6c4473",
+    "method": "direct",
+    "label": "add-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 13,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 31,
+        "instructions": 3221311205,
+        "cycles": 1809483728,
+        "branch_misses": 9057,
+        "enabled_ns": 434035748,
+        "running_ns": 434035748,
+        "instructions_per_message": 48.00127752125263,
+        "cycles_per_message": 26.963408708572388,
+        "branch_misses_per_message": 0.00013495981693267822
+      },
+      {
+        "counter_role": "producer",
+        "tid": 30,
+        "instructions": 7383501868,
+        "cycles": 1815003221,
+        "branch_misses": 163059,
+        "enabled_ns": 436386847,
+        "running_ns": 436386847,
+        "instructions_per_message": 110.02275151014328,
+        "cycles_per_message": 27.0456555634737,
+        "branch_misses_per_message": 0.002429768443107605
+      }
+    ],
+    "utc": "2026-10-09T17:50:55.506077+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.195745196,
+    "outer_seconds": 0.197180765,
+    "process_cpu_seconds": 0.391216,
+    "publications_per_second": 342837859.479,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-4",
+    "sha256": "9fcf27d2369e8c7491fbfaca94015865baaaeabc2af53284c1b0c27c4c27e75b",
+    "method": "direct",
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 14,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 33,
+        "instructions": 1884672907,
+        "cycles": 811277242,
+        "branch_misses": 232604,
+        "enabled_ns": 195741074,
+        "running_ns": 195741074,
+        "instructions_per_message": 28.083814784884453,
+        "cycles_per_message": 12.088972955942154,
+        "branch_misses_per_message": 0.0034660696983337402
+      },
+      {
+        "counter_role": "producer",
+        "tid": 32,
+        "instructions": 2706275254,
+        "cycles": 814986915,
+        "branch_misses": 12635,
+        "enabled_ns": 197111876,
+        "running_ns": 197111876,
+        "instructions_per_message": 40.32664379477501,
+        "cycles_per_message": 12.144251391291618,
+        "branch_misses_per_message": 0.00018827617168426514
+      }
+    ],
+    "utc": "2026-10-09T17:50:55.706220+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.194760778,
+    "outer_seconds": 0.196771132,
+    "process_cpu_seconds": 0.389054,
+    "publications_per_second": 344570732.82,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-2",
+    "sha256": "2cfaa4b2925c948d18312e3a63d82316fe33bae7d2145c261ef07fab78fb7a5e",
+    "method": "direct",
+    "label": "add-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 15,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 35,
+        "instructions": 1748009024,
+        "cycles": 810783071,
+        "branch_misses": 108101,
+        "enabled_ns": 194740635,
+        "running_ns": 194740635,
+        "instructions_per_message": 26.047364234924316,
+        "cycles_per_message": 12.081609234213829,
+        "branch_misses_per_message": 0.0016108304262161255
+      },
+      {
+        "counter_role": "producer",
+        "tid": 34,
+        "instructions": 2701736285,
+        "cycles": 811848838,
+        "branch_misses": 14811,
+        "enabled_ns": 195977847,
+        "running_ns": 195977847,
+        "instructions_per_message": 40.25900788605213,
+        "cycles_per_message": 12.097490400075912,
+        "branch_misses_per_message": 0.00022070109844207764
+      }
+    ],
+    "utc": "2026-10-09T17:50:55.905955+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.306056994,
+    "outer_seconds": 0.307451996,
+    "process_cpu_seconds": 0.610797,
+    "publications_per_second": 219269173.114,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-16",
+    "sha256": "dec928a6d52750c78d1efb5a02bb0bd121852604abfa9f7be99d6f72490f33bd",
+    "method": "direct",
+    "label": "add-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 16,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 37,
+        "instructions": 2684440164,
+        "cycles": 1272644426,
+        "branch_misses": 8908,
+        "enabled_ns": 306008545,
+        "running_ns": 306008545,
+        "instructions_per_message": 40.00127559900284,
+        "cycles_per_message": 18.963879734277725,
+        "branch_misses_per_message": 0.00013273954391479492
+      },
+      {
+        "counter_role": "producer",
+        "tid": 36,
+        "instructions": 4913090397,
+        "cycles": 1273919477,
+        "branch_misses": 86932,
+        "enabled_ns": 307295870,
+        "running_ns": 307295870,
+        "instructions_per_message": 73.21075196564198,
+        "cycles_per_message": 18.982879474759102,
+        "branch_misses_per_message": 0.0012953877449035645
+      }
+    ],
+    "utc": "2026-10-09T17:50:56.216329+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.561577486,
+    "outer_seconds": 0.56329635,
+    "process_cpu_seconds": 1.120325,
+    "publications_per_second": 119500631.12,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-32",
+    "sha256": "eb1a8569a2069dd6446436b168f6f8658279629bd0674f428886e68daa1eb7bd",
+    "method": "direct",
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 17,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 39,
+        "instructions": 3758182256,
+        "cycles": 2345907916,
+        "branch_misses": 9221,
+        "enabled_ns": 561560849,
+        "running_ns": 561560849,
+        "instructions_per_message": 56.00127959251404,
+        "cycles_per_message": 34.95675200223923,
+        "branch_misses_per_message": 0.00013740360736846924
+      },
+      {
+        "counter_role": "producer",
+        "tid": 38,
+        "instructions": 10563819943,
+        "cycles": 2347946481,
+        "branch_misses": 259500,
+        "enabled_ns": 563041066,
+        "running_ns": 563041066,
+        "instructions_per_message": 157.41318379342556,
+        "cycles_per_message": 34.98712898790836,
+        "branch_misses_per_message": 0.003866851329803467
+      }
+    ],
+    "utc": "2026-10-09T17:50:56.782790+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.211322403,
+    "outer_seconds": 0.212677921,
+    "process_cpu_seconds": 0.41986,
+    "publications_per_second": 317566254.44,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-32",
+    "sha256": "f4490574861810e3391492c61f7a7e2a734573a6663dc037efa20cae958ae1df",
+    "method": "direct",
+    "label": "nop-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 18,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 41,
+        "instructions": 3773612378,
+        "cycles": 882355981,
+        "branch_misses": 981706,
+        "enabled_ns": 209112965,
+        "running_ns": 209112965,
+        "instructions_per_message": 56.23120632767677,
+        "cycles_per_message": 13.14812870323658,
+        "branch_misses_per_message": 0.014628559350967407
+      },
+      {
+        "counter_role": "producer",
+        "tid": 40,
+        "instructions": 2748736097,
+        "cycles": 892839012,
+        "branch_misses": 11259,
+        "enabled_ns": 212511947,
+        "running_ns": 212511947,
+        "instructions_per_message": 40.95935966074467,
+        "cycles_per_message": 13.304338037967682,
+        "branch_misses_per_message": 0.00016777217388153076
+      }
+    ],
+    "utc": "2026-10-09T17:50:56.998873+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.206877925,
+    "outer_seconds": 0.208172939,
+    "process_cpu_seconds": 0.413193,
+    "publications_per_second": 324388713.779,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-8",
+    "sha256": "df4274060221fbd03c1531d1f9ea784315a711c9ec4d5c6113595f80af05edd5",
+    "method": "direct",
+    "label": "nop-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 19,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 43,
+        "instructions": 2154300814,
+        "cycles": 864218167,
+        "branch_misses": 230034,
+        "enabled_ns": 206884263,
+        "running_ns": 206884263,
+        "instructions_per_message": 32.10158368945122,
+        "cycles_per_message": 12.877854213118553,
+        "branch_misses_per_message": 0.0034277737140655518
+      },
+      {
+        "counter_role": "producer",
+        "tid": 42,
+        "instructions": 2698144707,
+        "cycles": 867577084,
+        "branch_misses": 12238,
+        "enabled_ns": 208012111,
+        "running_ns": 208012111,
+        "instructions_per_message": 40.205489203333855,
+        "cycles_per_message": 12.927905976772308,
+        "branch_misses_per_message": 0.00018236041069030762
+      }
+    ],
+    "utc": "2026-10-09T17:50:57.209808+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200847605,
+    "outer_seconds": 0.202267384,
+    "process_cpu_seconds": 0.401035,
+    "publications_per_second": 334128276.013,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-2",
+    "sha256": "e0993edaa147fc7e2e12c4e92f7f033ea753869a4ba691accdd01d05661d6c25",
+    "method": "direct",
+    "label": "nop-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 20,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 45,
+        "instructions": 1749374584,
+        "cycles": 833072872,
+        "branch_misses": 136815,
+        "enabled_ns": 200466646,
+        "running_ns": 200466646,
+        "instructions_per_message": 26.067712664604187,
+        "cycles_per_message": 12.413753151893616,
+        "branch_misses_per_message": 0.002038702368736267
+      },
+      {
+        "counter_role": "producer",
+        "tid": 44,
+        "instructions": 2706759997,
+        "cycles": 838483606,
+        "branch_misses": 12770,
+        "enabled_ns": 202130224,
+        "running_ns": 202130224,
+        "instructions_per_message": 40.3338670283556,
+        "cycles_per_message": 12.494379371404648,
+        "branch_misses_per_message": 0.00019028782844543457
+      }
+    ],
+    "utc": "2026-10-09T17:50:57.415343+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.435941608,
+    "outer_seconds": 0.437426551,
+    "process_cpu_seconds": 0.868735,
+    "publications_per_second": 153940029.51,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-24",
+    "sha256": "71ff4e746e7e1cd7364404b650dc47e4ae4126af02562a25cb45a3fa5f6c4473",
+    "method": "direct",
+    "label": "add-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 21,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 47,
+        "instructions": 3221310972,
+        "cycles": 1806198466,
+        "branch_misses": 9070,
+        "enabled_ns": 435047516,
+        "running_ns": 435047516,
+        "instructions_per_message": 48.001274049282074,
+        "cycles_per_message": 26.914454489946365,
+        "branch_misses_per_message": 0.00013515353202819824
+      },
+      {
+        "counter_role": "producer",
+        "tid": 46,
+        "instructions": 7580076359,
+        "cycles": 1812881325,
+        "branch_misses": 169152,
+        "enabled_ns": 437196297,
+        "running_ns": 437196297,
+        "instructions_per_message": 112.95193968713284,
+        "cycles_per_message": 27.01403684914112,
+        "branch_misses_per_message": 0.0025205612182617188
+      }
+    ],
+    "utc": "2026-10-09T17:50:57.856125+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.217506332,
+    "outer_seconds": 0.219253931,
+    "process_cpu_seconds": 0.434746,
+    "publications_per_second": 308537518.807,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-32",
+    "sha256": "f4490574861810e3391492c61f7a7e2a734573a6663dc037efa20cae958ae1df",
+    "method": "direct",
+    "label": "nop-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 22,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 49,
+        "instructions": 3776142204,
+        "cycles": 917202886,
+        "branch_misses": 1225309,
+        "enabled_ns": 217525993,
+        "running_ns": 217525993,
+        "instructions_per_message": 56.26890367269516,
+        "cycles_per_message": 13.667388051748276,
+        "branch_misses_per_message": 0.018258526921272278
+      },
+      {
+        "counter_role": "producer",
+        "tid": 48,
+        "instructions": 2702941610,
+        "cycles": 920944431,
+        "branch_misses": 9287,
+        "enabled_ns": 219073285,
+        "running_ns": 219073285,
+        "instructions_per_message": 40.276968628168106,
+        "cycles_per_message": 13.72314141690731,
+        "branch_misses_per_message": 0.00013838708400726318
+      }
+    ],
+    "utc": "2026-10-09T17:50:58.078624+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196023501,
+    "outer_seconds": 0.197386523,
+    "process_cpu_seconds": 0.391657,
+    "publications_per_second": 342351114.319,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-16",
+    "sha256": "a62c56d8abebeeb5503e610420d5f768f6c5fe38e950f52394f4652479955ef3",
+    "method": "direct",
+    "label": "nop-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 23,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 51,
+        "instructions": 2685796153,
+        "cycles": 815638189,
+        "branch_misses": 42174,
+        "enabled_ns": 196019445,
+        "running_ns": 196019445,
+        "instructions_per_message": 40.02148140966892,
+        "cycles_per_message": 12.15395613014698,
+        "branch_misses_per_message": 0.0006284415721893311
+      },
+      {
+        "counter_role": "producer",
+        "tid": 50,
+        "instructions": 2694040851,
+        "cycles": 819123080,
+        "branch_misses": 11059,
+        "enabled_ns": 197194008,
+        "running_ns": 197194008,
+        "instructions_per_message": 40.144336983561516,
+        "cycles_per_message": 12.20588505268097,
+        "branch_misses_per_message": 0.00016479194164276123
+      }
+    ],
+    "utc": "2026-10-09T17:50:58.279542+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.912483527,
+    "outer_seconds": 0.913094911,
+    "process_cpu_seconds": 1.818819,
+    "publications_per_second": 73545288.2318,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-spmc",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 22,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 24,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 53,
+        "instructions": 2450731416,
+        "cycles": 4027018859,
+        "branch_misses": 13696509,
+        "enabled_ns": 911980489,
+        "running_ns": 911980489,
+        "instructions_per_message": 36.51874387264252,
+        "cycles_per_message": 60.00725714862347,
+        "branch_misses_per_message": 0.20409388840198517
+      },
+      {
+        "counter_role": "producer",
+        "tid": 52,
+        "instructions": 2105059205,
+        "cycles": 4032364869,
+        "branch_misses": 12874,
+        "enabled_ns": 912736085,
+        "running_ns": 912736085,
+        "instructions_per_message": 31.367826536297798,
+        "cycles_per_message": 60.08691890537739,
+        "branch_misses_per_message": 0.00019183754920959473
+      }
+    ],
+    "utc": "2026-10-09T17:50:59.196701+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19804192,
+    "outer_seconds": 0.199415462,
+    "process_cpu_seconds": 0.395836,
+    "publications_per_second": 338861913.68,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-32",
+    "sha256": "f4490574861810e3391492c61f7a7e2a734573a6663dc037efa20cae958ae1df",
+    "method": "direct",
+    "label": "nop-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 25,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 55,
+        "instructions": 3764502687,
+        "cycles": 831519178,
+        "branch_misses": 481162,
+        "enabled_ns": 198059049,
+        "running_ns": 198059049,
+        "instructions_per_message": 56.09546135365963,
+        "cycles_per_message": 12.390601307153702,
+        "branch_misses_per_message": 0.007169872522354126
+      },
+      {
+        "counter_role": "producer",
+        "tid": 54,
+        "instructions": 2713108613,
+        "cycles": 834920928,
+        "branch_misses": 10652,
+        "enabled_ns": 199191263,
+        "running_ns": 199191263,
+        "instructions_per_message": 40.42846877872944,
+        "cycles_per_message": 12.441291332244873,
+        "branch_misses_per_message": 0.00015872716903686523
+      }
+    ],
+    "utc": "2026-10-09T17:50:59.398952+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.192720728,
+    "outer_seconds": 0.194153192,
+    "process_cpu_seconds": 0.385278,
+    "publications_per_second": 348218194.776,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-2",
+    "sha256": "e0993edaa147fc7e2e12c4e92f7f033ea753869a4ba691accdd01d05661d6c25",
+    "method": "direct",
+    "label": "nop-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 26,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 57,
+        "instructions": 1745637127,
+        "cycles": 798891425,
+        "branch_misses": 27202,
+        "enabled_ns": 192735528,
+        "running_ns": 192735528,
+        "instructions_per_message": 26.012020215392113,
+        "cycles_per_message": 11.904409900307655,
+        "branch_misses_per_message": 0.00040534138679504395
+      },
+      {
+        "counter_role": "producer",
+        "tid": 56,
+        "instructions": 2690622852,
+        "cycles": 801218137,
+        "branch_misses": 10985,
+        "enabled_ns": 193998084,
+        "running_ns": 193998084,
+        "instructions_per_message": 40.093404829502106,
+        "cycles_per_message": 11.939080610871315,
+        "branch_misses_per_message": 0.0001636892557144165
+      }
+    ],
+    "utc": "2026-10-09T17:50:59.596550+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.191878979,
+    "outer_seconds": 0.19320938,
+    "process_cpu_seconds": 0.383431,
+    "publications_per_second": 349745784.295,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-disruptor",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 27,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 59,
+        "instructions": 1611099550,
+        "cycles": 793387254,
+        "branch_misses": 26362,
+        "enabled_ns": 191833245,
+        "running_ns": 191833245,
+        "instructions_per_message": 24.00725409388542,
+        "cycles_per_message": 11.822391360998154,
+        "branch_misses_per_message": 0.0003928244113922119
+      },
+      {
+        "counter_role": "producer",
+        "tid": 58,
+        "instructions": 2701252570,
+        "cycles": 797647529,
+        "branch_misses": 13252,
+        "enabled_ns": 193081916,
+        "running_ns": 193081916,
+        "instructions_per_message": 40.25179997086525,
+        "cycles_per_message": 11.885874405503273,
+        "branch_misses_per_message": 0.00019747018814086914
+      }
+    ],
+    "utc": "2026-10-09T17:50:59.792954+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196253575,
+    "outer_seconds": 0.197611928,
+    "process_cpu_seconds": 0.392274,
+    "publications_per_second": 341949765.756,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-24",
+    "sha256": "15f55c27d65f36511ae041084d8d1841b51d6a65a5dc31a1fdd134ce8da15d86",
+    "method": "direct",
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 28,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 61,
+        "instructions": 3223193937,
+        "cycles": 814060376,
+        "branch_misses": 85691,
+        "enabled_ns": 196254586,
+        "running_ns": 196254586,
+        "instructions_per_message": 48.02933241426945,
+        "cycles_per_message": 12.130444884300232,
+        "branch_misses_per_message": 0.0012768954038619995
+      },
+      {
+        "counter_role": "producer",
+        "tid": 60,
+        "instructions": 2697516091,
+        "cycles": 817448946,
+        "branch_misses": 12434,
+        "enabled_ns": 197487218,
+        "running_ns": 197487218,
+        "instructions_per_message": 40.19612209498882,
+        "cycles_per_message": 12.180938512086868,
+        "branch_misses_per_message": 0.00018528103828430176
+      }
+    ],
+    "utc": "2026-10-09T17:50:59.993429+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.565165646,
+    "outer_seconds": 0.5671597,
+    "process_cpu_seconds": 1.126798,
+    "publications_per_second": 118741937.828,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-32",
+    "sha256": "eb1a8569a2069dd6446436b168f6f8658279629bd0674f428886e68daa1eb7bd",
+    "method": "direct",
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 29,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 63,
+        "instructions": 3758182599,
+        "cycles": 2348020511,
+        "branch_misses": 9176,
+        "enabled_ns": 564373555,
+        "running_ns": 564373555,
+        "instructions_per_message": 56.00128470361233,
+        "cycles_per_message": 34.988232120871544,
+        "branch_misses_per_message": 0.0001367330551147461
+      },
+      {
+        "counter_role": "producer",
+        "tid": 62,
+        "instructions": 10681136294,
+        "cycles": 2353185057,
+        "branch_misses": 263285,
+        "enabled_ns": 566736035,
+        "running_ns": 566736035,
+        "instructions_per_message": 159.16133365035057,
+        "cycles_per_message": 35.065189853310585,
+        "branch_misses_per_message": 0.00392325222492218
+      }
+    ],
+    "utc": "2026-10-09T17:51:00.563746+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.210543834,
+    "outer_seconds": 0.212378746,
+    "process_cpu_seconds": 0.421108,
+    "publications_per_second": 318740581.118,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-4",
+    "sha256": "df250eb25f475de83f49ba0be5882343514528d3364f9492b34e916d6246878f",
+    "method": "direct",
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 30,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 65,
+        "instructions": 1885510305,
+        "cycles": 884374978,
+        "branch_misses": 261325,
+        "enabled_ns": 210517426,
+        "running_ns": 210517426,
+        "instructions_per_message": 28.09629298746586,
+        "cycles_per_message": 13.178214102983475,
+        "branch_misses_per_message": 0.0038940459489822388
+      },
+      {
+        "counter_role": "producer",
+        "tid": 64,
+        "instructions": 2707832605,
+        "cycles": 889769237,
+        "branch_misses": 12373,
+        "enabled_ns": 212251699,
+        "running_ns": 212251699,
+        "instructions_per_message": 40.34985013306141,
+        "cycles_per_message": 13.258594825863838,
+        "branch_misses_per_message": 0.00018437206745147705
+      }
+    ],
+    "utc": "2026-10-09T17:51:00.779710+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196612252,
+    "outer_seconds": 0.19837043,
+    "process_cpu_seconds": 0.393359,
+    "publications_per_second": 341325951.549,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-0",
+    "sha256": "0cd6d5cfc4ec77b985d6c589e838c2d257a1933996bcb58884126f6c411513fe",
+    "method": "direct",
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 31,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 67,
+        "instructions": 1611426400,
+        "cycles": 813346383,
+        "branch_misses": 42292,
+        "enabled_ns": 196598834,
+        "running_ns": 196598834,
+        "instructions_per_message": 24.01212453842163,
+        "cycles_per_message": 12.119805559515953,
+        "branch_misses_per_message": 0.0006301999092102051
+      },
+      {
+        "counter_role": "producer",
+        "tid": 66,
+        "instructions": 2703111954,
+        "cycles": 819591360,
+        "branch_misses": 10989,
+        "enabled_ns": 198226254,
+        "running_ns": 198226254,
+        "instructions_per_message": 40.27950695157051,
+        "cycles_per_message": 12.212862968444824,
+        "branch_misses_per_message": 0.0001637488603591919
+      }
+    ],
+    "utc": "2026-10-09T17:51:00.981705+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.210508737,
+    "outer_seconds": 0.212000162,
+    "process_cpu_seconds": 0.418958,
+    "publications_per_second": 318793723.037,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-24",
+    "sha256": "15f55c27d65f36511ae041084d8d1841b51d6a65a5dc31a1fdd134ce8da15d86",
+    "method": "direct",
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 32,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 69,
+        "instructions": 3223564776,
+        "cycles": 867264310,
+        "branch_misses": 77271,
+        "enabled_ns": 208849921,
+        "running_ns": 208849921,
+        "instructions_per_message": 48.03485834598541,
+        "cycles_per_message": 12.923245280981064,
+        "branch_misses_per_message": 0.0011514276266098022
+      },
+      {
+        "counter_role": "producer",
+        "tid": 68,
+        "instructions": 2967471957,
+        "cycles": 875412498,
+        "branch_misses": 22709,
+        "enabled_ns": 211832263,
+        "running_ns": 211832263,
+        "instructions_per_message": 44.21877796947956,
+        "cycles_per_message": 13.044662743806839,
+        "branch_misses_per_message": 0.0003383904695510864
+      }
+    ],
+    "utc": "2026-10-09T17:51:01.196639+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197055127,
+    "outer_seconds": 0.198387361,
+    "process_cpu_seconds": 0.393754,
+    "publications_per_second": 340558832.555,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-4",
+    "sha256": "9fcf27d2369e8c7491fbfaca94015865baaaeabc2af53284c1b0c27c4c27e75b",
+    "method": "direct",
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 33,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 71,
+        "instructions": 1880489383,
+        "cycles": 817001762,
+        "branch_misses": 50207,
+        "enabled_ns": 197060989,
+        "running_ns": 197060989,
+        "instructions_per_message": 28.021475419402122,
+        "cycles_per_message": 12.174274951219559,
+        "branch_misses_per_message": 0.0007481426000595093
+      },
+      {
+        "counter_role": "producer",
+        "tid": 70,
+        "instructions": 2692826890,
+        "cycles": 820360680,
+        "branch_misses": 9504,
+        "enabled_ns": 198202641,
+        "running_ns": 198202641,
+        "instructions_per_message": 40.12624755501747,
+        "cycles_per_message": 12.224326729774475,
+        "branch_misses_per_message": 0.00014162063598632812
+      }
+    ],
+    "utc": "2026-10-09T17:51:01.398246+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.195989496,
+    "outer_seconds": 0.198041198,
+    "process_cpu_seconds": 0.392456,
+    "publications_per_second": 342410513.674,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-4",
+    "sha256": "9fcf27d2369e8c7491fbfaca94015865baaaeabc2af53284c1b0c27c4c27e75b",
+    "method": "direct",
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 34,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 73,
+        "instructions": 1879802187,
+        "cycles": 810727497,
+        "branch_misses": 32892,
+        "enabled_ns": 196025035,
+        "running_ns": 196025035,
+        "instructions_per_message": 28.011235401034355,
+        "cycles_per_message": 12.080781117081642,
+        "branch_misses_per_message": 0.0004901289939880371
+      },
+      {
+        "counter_role": "producer",
+        "tid": 72,
+        "instructions": 2700441608,
+        "cycles": 816115020,
+        "branch_misses": 9919,
+        "enabled_ns": 197843335,
+        "running_ns": 197843335,
+        "instructions_per_message": 40.239715695381165,
+        "cycles_per_message": 12.161061465740204,
+        "branch_misses_per_message": 0.0001478046178817749
+      }
+    ],
+    "utc": "2026-10-09T17:51:01.599466+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19507962,
+    "outer_seconds": 0.196509989,
+    "process_cpu_seconds": 0.38979,
+    "publications_per_second": 344007559.58,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-16",
+    "sha256": "a62c56d8abebeeb5503e610420d5f768f6c5fe38e950f52394f4652479955ef3",
+    "method": "direct",
+    "label": "nop-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 35,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 75,
+        "instructions": 2685925948,
+        "cycles": 807812981,
+        "branch_misses": 45995,
+        "enabled_ns": 195008319,
+        "running_ns": 195008319,
+        "instructions_per_message": 40.02341550588608,
+        "cycles_per_message": 12.037351444363594,
+        "branch_misses_per_message": 0.000685378909111023
+      },
+      {
+        "counter_role": "producer",
+        "tid": 74,
+        "instructions": 2703529493,
+        "cycles": 812507290,
+        "branch_misses": 13055,
+        "enabled_ns": 196411992,
+        "running_ns": 196411992,
+        "instructions_per_message": 40.28572876751423,
+        "cycles_per_message": 12.107302099466324,
+        "branch_misses_per_message": 0.00019453465938568115
+      }
+    ],
+    "utc": "2026-10-09T17:51:01.799407+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205794661,
+    "outer_seconds": 0.207778003,
+    "process_cpu_seconds": 0.411773,
+    "publications_per_second": 326096234.343,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-4",
+    "sha256": "df250eb25f475de83f49ba0be5882343514528d3364f9492b34e916d6246878f",
+    "method": "direct",
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 36,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 77,
+        "instructions": 1884047797,
+        "cycles": 861499550,
+        "branch_misses": 223788,
+        "enabled_ns": 205797906,
+        "running_ns": 205797906,
+        "instructions_per_message": 28.074499920010567,
+        "cycles_per_message": 12.837343662977219,
+        "branch_misses_per_message": 0.0033347010612487793
+      },
+      {
+        "counter_role": "producer",
+        "tid": 76,
+        "instructions": 2705472906,
+        "cycles": 864645869,
+        "branch_misses": 12134,
+        "enabled_ns": 207607028,
+        "running_ns": 207607028,
+        "instructions_per_message": 40.31468787789345,
+        "cycles_per_message": 12.884227469563484,
+        "branch_misses_per_message": 0.00018081068992614746
+      }
+    ],
+    "utc": "2026-10-09T17:51:02.010706+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201387313,
+    "outer_seconds": 0.202931387,
+    "process_cpu_seconds": 0.402643,
+    "publications_per_second": 333232828.823,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-6",
+    "sha256": "502983a7c1f119b3cab5a6f59ce11d2d26293980b7fdf77e6b6070038f7983b3",
+    "method": "direct",
+    "label": "add-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 37,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 79,
+        "instructions": 2014799573,
+        "cycles": 836924840,
+        "branch_misses": 72463,
+        "enabled_ns": 201411939,
+        "running_ns": 201411939,
+        "instructions_per_message": 30.022853210568428,
+        "cycles_per_message": 12.471151947975159,
+        "branch_misses_per_message": 0.0010797828435897827
+      },
+      {
+        "counter_role": "producer",
+        "tid": 78,
+        "instructions": 2753113541,
+        "cycles": 839447321,
+        "branch_misses": 18726,
+        "enabled_ns": 202745480,
+        "running_ns": 202745480,
+        "instructions_per_message": 41.02458865940571,
+        "cycles_per_message": 12.508739843964577,
+        "branch_misses_per_message": 0.0002790391445159912
+      }
+    ],
+    "utc": "2026-10-09T17:51:02.216737+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205720822,
+    "outer_seconds": 0.207152042,
+    "process_cpu_seconds": 0.411226,
+    "publications_per_second": 326213279.471,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-12",
+    "sha256": "0d1dba46c1143ecd402a54d681014bb4e9518728e36716e7e7c23b959244bc77",
+    "method": "direct",
+    "label": "nop-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 38,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 81,
+        "instructions": 2422559363,
+        "cycles": 860250286,
+        "branch_misses": 171743,
+        "enabled_ns": 205761227,
+        "running_ns": 205761227,
+        "instructions_per_message": 36.0989475697279,
+        "cycles_per_message": 12.818728178739548,
+        "branch_misses_per_message": 0.002559170126914978
+      },
+      {
+        "counter_role": "producer",
+        "tid": 80,
+        "instructions": 2692919121,
+        "cycles": 860709531,
+        "branch_misses": 10297,
+        "enabled_ns": 206940309,
+        "running_ns": 206940309,
+        "instructions_per_message": 40.12762190401554,
+        "cycles_per_message": 12.825571462512016,
+        "branch_misses_per_message": 0.00015343725681304932
+      }
+    ],
+    "utc": "2026-10-09T17:51:02.426986+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.199307799,
+    "outer_seconds": 0.20060659,
+    "process_cpu_seconds": 0.398289,
+    "publications_per_second": 336709673.865,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-24",
+    "sha256": "15f55c27d65f36511ae041084d8d1841b51d6a65a5dc31a1fdd134ce8da15d86",
+    "method": "direct",
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 39,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 83,
+        "instructions": 3223405631,
+        "cycles": 829491288,
+        "branch_misses": 84125,
+        "enabled_ns": 199331397,
+        "running_ns": 199331397,
+        "instructions_per_message": 48.03248690068722,
+        "cycles_per_message": 12.36038339138031,
+        "branch_misses_per_message": 0.001253560185432434
+      },
+      {
+        "counter_role": "producer",
+        "tid": 82,
+        "instructions": 2696967213,
+        "cycles": 832647635,
+        "branch_misses": 12925,
+        "enabled_ns": 200444615,
+        "running_ns": 200444615,
+        "instructions_per_message": 40.187943175435066,
+        "cycles_per_message": 12.407416626811028,
+        "branch_misses_per_message": 0.00019259750843048096
+      }
+    ],
+    "utc": "2026-10-09T17:51:02.630628+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.43512657,
+    "outer_seconds": 0.437477647,
+    "process_cpu_seconds": 0.869024,
+    "publications_per_second": 154228375.436,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-24",
+    "sha256": "71ff4e746e7e1cd7364404b650dc47e4ae4126af02562a25cb45a3fa5f6c4473",
+    "method": "direct",
+    "label": "add-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 40,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 85,
+        "instructions": 3221311181,
+        "cycles": 1813596480,
+        "branch_misses": 9065,
+        "enabled_ns": 435131461,
+        "running_ns": 435131461,
+        "instructions_per_message": 48.00127716362476,
+        "cycles_per_message": 27.024693489074707,
+        "branch_misses_per_message": 0.000135079026222229
+      },
+      {
+        "counter_role": "producer",
+        "tid": 84,
+        "instructions": 7621731245,
+        "cycles": 1816631723,
+        "branch_misses": 169992,
+        "enabled_ns": 437161932,
+        "running_ns": 437161932,
+        "instructions_per_message": 113.57264585793018,
+        "cycles_per_message": 27.069922134280205,
+        "branch_misses_per_message": 0.0025330781936645508
+      }
+    ],
+    "utc": "2026-10-09T17:51:03.071658+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190879153,
+    "outer_seconds": 0.192337094,
+    "process_cpu_seconds": 0.381544,
+    "publications_per_second": 351577754.539,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-16",
+    "sha256": "a62c56d8abebeeb5503e610420d5f768f6c5fe38e950f52394f4652479955ef3",
+    "method": "direct",
+    "label": "nop-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 41,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 87,
+        "instructions": 2685719654,
+        "cycles": 784400524,
+        "branch_misses": 24790,
+        "enabled_ns": 190898031,
+        "running_ns": 190898031,
+        "instructions_per_message": 40.020341485738754,
+        "cycles_per_message": 11.688478648662567,
+        "branch_misses_per_message": 0.0003693997859954834
+      },
+      {
+        "counter_role": "producer",
+        "tid": 86,
+        "instructions": 2796544523,
+        "cycles": 789445731,
+        "branch_misses": 17534,
+        "enabled_ns": 192100145,
+        "running_ns": 192100145,
+        "instructions_per_message": 41.671760722994804,
+        "cycles_per_message": 11.763658091425896,
+        "branch_misses_per_message": 0.0002612769603729248
+      }
+    ],
+    "utc": "2026-10-09T17:51:03.267191+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.912600247,
+    "outer_seconds": 0.913018036,
+    "process_cpu_seconds": 1.818765,
+    "publications_per_second": 73535881.9161,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-spmc",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 22,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 42,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 89,
+        "instructions": 2420947377,
+        "cycles": 4015676163,
+        "branch_misses": 13884644,
+        "enabled_ns": 912418850,
+        "running_ns": 912418850,
+        "instructions_per_message": 36.07492710649967,
+        "cycles_per_message": 59.838237807154655,
+        "branch_misses_per_message": 0.2068973183631897
+      },
+      {
+        "counter_role": "producer",
+        "tid": 88,
+        "instructions": 2098625763,
+        "cycles": 4014060541,
+        "branch_misses": 13804,
+        "enabled_ns": 912826936,
+        "running_ns": 912826936,
+        "instructions_per_message": 31.27196078002453,
+        "cycles_per_message": 59.81416316330433,
+        "branch_misses_per_message": 0.00020569562911987305
+      }
+    ],
+    "utc": "2026-10-09T17:51:04.183475+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.208891755,
+    "outer_seconds": 0.210486314,
+    "process_cpu_seconds": 0.416766,
+    "publications_per_second": 321261430.352,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-disruptor",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 43,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 91,
+        "instructions": 1620750909,
+        "cycles": 873042891,
+        "branch_misses": 369684,
+        "enabled_ns": 208189372,
+        "running_ns": 208189372,
+        "instructions_per_message": 24.151070550084114,
+        "cycles_per_message": 13.00935284793377,
+        "branch_misses_per_message": 0.005508720874786377
+      },
+      {
+        "counter_role": "producer",
+        "tid": 90,
+        "instructions": 2714346409,
+        "cycles": 880081574,
+        "branch_misses": 13013,
+        "enabled_ns": 210290673,
+        "running_ns": 210290673,
+        "instructions_per_message": 40.44691337645054,
+        "cycles_per_message": 13.114237397909164,
+        "branch_misses_per_message": 0.00019390881061553955
+      }
+    ],
+    "utc": "2026-10-09T17:51:04.397377+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.20140676,
+    "outer_seconds": 0.202808996,
+    "process_cpu_seconds": 0.402551,
+    "publications_per_second": 333200653.245,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-2",
+    "sha256": "2cfaa4b2925c948d18312e3a63d82316fe33bae7d2145c261ef07fab78fb7a5e",
+    "method": "direct",
+    "label": "add-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 44,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 93,
+        "instructions": 1750707151,
+        "cycles": 839568659,
+        "branch_misses": 186430,
+        "enabled_ns": 201431225,
+        "running_ns": 201431225,
+        "instructions_per_message": 26.08756946027279,
+        "cycles_per_message": 12.510547921061516,
+        "branch_misses_per_message": 0.0027780234813690186
+      },
+      {
+        "counter_role": "producer",
+        "tid": 92,
+        "instructions": 2695271573,
+        "cycles": 842738796,
+        "branch_misses": 11762,
+        "enabled_ns": 202702229,
+        "running_ns": 202702229,
+        "instructions_per_message": 40.16267617046833,
+        "cycles_per_message": 12.557786643505096,
+        "branch_misses_per_message": 0.00017526745796203613
+      }
+    ],
+    "utc": "2026-10-09T17:51:04.603633+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.211301092,
+    "outer_seconds": 0.21278856,
+    "process_cpu_seconds": 0.422198,
+    "publications_per_second": 317598282.928,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-24",
+    "sha256": "15f55c27d65f36511ae041084d8d1841b51d6a65a5dc31a1fdd134ce8da15d86",
+    "method": "direct",
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 45,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 95,
+        "instructions": 3230963379,
+        "cycles": 886255193,
+        "branch_misses": 363559,
+        "enabled_ns": 211273395,
+        "running_ns": 211273395,
+        "instructions_per_message": 48.1451061218977,
+        "cycles_per_message": 13.206231489777565,
+        "branch_misses_per_message": 0.00541745126247406
+      },
+      {
+        "counter_role": "producer",
+        "tid": 94,
+        "instructions": 2688439741,
+        "cycles": 887986123,
+        "branch_misses": 12372,
+        "enabled_ns": 212586066,
+        "running_ns": 212586066,
+        "instructions_per_message": 40.060873940587044,
+        "cycles_per_message": 13.232024356722832,
+        "branch_misses_per_message": 0.0001843571662902832
+      }
+    ],
+    "utc": "2026-10-09T17:51:04.820161+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200914611,
+    "outer_seconds": 0.202529589,
+    "process_cpu_seconds": 0.40166,
+    "publications_per_second": 334016842.608,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-4",
+    "sha256": "9fcf27d2369e8c7491fbfaca94015865baaaeabc2af53284c1b0c27c4c27e75b",
+    "method": "direct",
+    "label": "nop-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 46,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 97,
+        "instructions": 1884287373,
+        "cycles": 834116752,
+        "branch_misses": 181336,
+        "enabled_ns": 200902233,
+        "running_ns": 200902233,
+        "instructions_per_message": 28.078069880604744,
+        "cycles_per_message": 12.42930817604065,
+        "branch_misses_per_message": 0.0027021169662475586
+      },
+      {
+        "counter_role": "producer",
+        "tid": 96,
+        "instructions": 2697295299,
+        "cycles": 837692222,
+        "branch_misses": 11039,
+        "enabled_ns": 202338887,
+        "running_ns": 202338887,
+        "instructions_per_message": 40.19283203780651,
+        "cycles_per_message": 12.482586830854416,
+        "branch_misses_per_message": 0.00016449391841888428
+      }
+    ],
+    "utc": "2026-10-09T17:51:05.025621+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.202864712,
+    "outer_seconds": 0.204224798,
+    "process_cpu_seconds": 0.404671,
+    "publications_per_second": 330806000.405,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-disruptor",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 47,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 99,
+        "instructions": 1617947970,
+        "cycles": 842461749,
+        "branch_misses": 166153,
+        "enabled_ns": 202310535,
+        "running_ns": 202310535,
+        "instructions_per_message": 24.109303504228592,
+        "cycles_per_message": 12.553658321499825,
+        "branch_misses_per_message": 0.0024758726358413696
+      },
+      {
+        "counter_role": "producer",
+        "tid": 98,
+        "instructions": 2700727733,
+        "cycles": 845192830,
+        "branch_misses": 11650,
+        "enabled_ns": 203995756,
+        "running_ns": 203995756,
+        "instructions_per_message": 40.243979290127754,
+        "cycles_per_message": 12.59435459971428,
+        "branch_misses_per_message": 0.0001735985279083252
+      }
+    ],
+    "utc": "2026-10-09T17:51:05.233599+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201285882,
+    "outer_seconds": 0.203366458,
+    "process_cpu_seconds": 0.401612,
+    "publications_per_second": 333400749.885,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-16",
+    "sha256": "a62c56d8abebeeb5503e610420d5f768f6c5fe38e950f52394f4652479955ef3",
+    "method": "direct",
+    "label": "nop-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 48,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 101,
+        "instructions": 2689932027,
+        "cycles": 834595047,
+        "branch_misses": 157227,
+        "enabled_ns": 200010782,
+        "running_ns": 200010782,
+        "instructions_per_message": 40.083110734820366,
+        "cycles_per_message": 12.43643532693386,
+        "branch_misses_per_message": 0.0023428648710250854
+      },
+      {
+        "counter_role": "producer",
+        "tid": 100,
+        "instructions": 2720197545,
+        "cycles": 841363256,
+        "branch_misses": 13797,
+        "enabled_ns": 203186938,
+        "running_ns": 203186938,
+        "instructions_per_message": 40.534102097153664,
+        "cycles_per_message": 12.537289500236511,
+        "branch_misses_per_message": 0.0002055913209915161
+      }
+    ],
+    "utc": "2026-10-09T17:51:05.440503+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197515657,
+    "outer_seconds": 0.199216667,
+    "process_cpu_seconds": 0.395015,
+    "publications_per_second": 339764781.28,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-0",
+    "sha256": "0cd6d5cfc4ec77b985d6c589e838c2d257a1933996bcb58884126f6c411513fe",
+    "method": "direct",
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 49,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 103,
+        "instructions": 1616118985,
+        "cycles": 823106566,
+        "branch_misses": 140091,
+        "enabled_ns": 197550337,
+        "running_ns": 197550337,
+        "instructions_per_message": 24.082049503922462,
+        "cycles_per_message": 12.265243619680405,
+        "branch_misses_per_message": 0.002087518572807312
+      },
+      {
+        "counter_role": "producer",
+        "tid": 102,
+        "instructions": 2691678969,
+        "cycles": 825599740,
+        "branch_misses": 11962,
+        "enabled_ns": 199047705,
+        "running_ns": 199047705,
+        "instructions_per_message": 40.10914219915867,
+        "cycles_per_message": 12.302394807338715,
+        "branch_misses_per_message": 0.00017824769020080566
+      }
+    ],
+    "utc": "2026-10-09T17:51:05.643663+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205496549,
+    "outer_seconds": 0.207354134,
+    "process_cpu_seconds": 0.410724,
+    "publications_per_second": 326569299.225,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-4",
+    "sha256": "df250eb25f475de83f49ba0be5882343514528d3364f9492b34e916d6246878f",
+    "method": "direct",
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 50,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 105,
+        "instructions": 1884527425,
+        "cycles": 862303022,
+        "branch_misses": 236858,
+        "enabled_ns": 205118261,
+        "running_ns": 205118261,
+        "instructions_per_message": 28.08164693415165,
+        "cycles_per_message": 12.849316328763962,
+        "branch_misses_per_message": 0.003529459238052368
+      },
+      {
+        "counter_role": "producer",
+        "tid": 104,
+        "instructions": 2718999605,
+        "cycles": 864968235,
+        "branch_misses": 13596,
+        "enabled_ns": 207207719,
+        "running_ns": 207207719,
+        "instructions_per_message": 40.516251400113106,
+        "cycles_per_message": 12.8890310972929,
+        "branch_misses_per_message": 0.00020259618759155273
+      }
+    ],
+    "utc": "2026-10-09T17:51:05.854285+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.218475752,
+    "outer_seconds": 0.220567019,
+    "process_cpu_seconds": 0.437203,
+    "publications_per_second": 307168476.985,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-6",
+    "sha256": "a136da7e9dcb89037ebf948df2dea03ba79f0fb29ff2e39c318e26c06f2aed89",
+    "method": "direct",
+    "label": "nop-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 51,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 107,
+        "instructions": 2026286598,
+        "cycles": 922878299,
+        "branch_misses": 441191,
+        "enabled_ns": 218487116,
+        "running_ns": 218487116,
+        "instructions_per_message": 30.194023221731186,
+        "cycles_per_message": 13.751958295702934,
+        "branch_misses_per_message": 0.006574258208274841
+      },
+      {
+        "counter_role": "producer",
+        "tid": 106,
+        "instructions": 2693799951,
+        "cycles": 926313537,
+        "branch_misses": 11294,
+        "enabled_ns": 220413059,
+        "running_ns": 220413059,
+        "instructions_per_message": 40.14074729382992,
+        "cycles_per_message": 13.803147330880165,
+        "branch_misses_per_message": 0.00016829371452331543
+      }
+    ],
+    "utc": "2026-10-09T17:51:06.078529+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.253268882,
+    "outer_seconds": 0.254600185,
+    "process_cpu_seconds": 0.505654,
+    "publications_per_second": 264970822.59,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-12",
+    "sha256": "520d7485866db912393120f9570fbe9e178326e339c3042e4c551b4cb4807737",
+    "method": "direct",
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 52,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 109,
+        "instructions": 2424612161,
+        "cycles": 1056278919,
+        "branch_misses": 530953,
+        "enabled_ns": 253274941,
+        "running_ns": 253274941,
+        "instructions_per_message": 36.129536643624306,
+        "cycles_per_message": 15.739782437682152,
+        "branch_misses_per_message": 0.007911816239356995
+      },
+      {
+        "counter_role": "producer",
+        "tid": 108,
+        "instructions": 3489164948,
+        "cycles": 1059766296,
+        "branch_misses": 43223,
+        "enabled_ns": 254435348,
+        "running_ns": 254435348,
+        "instructions_per_message": 51.992609322071075,
+        "cycles_per_message": 15.791748404502869,
+        "branch_misses_per_message": 0.0006440728902816772
+      }
+    ],
+    "utc": "2026-10-09T17:51:06.337385+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201145166,
+    "outer_seconds": 0.202854322,
+    "process_cpu_seconds": 0.401817,
+    "publications_per_second": 333633988.5,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-8",
+    "sha256": "12ed080587d4112c8c7ddb7c98c99c40b5a53d869a3bfb4f9e6b934856a1cd6f",
+    "method": "direct",
+    "label": "add-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 53,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 111,
+        "instructions": 2154081908,
+        "cycles": 836592622,
+        "branch_misses": 441597,
+        "enabled_ns": 200723016,
+        "running_ns": 200723016,
+        "instructions_per_message": 32.09832173585892,
+        "cycles_per_message": 12.466201514005661,
+        "branch_misses_per_message": 0.0065803080797195435
+      },
+      {
+        "counter_role": "producer",
+        "tid": 110,
+        "instructions": 2735613323,
+        "cycles": 841272296,
+        "branch_misses": 10727,
+        "enabled_ns": 202553820,
+        "running_ns": 202553820,
+        "instructions_per_message": 40.763815090060234,
+        "cycles_per_message": 12.535934090614319,
+        "branch_misses_per_message": 0.0001598447561264038
+      }
+    ],
+    "utc": "2026-10-09T17:51:06.543906+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198994137,
+    "outer_seconds": 0.2006808,
+    "process_cpu_seconds": 0.397911,
+    "publications_per_second": 337240408.244,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-0",
+    "sha256": "0cd6d5cfc4ec77b985d6c589e838c2d257a1933996bcb58884126f6c411513fe",
+    "method": "direct",
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 54,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 113,
+        "instructions": 1616035996,
+        "cycles": 826022088,
+        "branch_misses": 181455,
+        "enabled_ns": 199038478,
+        "running_ns": 199038478,
+        "instructions_per_message": 24.080812871456146,
+        "cycles_per_message": 12.308688282966614,
+        "branch_misses_per_message": 0.0027038902044296265
+      },
+      {
+        "counter_role": "producer",
+        "tid": 112,
+        "instructions": 2697721308,
+        "cycles": 828964442,
+        "branch_misses": 12029,
+        "enabled_ns": 200460114,
+        "running_ns": 200460114,
+        "instructions_per_message": 40.19918006658554,
+        "cycles_per_message": 12.352532774209976,
+        "branch_misses_per_message": 0.00017924606800079346
+      }
+    ],
+    "utc": "2026-10-09T17:51:06.748404+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.306405261,
+    "outer_seconds": 0.307796887,
+    "process_cpu_seconds": 0.611521,
+    "publications_per_second": 219019946.919,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-16",
+    "sha256": "dec928a6d52750c78d1efb5a02bb0bd121852604abfa9f7be99d6f72490f33bd",
+    "method": "direct",
+    "label": "add-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 55,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 115,
+        "instructions": 2685363616,
+        "cycles": 1278216597,
+        "branch_misses": 8982,
+        "enabled_ns": 306399680,
+        "running_ns": 306399680,
+        "instructions_per_message": 40.01503610610962,
+        "cycles_per_message": 19.04691155254841,
+        "branch_misses_per_message": 0.00013384222984313965
+      },
+      {
+        "counter_role": "producer",
+        "tid": 114,
+        "instructions": 4776043366,
+        "cycles": 1280874345,
+        "branch_misses": 83427,
+        "enabled_ns": 307597354,
+        "running_ns": 307597354,
+        "instructions_per_message": 71.16859206557274,
+        "cycles_per_message": 19.086515083909035,
+        "branch_misses_per_message": 0.0012431591749191284
+      }
+    ],
+    "utc": "2026-10-09T17:51:07.060339+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19774518,
+    "outer_seconds": 0.199607164,
+    "process_cpu_seconds": 0.395292,
+    "publications_per_second": 339370416.007,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-2",
+    "sha256": "e0993edaa147fc7e2e12c4e92f7f033ea753869a4ba691accdd01d05661d6c25",
+    "method": "direct",
+    "label": "nop-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 56,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 117,
+        "instructions": 1749841061,
+        "cycles": 822806622,
+        "branch_misses": 144822,
+        "enabled_ns": 197486367,
+        "running_ns": 197486367,
+        "instructions_per_message": 26.07466371357441,
+        "cycles_per_message": 12.260774105787277,
+        "branch_misses_per_message": 0.0021580159664154053
+      },
+      {
+        "counter_role": "producer",
+        "tid": 116,
+        "instructions": 2703569455,
+        "cycles": 827710589,
+        "branch_misses": 12729,
+        "enabled_ns": 199384696,
+        "running_ns": 199384696,
+        "instructions_per_message": 40.28632424771786,
+        "cycles_per_message": 12.333848908543587,
+        "branch_misses_per_message": 0.00018967688083648682
+      }
+    ],
+    "utc": "2026-10-09T17:51:07.263426+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.564444777,
+    "outer_seconds": 0.566589384,
+    "process_cpu_seconds": 1.12622,
+    "publications_per_second": 118893586.644,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-32",
+    "sha256": "eb1a8569a2069dd6446436b168f6f8658279629bd0674f428886e68daa1eb7bd",
+    "method": "direct",
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 57,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 119,
+        "instructions": 3758182272,
+        "cycles": 2346245162,
+        "branch_misses": 9213,
+        "enabled_ns": 564413978,
+        "running_ns": 564413978,
+        "instructions_per_message": 56.00127983093262,
+        "cycles_per_message": 34.96177735924721,
+        "branch_misses_per_message": 0.00013728439807891846
+      },
+      {
+        "counter_role": "producer",
+        "tid": 118,
+        "instructions": 10256096198,
+        "cycles": 2349245266,
+        "branch_misses": 250761,
+        "enabled_ns": 566350471,
+        "running_ns": 566350471,
+        "instructions_per_message": 152.8277426660061,
+        "cycles_per_message": 35.006482392549515,
+        "branch_misses_per_message": 0.003736630082130432
+      }
+    ],
+    "utc": "2026-10-09T17:51:07.834403+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.209521604,
+    "outer_seconds": 0.211328243,
+    "process_cpu_seconds": 0.418984,
+    "publications_per_second": 320295677.003,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-2",
+    "sha256": "e0993edaa147fc7e2e12c4e92f7f033ea753869a4ba691accdd01d05661d6c25",
+    "method": "direct",
+    "label": "nop-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 58,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 121,
+        "instructions": 1755449602,
+        "cycles": 877518799,
+        "branch_misses": 351749,
+        "enabled_ns": 209515769,
+        "running_ns": 209515769,
+        "instructions_per_message": 26.158237487077713,
+        "cycles_per_message": 13.076049074530602,
+        "branch_misses_per_message": 0.005241468548774719
+      },
+      {
+        "counter_role": "producer",
+        "tid": 120,
+        "instructions": 2688365911,
+        "cycles": 878445280,
+        "branch_misses": 12089,
+        "enabled_ns": 211280459,
+        "running_ns": 211280459,
+        "instructions_per_message": 40.0597737878561,
+        "cycles_per_message": 13.089854717254639,
+        "branch_misses_per_message": 0.00018014013767242432
+      }
+    ],
+    "utc": "2026-10-09T17:51:08.049397+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.21337205,
+    "outer_seconds": 0.215044737,
+    "process_cpu_seconds": 0.426522,
+    "publications_per_second": 314515720.311,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-12",
+    "sha256": "0d1dba46c1143ecd402a54d681014bb4e9518728e36716e7e7c23b959244bc77",
+    "method": "direct",
+    "label": "nop-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 59,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 123,
+        "instructions": 2426372171,
+        "cycles": 883302760,
+        "branch_misses": 384528,
+        "enabled_ns": 213408400,
+        "running_ns": 213408400,
+        "instructions_per_message": 36.15576283633709,
+        "cycles_per_message": 13.16223680973053,
+        "branch_misses_per_message": 0.0057299137115478516
+      },
+      {
+        "counter_role": "producer",
+        "tid": 122,
+        "instructions": 2695829773,
+        "cycles": 886737432,
+        "branch_misses": 12436,
+        "enabled_ns": 214913913,
+        "running_ns": 214913913,
+        "instructions_per_message": 40.170993998646736,
+        "cycles_per_message": 13.213417410850525,
+        "branch_misses_per_message": 0.00018531084060668945
+      }
+    ],
+    "utc": "2026-10-09T17:51:08.268181+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.435707086,
+    "outer_seconds": 0.437118019,
+    "process_cpu_seconds": 0.868994,
+    "publications_per_second": 154022888.671,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-24",
+    "sha256": "71ff4e746e7e1cd7364404b650dc47e4ae4126af02562a25cb45a3fa5f6c4473",
+    "method": "direct",
+    "label": "add-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 60,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 125,
+        "instructions": 3221311194,
+        "cycles": 1805979503,
+        "branch_misses": 9053,
+        "enabled_ns": 435719104,
+        "running_ns": 435719104,
+        "instructions_per_message": 48.00127735733986,
+        "cycles_per_message": 26.911191686987877,
+        "branch_misses_per_message": 0.00013490021228790283
+      },
+      {
+        "counter_role": "producer",
+        "tid": 124,
+        "instructions": 7552883765,
+        "cycles": 1805956432,
+        "branch_misses": 167592,
+        "enabled_ns": 436826041,
+        "running_ns": 436826041,
+        "instructions_per_message": 112.54673846065998,
+        "cycles_per_message": 26.910847902297974,
+        "branch_misses_per_message": 0.0024973154067993164
+      }
+    ],
+    "utc": "2026-10-09T17:51:08.709155+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.203113431,
+    "outer_seconds": 0.20446915,
+    "process_cpu_seconds": 0.40578,
+    "publications_per_second": 330400917.702,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-8",
+    "sha256": "12ed080587d4112c8c7ddb7c98c99c40b5a53d869a3bfb4f9e6b934856a1cd6f",
+    "method": "direct",
+    "label": "add-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 61,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 127,
+        "instructions": 2154261695,
+        "cycles": 840857251,
+        "branch_misses": 490729,
+        "enabled_ns": 203097430,
+        "running_ns": 203097430,
+        "instructions_per_message": 32.101000770926476,
+        "cycles_per_message": 12.529749438166618,
+        "branch_misses_per_message": 0.0073124319314956665
+      },
+      {
+        "counter_role": "producer",
+        "tid": 126,
+        "instructions": 2760921994,
+        "cycles": 845486408,
+        "branch_misses": 11541,
+        "enabled_ns": 204332516,
+        "running_ns": 204332516,
+        "instructions_per_message": 41.14094367623329,
+        "cycles_per_message": 12.598729252815247,
+        "branch_misses_per_message": 0.0001719743013381958
+      }
+    ],
+    "utc": "2026-10-09T17:51:08.917171+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196349897,
+    "outer_seconds": 0.198589514,
+    "process_cpu_seconds": 0.390594,
+    "publications_per_second": 341782017.843,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-0",
+    "sha256": "0cd6d5cfc4ec77b985d6c589e838c2d257a1933996bcb58884126f6c411513fe",
+    "method": "direct",
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 62,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 129,
+        "instructions": 1612146131,
+        "cycles": 796394190,
+        "branch_misses": 76148,
+        "enabled_ns": 193774796,
+        "running_ns": 193774796,
+        "instructions_per_message": 24.02284936606884,
+        "cycles_per_message": 11.867198199033737,
+        "branch_misses_per_message": 0.0011346936225891113
+      },
+      {
+        "counter_role": "producer",
+        "tid": 128,
+        "instructions": 2756268552,
+        "cycles": 808704955,
+        "branch_misses": 14387,
+        "enabled_ns": 198357060,
+        "running_ns": 198357060,
+        "instructions_per_message": 41.07160198688507,
+        "cycles_per_message": 12.050642892718315,
+        "branch_misses_per_message": 0.00021438300609588623
+      }
+    ],
+    "utc": "2026-10-09T17:51:09.119259+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205964882,
+    "outer_seconds": 0.207427372,
+    "process_cpu_seconds": 0.409899,
+    "publications_per_second": 325826730.015,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-6",
+    "sha256": "a136da7e9dcb89037ebf948df2dea03ba79f0fb29ff2e39c318e26c06f2aed89",
+    "method": "direct",
+    "label": "nop-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 63,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 131,
+        "instructions": 2019269922,
+        "cycles": 833614088,
+        "branch_misses": 201156,
+        "enabled_ns": 204413939,
+        "running_ns": 204413939,
+        "instructions_per_message": 30.089466601610184,
+        "cycles_per_message": 12.421817898750305,
+        "branch_misses_per_message": 0.002997457981109619
+      },
+      {
+        "counter_role": "producer",
+        "tid": 130,
+        "instructions": 2759763580,
+        "cycles": 840860706,
+        "branch_misses": 14588,
+        "enabled_ns": 207201739,
+        "running_ns": 207201739,
+        "instructions_per_message": 41.12368196249008,
+        "cycles_per_message": 12.529800921678543,
+        "branch_misses_per_message": 0.0002173781394958496
+      }
+    ],
+    "utc": "2026-10-09T17:51:09.331121+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.227206749,
+    "outer_seconds": 0.228965478,
+    "process_cpu_seconds": 0.453664,
+    "publications_per_second": 295364747.286,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-6",
+    "sha256": "502983a7c1f119b3cab5a6f59ce11d2d26293980b7fdf77e6b6070038f7983b3",
+    "method": "direct",
+    "label": "add-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 64,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 133,
+        "instructions": 2013505247,
+        "cycles": 928251357,
+        "branch_misses": 11858,
+        "enabled_ns": 227219353,
+        "running_ns": 227219353,
+        "instructions_per_message": 30.00356625020504,
+        "cycles_per_message": 13.832023099064827,
+        "branch_misses_per_message": 0.0001766979694366455
+      },
+      {
+        "counter_role": "producer",
+        "tid": 132,
+        "instructions": 3242207165,
+        "cycles": 929475165,
+        "branch_misses": 35845,
+        "enabled_ns": 228359862,
+        "running_ns": 228359862,
+        "instructions_per_message": 48.312651589512825,
+        "cycles_per_message": 13.850259259343147,
+        "branch_misses_per_message": 0.0005341321229934692
+      }
+    ],
+    "utc": "2026-10-09T17:51:09.563880+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.220528616,
+    "outer_seconds": 0.222343672,
+    "process_cpu_seconds": 0.440205,
+    "publications_per_second": 304309097.011,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-8",
+    "sha256": "12ed080587d4112c8c7ddb7c98c99c40b5a53d869a3bfb4f9e6b934856a1cd6f",
+    "method": "direct",
+    "label": "add-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 65,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 135,
+        "instructions": 2150703216,
+        "cycles": 910325472,
+        "branch_misses": 196620,
+        "enabled_ns": 219891960,
+        "running_ns": 219891960,
+        "instructions_per_message": 32.047975301742554,
+        "cycles_per_message": 13.564906597137451,
+        "branch_misses_per_message": 0.002929866313934326
+      },
+      {
+        "counter_role": "producer",
+        "tid": 134,
+        "instructions": 3137582657,
+        "cycles": 913773876,
+        "branch_misses": 29860,
+        "enabled_ns": 222090422,
+        "running_ns": 222090422,
+        "instructions_per_message": 46.75362493097782,
+        "cycles_per_message": 13.61629182100296,
+        "branch_misses_per_message": 0.000444948673248291
+      }
+    ],
+    "utc": "2026-10-09T17:51:09.790384+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.247860506,
+    "outer_seconds": 0.249783635,
+    "process_cpu_seconds": 0.495392,
+    "publications_per_second": 270752549.823,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-12",
+    "sha256": "520d7485866db912393120f9570fbe9e178326e339c3042e4c551b4cb4807737",
+    "method": "direct",
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 66,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 137,
+        "instructions": 2416548955,
+        "cycles": 1018503347,
+        "branch_misses": 30085,
+        "enabled_ns": 247868471,
+        "running_ns": 247868471,
+        "instructions_per_message": 36.009385511279106,
+        "cycles_per_message": 15.176882550120354,
+        "branch_misses_per_message": 0.00044830143451690674
+      },
+      {
+        "counter_role": "producer",
+        "tid": 136,
+        "instructions": 3727573672,
+        "cycles": 1019769538,
+        "branch_misses": 50782,
+        "enabled_ns": 249605108,
+        "running_ns": 249605108,
+        "instructions_per_message": 55.54517614841461,
+        "cycles_per_message": 15.195750266313553,
+        "branch_misses_per_message": 0.0007567107677459717
+      }
+    ],
+    "utc": "2026-10-09T17:51:10.043780+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.239799554,
+    "outer_seconds": 0.24132927,
+    "process_cpu_seconds": 0.478393,
+    "publications_per_second": 279853998.394,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-12",
+    "sha256": "0d1dba46c1143ecd402a54d681014bb4e9518728e36716e7e7c23b959244bc77",
+    "method": "direct",
+    "label": "nop-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 67,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 139,
+        "instructions": 2429945277,
+        "cycles": 970735210,
+        "branch_misses": 688719,
+        "enabled_ns": 239828561,
+        "running_ns": 239828561,
+        "instructions_per_message": 36.209006264805794,
+        "cycles_per_message": 14.465081840753555,
+        "branch_misses_per_message": 0.010262712836265564
+      },
+      {
+        "counter_role": "producer",
+        "tid": 138,
+        "instructions": 2763035591,
+        "cycles": 971533044,
+        "branch_misses": 14399,
+        "enabled_ns": 241089936,
+        "running_ns": 241089936,
+        "instructions_per_message": 41.172438725829124,
+        "cycles_per_message": 14.476970493793488,
+        "branch_misses_per_message": 0.0002145618200302124
+      }
+    ],
+    "utc": "2026-10-09T17:51:10.288834+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.219600465,
+    "outer_seconds": 0.221068114,
+    "process_cpu_seconds": 0.43805,
+    "publications_per_second": 305595272.76,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-8",
+    "sha256": "df4274060221fbd03c1531d1f9ea784315a711c9ec4d5c6113595f80af05edd5",
+    "method": "direct",
+    "label": "nop-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 68,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 141,
+        "instructions": 2155497020,
+        "cycles": 881244849,
+        "branch_misses": 332822,
+        "enabled_ns": 219571459,
+        "running_ns": 219571459,
+        "instructions_per_message": 32.119408547878265,
+        "cycles_per_message": 13.131571546196938,
+        "branch_misses_per_message": 0.004959434270858765
+      },
+      {
+        "counter_role": "producer",
+        "tid": 140,
+        "instructions": 2820514853,
+        "cycles": 882323219,
+        "branch_misses": 18139,
+        "enabled_ns": 220806214,
+        "running_ns": 220806214,
+        "instructions_per_message": 42.02894647419453,
+        "cycles_per_message": 13.147640511393547,
+        "branch_misses_per_message": 0.00027029216289520264
+      }
+    ],
+    "utc": "2026-10-09T17:51:10.513861+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201721725,
+    "outer_seconds": 0.203304571,
+    "process_cpu_seconds": 0.402831,
+    "publications_per_second": 332680399.198,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-2",
+    "sha256": "e0993edaa147fc7e2e12c4e92f7f033ea753869a4ba691accdd01d05661d6c25",
+    "method": "direct",
+    "label": "nop-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 69,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 143,
+        "instructions": 1745950377,
+        "cycles": 805232393,
+        "branch_misses": 46945,
+        "enabled_ns": 201757649,
+        "running_ns": 201757649,
+        "instructions_per_message": 26.016688004136086,
+        "cycles_per_message": 11.998897686600685,
+        "branch_misses_per_message": 0.0006995350122451782
+      },
+      {
+        "counter_role": "producer",
+        "tid": 142,
+        "instructions": 2752543113,
+        "cycles": 805867662,
+        "branch_misses": 15743,
+        "enabled_ns": 202989469,
+        "running_ns": 202989469,
+        "instructions_per_message": 41.016088619828224,
+        "cycles_per_message": 12.00836393237114,
+        "branch_misses_per_message": 0.00023458898067474365
+      }
+    ],
+    "utc": "2026-10-09T17:51:10.721184+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.211285363,
+    "outer_seconds": 0.212649828,
+    "process_cpu_seconds": 0.421945,
+    "publications_per_second": 317621926.323,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-8",
+    "sha256": "df4274060221fbd03c1531d1f9ea784315a711c9ec4d5c6113595f80af05edd5",
+    "method": "direct",
+    "label": "nop-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 70,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 145,
+        "instructions": 2154440812,
+        "cycles": 854535085,
+        "branch_misses": 284225,
+        "enabled_ns": 211259439,
+        "running_ns": 211259439,
+        "instructions_per_message": 32.103669822216034,
+        "cycles_per_message": 12.733565047383308,
+        "branch_misses_per_message": 0.00423528254032135
+      },
+      {
+        "counter_role": "producer",
+        "tid": 144,
+        "instructions": 2749914147,
+        "cycles": 855410577,
+        "branch_misses": 14721,
+        "enabled_ns": 212535462,
+        "running_ns": 212535462,
+        "instructions_per_message": 40.97691397368908,
+        "cycles_per_message": 12.746610894799232,
+        "branch_misses_per_message": 0.00021935999393463135
+      }
+    ],
+    "utc": "2026-10-09T17:51:10.937974+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.269359418,
+    "outer_seconds": 0.273313832,
+    "process_cpu_seconds": 0.537605,
+    "publications_per_second": 249142445.058,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-8",
+    "sha256": "12ed080587d4112c8c7ddb7c98c99c40b5a53d869a3bfb4f9e6b934856a1cd6f",
+    "method": "direct",
+    "label": "add-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 71,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 147,
+        "instructions": 2187074249,
+        "cycles": 1102358170,
+        "branch_misses": 1790463,
+        "enabled_ns": 269414122,
+        "running_ns": 269414122,
+        "instructions_per_message": 32.589945927262306,
+        "cycles_per_message": 16.426416784524918,
+        "branch_misses_per_message": 0.026679977774620056
+      },
+      {
+        "counter_role": "producer",
+        "tid": 146,
+        "instructions": 3021176831,
+        "cycles": 1105041080,
+        "branch_misses": 26849,
+        "enabled_ns": 270578014,
+        "running_ns": 270578014,
+        "instructions_per_message": 45.01904295384884,
+        "cycles_per_message": 16.466395258903503,
+        "branch_misses_per_message": 0.0004000812768936157
+      }
+    ],
+    "utc": "2026-10-09T17:51:11.215039+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.213290346,
+    "outer_seconds": 0.215368388,
+    "process_cpu_seconds": 0.426549,
+    "publications_per_second": 314636200.178,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-6",
+    "sha256": "502983a7c1f119b3cab5a6f59ce11d2d26293980b7fdf77e6b6070038f7983b3",
+    "method": "direct",
+    "label": "add-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 72,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 149,
+        "instructions": 2018009506,
+        "cycles": 875135929,
+        "branch_misses": 214232,
+        "enabled_ns": 213317079,
+        "running_ns": 213317079,
+        "instructions_per_message": 30.07068493962288,
+        "cycles_per_message": 13.040541544556618,
+        "branch_misses_per_message": 0.003192305564880371
+      },
+      {
+        "counter_role": "producer",
+        "tid": 148,
+        "instructions": 2792806434,
+        "cycles": 876845098,
+        "branch_misses": 21378,
+        "enabled_ns": 215140108,
+        "running_ns": 215140108,
+        "instructions_per_message": 41.616058856248856,
+        "cycles_per_message": 13.066010147333145,
+        "branch_misses_per_message": 0.0003185570240020752
+      }
+    ],
+    "utc": "2026-10-09T17:51:11.434422+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.213385135,
+    "outer_seconds": 0.214646205,
+    "process_cpu_seconds": 0.426069,
+    "publications_per_second": 314496433.878,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-6",
+    "sha256": "502983a7c1f119b3cab5a6f59ce11d2d26293980b7fdf77e6b6070038f7983b3",
+    "method": "direct",
+    "label": "add-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 73,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 151,
+        "instructions": 2017919040,
+        "cycles": 874186472,
+        "branch_misses": 215583,
+        "enabled_ns": 213393381,
+        "running_ns": 213393381,
+        "instructions_per_message": 30.069336891174316,
+        "cycles_per_message": 13.02639353275299,
+        "branch_misses_per_message": 0.0032124370336532593
+      },
+      {
+        "counter_role": "producer",
+        "tid": 150,
+        "instructions": 2789435186,
+        "cycles": 879078986,
+        "branch_misses": 21126,
+        "enabled_ns": 214530424,
+        "running_ns": 214530424,
+        "instructions_per_message": 41.56582334637642,
+        "cycles_per_message": 13.099297672510147,
+        "branch_misses_per_message": 0.0003148019313812256
+      }
+    ],
+    "utc": "2026-10-09T17:51:11.652633+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.436731299,
+    "outer_seconds": 0.438918917,
+    "process_cpu_seconds": 0.871959,
+    "publications_per_second": 153661677.452,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-24",
+    "sha256": "71ff4e746e7e1cd7364404b650dc47e4ae4126af02562a25cb45a3fa5f6c4473",
+    "method": "direct",
+    "label": "add-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 74,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 153,
+        "instructions": 3221364296,
+        "cycles": 1799646113,
+        "branch_misses": 10820,
+        "enabled_ns": 436718641,
+        "running_ns": 436718641,
+        "instructions_per_message": 48.002068638801575,
+        "cycles_per_message": 26.816816821694374,
+        "branch_misses_per_message": 0.00016123056411743164
+      },
+      {
+        "counter_role": "producer",
+        "tid": 152,
+        "instructions": 7576735705,
+        "cycles": 1799579750,
+        "branch_misses": 168532,
+        "enabled_ns": 438662655,
+        "running_ns": 438662655,
+        "instructions_per_message": 112.90216006338596,
+        "cycles_per_message": 26.815827935934067,
+        "branch_misses_per_message": 0.002511322498321533
+      }
+    ],
+    "utc": "2026-10-09T17:51:12.096382+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.199376558,
+    "outer_seconds": 0.200793623,
+    "process_cpu_seconds": 0.3983,
+    "publications_per_second": 336593552.789,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-2",
+    "sha256": "2cfaa4b2925c948d18312e3a63d82316fe33bae7d2145c261ef07fab78fb7a5e",
+    "method": "direct",
+    "label": "add-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 75,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 155,
+        "instructions": 1745742927,
+        "cycles": 809895024,
+        "branch_misses": 34909,
+        "enabled_ns": 199402942,
+        "running_ns": 199402942,
+        "instructions_per_message": 26.013596758246422,
+        "cycles_per_message": 12.068376302719116,
+        "branch_misses_per_message": 0.0005201846361160278
+      },
+      {
+        "counter_role": "producer",
+        "tid": 154,
+        "instructions": 2706790774,
+        "cycles": 814799194,
+        "branch_misses": 11367,
+        "enabled_ns": 200606869,
+        "running_ns": 200606869,
+        "instructions_per_message": 40.33432564139366,
+        "cycles_per_message": 12.141454130411148,
+        "branch_misses_per_message": 0.0001693814992904663
+      }
+    ],
+    "utc": "2026-10-09T17:51:12.301187+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.221300093,
+    "outer_seconds": 0.222608301,
+    "process_cpu_seconds": 0.44188,
+    "publications_per_second": 303248241.292,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-6",
+    "sha256": "a136da7e9dcb89037ebf948df2dea03ba79f0fb29ff2e39c318e26c06f2aed89",
+    "method": "direct",
+    "label": "nop-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 76,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 157,
+        "instructions": 2023413092,
+        "cycles": 905437979,
+        "branch_misses": 331174,
+        "enabled_ns": 221335617,
+        "running_ns": 221335617,
+        "instructions_per_message": 30.151204645633698,
+        "cycles_per_message": 13.492077276110649,
+        "branch_misses_per_message": 0.004934877157211304
+      },
+      {
+        "counter_role": "producer",
+        "tid": 156,
+        "instructions": 2740118073,
+        "cycles": 905770166,
+        "branch_misses": 12038,
+        "enabled_ns": 222481457,
+        "running_ns": 222481457,
+        "instructions_per_message": 40.83094109594822,
+        "cycles_per_message": 13.49702724814415,
+        "branch_misses_per_message": 0.00017938017845153809
+      }
+    ],
+    "utc": "2026-10-09T17:51:12.527779+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198388695,
+    "outer_seconds": 0.199671505,
+    "process_cpu_seconds": 0.396248,
+    "publications_per_second": 338269597.469,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-8",
+    "sha256": "df4274060221fbd03c1531d1f9ea784315a711c9ec4d5c6113595f80af05edd5",
+    "method": "direct",
+    "label": "nop-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 77,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 159,
+        "instructions": 2148927879,
+        "cycles": 811738494,
+        "branch_misses": 46906,
+        "enabled_ns": 198408536,
+        "running_ns": 198408536,
+        "instructions_per_message": 32.02152071893215,
+        "cycles_per_message": 12.095846146345139,
+        "branch_misses_per_message": 0.0006989538669586182
+      },
+      {
+        "counter_role": "producer",
+        "tid": 158,
+        "instructions": 2685442880,
+        "cycles": 812386450,
+        "branch_misses": 10788,
+        "enabled_ns": 199537195,
+        "running_ns": 199537195,
+        "instructions_per_message": 40.01621723175049,
+        "cycles_per_message": 12.10550144314766,
+        "branch_misses_per_message": 0.00016075372695922852
+      }
+    ],
+    "utc": "2026-10-09T17:51:12.731628+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.313524366,
+    "outer_seconds": 0.315681907,
+    "process_cpu_seconds": 0.62606,
+    "publications_per_second": 214046725.797,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-16",
+    "sha256": "dec928a6d52750c78d1efb5a02bb0bd121852604abfa9f7be99d6f72490f33bd",
+    "method": "direct",
+    "label": "add-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 78,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 161,
+        "instructions": 2684810719,
+        "cycles": 1281217662,
+        "branch_misses": 12842,
+        "enabled_ns": 313494726,
+        "running_ns": 313494726,
+        "instructions_per_message": 40.006797298789024,
+        "cycles_per_message": 19.091630905866623,
+        "branch_misses_per_message": 0.0001913607120513916
+      },
+      {
+        "counter_role": "producer",
+        "tid": 160,
+        "instructions": 4929902719,
+        "cycles": 1282061627,
+        "branch_misses": 87648,
+        "enabled_ns": 315168064,
+        "running_ns": 315168064,
+        "instructions_per_message": 73.46127508580685,
+        "cycles_per_message": 19.10420696437359,
+        "branch_misses_per_message": 0.0013060569763183594
+      }
+    ],
+    "utc": "2026-10-09T17:51:13.051582+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.222136451,
+    "outer_seconds": 0.226164823,
+    "process_cpu_seconds": 0.444016,
+    "publications_per_second": 302106492.194,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-0",
+    "sha256": "0cd6d5cfc4ec77b985d6c589e838c2d257a1933996bcb58884126f6c411513fe",
+    "method": "direct",
+    "label": "nop-0",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 79,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 163,
+        "instructions": 1613460026,
+        "cycles": 907467973,
+        "branch_misses": 152785,
+        "enabled_ns": 222160413,
+        "running_ns": 222160413,
+        "instructions_per_message": 24.04242792725563,
+        "cycles_per_message": 13.522326543927193,
+        "branch_misses_per_message": 0.002276673913002014
+      },
+      {
+        "counter_role": "producer",
+        "tid": 162,
+        "instructions": 3130525621,
+        "cycles": 906116679,
+        "branch_misses": 30381,
+        "enabled_ns": 223755405,
+        "running_ns": 223755405,
+        "instructions_per_message": 46.648466899991035,
+        "cycles_per_message": 13.502190694212914,
+        "branch_misses_per_message": 0.00045271217823028564
+      }
+    ],
+    "utc": "2026-10-09T17:51:13.281717+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.568172772,
+    "outer_seconds": 0.569945577,
+    "process_cpu_seconds": 1.133228,
+    "publications_per_second": 118113481.158,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 32,
+    "loop_instructions": 56,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-32",
+    "sha256": "eb1a8569a2069dd6446436b168f6f8658279629bd0674f428886e68daa1eb7bd",
+    "method": "direct",
+    "label": "add-32",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 80,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 165,
+        "instructions": 3758182232,
+        "cycles": 2344376919,
+        "branch_misses": 9010,
+        "enabled_ns": 568155770,
+        "running_ns": 568155770,
+        "instructions_per_message": 56.00127923488617,
+        "cycles_per_message": 34.93393836915493,
+        "branch_misses_per_message": 0.00013425946235656738
+      },
+      {
+        "counter_role": "producer",
+        "tid": 164,
+        "instructions": 10605038006,
+        "cycles": 2347172105,
+        "branch_misses": 260582,
+        "enabled_ns": 569643546,
+        "running_ns": 569643546,
+        "instructions_per_message": 158.02738079428673,
+        "cycles_per_message": 34.975589886307716,
+        "branch_misses_per_message": 0.00388297438621521
+      }
+    ],
+    "utc": "2026-10-09T17:51:13.856192+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19578436,
+    "outer_seconds": 0.197181656,
+    "process_cpu_seconds": 0.391142,
+    "publications_per_second": 342769279.426,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-disruptor",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 81,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 167,
+        "instructions": 1611552551,
+        "cycles": 803747154,
+        "branch_misses": 30475,
+        "enabled_ns": 195788922,
+        "running_ns": 195788922,
+        "instructions_per_message": 24.014004334807396,
+        "cycles_per_message": 11.976765900850296,
+        "branch_misses_per_message": 0.0004541128873825073
+      },
+      {
+        "counter_role": "producer",
+        "tid": 166,
+        "instructions": 2685644519,
+        "cycles": 804513830,
+        "branch_misses": 9542,
+        "enabled_ns": 197059336,
+        "running_ns": 197059336,
+        "instructions_per_message": 40.019221886992455,
+        "cycles_per_message": 11.98819026350975,
+        "branch_misses_per_message": 0.00014218688011169434
+      }
+    ],
+    "utc": "2026-10-09T17:51:14.057637+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.236454431,
+    "outer_seconds": 0.238580363,
+    "process_cpu_seconds": 0.472895,
+    "publications_per_second": 283813095.471,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-12",
+    "sha256": "520d7485866db912393120f9570fbe9e178326e339c3042e4c551b4cb4807737",
+    "method": "direct",
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 82,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 169,
+        "instructions": 2416004735,
+        "cycles": 972896033,
+        "branch_misses": 8675,
+        "enabled_ns": 236476523,
+        "running_ns": 236476523,
+        "instructions_per_message": 36.00127600133419,
+        "cycles_per_message": 14.497280612587929,
+        "branch_misses_per_message": 0.00012926757335662842
+      },
+      {
+        "counter_role": "producer",
+        "tid": 168,
+        "instructions": 3513291882,
+        "cycles": 976322971,
+        "branch_misses": 44155,
+        "enabled_ns": 238342294,
+        "running_ns": 238342294,
+        "instructions_per_message": 52.3521286547184,
+        "cycles_per_message": 14.54834596812725,
+        "branch_misses_per_message": 0.0006579607725143433
+      }
+    ],
+    "utc": "2026-10-09T17:51:14.300785+00:00"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.882080782,
+    "outer_seconds": 0.882512477,
+    "process_cpu_seconds": 1.757921,
+    "publications_per_second": 76080179.2415,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-spmc",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 22,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 83,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 171,
+        "instructions": 2338940475,
+        "cycles": 3748142354,
+        "branch_misses": 12911149,
+        "enabled_ns": 882083626,
+        "running_ns": 882083626,
+        "instructions_per_message": 34.852929040789604,
+        "cycles_per_message": 55.851673394441605,
+        "branch_misses_per_message": 0.19239111244678497
+      },
+      {
+        "counter_role": "producer",
+        "tid": 170,
+        "instructions": 2097629494,
+        "cycles": 3746691706,
+        "branch_misses": 13321,
+        "enabled_ns": 882243036,
+        "running_ns": 882243036,
+        "instructions_per_message": 31.257115215063095,
+        "cycles_per_message": 55.83005705475807,
+        "branch_misses_per_message": 0.00019849836826324463
+      }
+    ],
+    "utc": "2026-10-09T17:51:15.187390+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.234947127,
+    "outer_seconds": 0.23621019,
+    "process_cpu_seconds": 0.469252,
+    "publications_per_second": 285633899.239,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 12,
+    "loop_instructions": 36,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-12",
+    "sha256": "520d7485866db912393120f9570fbe9e178326e339c3042e4c551b4cb4807737",
+    "method": "direct",
+    "label": "add-12",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 84,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 173,
+        "instructions": 2416039990,
+        "cycles": 968058982,
+        "branch_misses": 10521,
+        "enabled_ns": 234955193,
+        "running_ns": 234955193,
+        "instructions_per_message": 36.00180134177208,
+        "cycles_per_message": 14.425202935934067,
+        "branch_misses_per_message": 0.0001567751169204712
+      },
+      {
+        "counter_role": "producer",
+        "tid": 172,
+        "instructions": 3557377255,
+        "cycles": 971352731,
+        "branch_misses": 45308,
+        "enabled_ns": 236061818,
+        "running_ns": 236061818,
+        "instructions_per_message": 53.0090519040823,
+        "cycles_per_message": 14.474283620715141,
+        "branch_misses_per_message": 0.0006751418113708496
+      }
+    ],
+    "utc": "2026-10-09T17:51:15.427527+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.20298577,
+    "outer_seconds": 0.204350265,
+    "process_cpu_seconds": 0.405498,
+    "publications_per_second": 330608712.128,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-4",
+    "sha256": "df250eb25f475de83f49ba0be5882343514528d3364f9492b34e916d6246878f",
+    "method": "direct",
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 85,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 175,
+        "instructions": 1880142092,
+        "cycles": 823182067,
+        "branch_misses": 57499,
+        "enabled_ns": 202953580,
+        "running_ns": 202953580,
+        "instructions_per_message": 28.01630038022995,
+        "cycles_per_message": 12.266368672251701,
+        "branch_misses_per_message": 0.0008568018674850464
+      },
+      {
+        "counter_role": "producer",
+        "tid": 174,
+        "instructions": 2706915087,
+        "cycles": 826406038,
+        "branch_misses": 12309,
+        "enabled_ns": 204182005,
+        "running_ns": 204182005,
+        "instructions_per_message": 40.33617804944515,
+        "cycles_per_message": 12.314409583806992,
+        "branch_misses_per_message": 0.0001834183931350708
+      }
+    ],
+    "utc": "2026-10-09T17:51:15.635858+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196535407,
+    "outer_seconds": 0.19811105,
+    "process_cpu_seconds": 0.392843,
+    "publications_per_second": 341459409.398,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 24,
+    "loop_instructions": 48,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-24",
+    "sha256": "15f55c27d65f36511ae041084d8d1841b51d6a65a5dc31a1fdd134ce8da15d86",
+    "method": "direct",
+    "label": "nop-24",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 86,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 177,
+        "instructions": 3222855661,
+        "cycles": 793062661,
+        "branch_misses": 69100,
+        "enabled_ns": 196531415,
+        "running_ns": 196531415,
+        "instructions_per_message": 48.02429170906544,
+        "cycles_per_message": 11.817554548382759,
+        "branch_misses_per_message": 0.001029670238494873
+      },
+      {
+        "counter_role": "producer",
+        "tid": 176,
+        "instructions": 2696839686,
+        "cycles": 794863808,
+        "branch_misses": 12708,
+        "enabled_ns": 197874946,
+        "running_ns": 197874946,
+        "instructions_per_message": 40.1860428750515,
+        "cycles_per_message": 11.844393730163574,
+        "branch_misses_per_message": 0.00018936395645141602
+      }
+    ],
+    "utc": "2026-10-09T17:51:15.838347+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198417599,
+    "outer_seconds": 0.199801851,
+    "process_cpu_seconds": 0.396476,
+    "publications_per_second": 338220320.87,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-8",
+    "sha256": "12ed080587d4112c8c7ddb7c98c99c40b5a53d869a3bfb4f9e6b934856a1cd6f",
+    "method": "direct",
+    "label": "add-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 87,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 179,
+        "instructions": 2152308854,
+        "cycles": 801439807,
+        "branch_misses": 234362,
+        "enabled_ns": 198438713,
+        "running_ns": 198438713,
+        "instructions_per_message": 32.07190117239952,
+        "cycles_per_message": 11.942383751273155,
+        "branch_misses_per_message": 0.0034922659397125244
+      },
+      {
+        "counter_role": "producer",
+        "tid": 178,
+        "instructions": 2955103907,
+        "cycles": 805668394,
+        "branch_misses": 22469,
+        "enabled_ns": 199636560,
+        "running_ns": 199636560,
+        "instructions_per_message": 44.03447966277599,
+        "cycles_per_message": 12.005394607782364,
+        "branch_misses_per_message": 0.000334814190864563
+      }
+    ],
+    "utc": "2026-10-09T17:51:16.042423+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200289932,
+    "outer_seconds": 0.202152246,
+    "process_cpu_seconds": 0.400644,
+    "publications_per_second": 335058598.951,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 2,
+    "loop_instructions": 26,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-2",
+    "sha256": "2cfaa4b2925c948d18312e3a63d82316fe33bae7d2145c261ef07fab78fb7a5e",
+    "method": "direct",
+    "label": "add-2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-2",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 88,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 181,
+        "instructions": 1745619506,
+        "cycles": 806746652,
+        "branch_misses": 26058,
+        "enabled_ns": 200272141,
+        "running_ns": 200272141,
+        "instructions_per_message": 26.011757642030716,
+        "cycles_per_message": 12.02146190404892,
+        "branch_misses_per_message": 0.0003882944583892822
+      },
+      {
+        "counter_role": "producer",
+        "tid": 180,
+        "instructions": 2757781500,
+        "cycles": 811203375,
+        "branch_misses": 15057,
+        "enabled_ns": 201968373,
+        "running_ns": 201968373,
+        "instructions_per_message": 41.09414666891098,
+        "cycles_per_message": 12.087872251868248,
+        "branch_misses_per_message": 0.00022436678409576416
+      }
+    ],
+    "utc": "2026-10-09T17:51:16.249058+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.220065221,
+    "outer_seconds": 0.221722329,
+    "process_cpu_seconds": 0.439652,
+    "publications_per_second": 304949885.743,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 8,
+    "loop_instructions": 32,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-8",
+    "sha256": "df4274060221fbd03c1531d1f9ea784315a711c9ec4d5c6113595f80af05edd5",
+    "method": "direct",
+    "label": "nop-8",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-8",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 89,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 183,
+        "instructions": 2164322346,
+        "cycles": 894922728,
+        "branch_misses": 723790,
+        "enabled_ns": 220077877,
+        "running_ns": 220077877,
+        "instructions_per_message": 32.25091615319252,
+        "cycles_per_message": 13.335387825965881,
+        "branch_misses_per_message": 0.010785311460494995
+      },
+      {
+        "counter_role": "producer",
+        "tid": 182,
+        "instructions": 2878194831,
+        "cycles": 899036000,
+        "branch_misses": 22967,
+        "enabled_ns": 221549089,
+        "running_ns": 221549089,
+        "instructions_per_message": 42.88844512403011,
+        "cycles_per_message": 13.396680355072021,
+        "branch_misses_per_message": 0.0003422349691390991
+      }
+    ],
+    "utc": "2026-10-09T17:51:16.475494+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.309682505,
+    "outer_seconds": 0.311472373,
+    "process_cpu_seconds": 0.618393,
+    "publications_per_second": 216702147.898,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-16",
+    "sha256": "dec928a6d52750c78d1efb5a02bb0bd121852604abfa9f7be99d6f72490f33bd",
+    "method": "direct",
+    "label": "add-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 90,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 185,
+        "instructions": 2684440139,
+        "cycles": 1277074835,
+        "branch_misses": 8705,
+        "enabled_ns": 309678058,
+        "running_ns": 309678058,
+        "instructions_per_message": 40.00127522647381,
+        "cycles_per_message": 19.0298979729414,
+        "branch_misses_per_message": 0.00012971460819244385
+      },
+      {
+        "counter_role": "producer",
+        "tid": 184,
+        "instructions": 5050288982,
+        "cycles": 1280477081,
+        "branch_misses": 90938,
+        "enabled_ns": 311235418,
+        "running_ns": 311235418,
+        "instructions_per_message": 75.25517019629478,
+        "cycles_per_message": 19.080595389008522,
+        "branch_misses_per_message": 0.0013550817966461182
+      }
+    ],
+    "utc": "2026-10-09T17:51:16.791624+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197139777,
+    "outer_seconds": 0.19919171,
+    "process_cpu_seconds": 0.394306,
+    "publications_per_second": 340412599.736,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "label": "stock-disruptor",
+    "family": "stock",
+    "extra_instructions": 0,
+    "loop_instructions": 24,
+    "method": "stock",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 91,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 187,
+        "instructions": 1612793422,
+        "cycles": 804364155,
+        "branch_misses": 68290,
+        "enabled_ns": 197106083,
+        "running_ns": 197106083,
+        "instructions_per_message": 24.032494753599167,
+        "cycles_per_message": 11.985959932208061,
+        "branch_misses_per_message": 0.0010176002979278564
+      },
+      {
+        "counter_role": "producer",
+        "tid": 186,
+        "instructions": 2711347853,
+        "cycles": 805348319,
+        "branch_misses": 11604,
+        "enabled_ns": 198861335,
+        "running_ns": 198861335,
+        "instructions_per_message": 40.40223141014576,
+        "cycles_per_message": 12.000625118613243,
+        "branch_misses_per_message": 0.0001729130744934082
+      }
+    ],
+    "utc": "2026-10-09T17:51:16.994777+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.20843332,
+    "outer_seconds": 0.210199904,
+    "process_cpu_seconds": 0.416553,
+    "publications_per_second": 321968023.155,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "nop",
+    "extra_instructions": 6,
+    "loop_instructions": 30,
+    "binary": "/tmp/bring-disruptor-padding/direct-nop-6",
+    "sha256": "a136da7e9dcb89037ebf948df2dea03ba79f0fb29ff2e39c318e26c06f2aed89",
+    "method": "direct",
+    "label": "nop-6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-6",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 92,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 189,
+        "instructions": 2018426403,
+        "cycles": 847484383,
+        "branch_misses": 165643,
+        "enabled_ns": 208426096,
+        "running_ns": 208426096,
+        "instructions_per_message": 30.07689718902111,
+        "cycles_per_message": 12.628501400351524,
+        "branch_misses_per_message": 0.0024682730436325073
+      },
+      {
+        "counter_role": "producer",
+        "tid": 188,
+        "instructions": 2695496203,
+        "cycles": 850497946,
+        "branch_misses": 10121,
+        "enabled_ns": 209999674,
+        "running_ns": 209999674,
+        "instructions_per_message": 40.166023418307304,
+        "cycles_per_message": 12.67340698838234,
+        "branch_misses_per_message": 0.00015081465244293213
+      }
+    ],
+    "utc": "2026-10-09T17:51:17.209926+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.23275504,
+    "outer_seconds": 0.234152267,
+    "process_cpu_seconds": 0.464941,
+    "publications_per_second": 288323999.343,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 4,
+    "loop_instructions": 28,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-4",
+    "sha256": "df250eb25f475de83f49ba0be5882343514528d3364f9492b34e916d6246878f",
+    "method": "direct",
+    "label": "add-4",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 93,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 191,
+        "instructions": 1884748978,
+        "cycles": 939927552,
+        "branch_misses": 103444,
+        "enabled_ns": 232778709,
+        "running_ns": 232778709,
+        "instructions_per_message": 28.08494833111763,
+        "cycles_per_message": 14.006011962890625,
+        "branch_misses_per_message": 0.001541435718536377
+      },
+      {
+        "counter_role": "producer",
+        "tid": 190,
+        "instructions": 3335562293,
+        "cycles": 943854447,
+        "branch_misses": 37290,
+        "enabled_ns": 233993698,
+        "running_ns": 233993698,
+        "instructions_per_message": 49.703751400113106,
+        "cycles_per_message": 14.06452725827694,
+        "branch_misses_per_message": 0.0005556643009185791
+      }
+    ],
+    "utc": "2026-10-09T17:51:17.448437+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.311261575,
+    "outer_seconds": 0.312616082,
+    "process_cpu_seconds": 0.621298,
+    "publications_per_second": 215602790.033,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "family": "add",
+    "extra_instructions": 16,
+    "loop_instructions": 40,
+    "binary": "/tmp/bring-disruptor-padding/direct-add-16",
+    "sha256": "dec928a6d52750c78d1efb5a02bb0bd121852604abfa9f7be99d6f72490f33bd",
+    "method": "direct",
+    "label": "add-16",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-16",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 94,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 193,
+        "instructions": 2684440165,
+        "cycles": 1277699674,
+        "branch_misses": 8743,
+        "enabled_ns": 311213559,
+        "running_ns": 311213559,
+        "instructions_per_message": 40.001275613904,
+        "cycles_per_message": 19.0392087996006,
+        "branch_misses_per_message": 0.00013028085231781006
+      },
+      {
+        "counter_role": "producer",
+        "tid": 192,
+        "instructions": 5026851289,
+        "cycles": 1278721145,
+        "branch_misses": 90190,
+        "enabled_ns": 312492868,
+        "running_ns": 312492868,
+        "instructions_per_message": 74.90592135488987,
+        "cycles_per_message": 19.054429903626442,
+        "branch_misses_per_message": 0.0013439357280731201
+      }
+    ],
+    "utc": "2026-10-09T17:51:17.765654+00:00"
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "stage": "validation",
+    "target": "benchmark_spmc_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue_validate",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/benchmark_spmc_queue-validation-long.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "validation",
+    "target": "benchmark_optimized_broadcast_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_validate",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/benchmark_optimized_broadcast_queue-validation-long.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "validation",
+    "target": "benchmark_optimized_broadcast_queue_2",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2_validate",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/benchmark_optimized_broadcast_queue_2-validation-long.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "validation",
+    "target": "benchmark_optimized_broadcast_buffer",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer_validate",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/benchmark_optimized_broadcast_buffer-validation-long.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "validation",
+    "target": "benchmark_disruptor",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_disruptor_validate",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/benchmark_disruptor-validation-long.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "timing",
+    "pass": 1,
+    "target": "benchmark_optimized_broadcast_queue_2",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass1-benchmark_optimized_broadcast_queue_2.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      2.64599609375,
+      1.31298828125,
+      1.11865234375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 1,
+    "target": "benchmark_disruptor",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_disruptor",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass1-benchmark_disruptor.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      2.64599609375,
+      1.31298828125,
+      1.11865234375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 1,
+    "target": "benchmark_spmc_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass1-benchmark_spmc_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      3.181640625,
+      1.46875,
+      1.17138671875
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 1,
+    "target": "benchmark_optimized_broadcast_buffer",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass1-benchmark_optimized_broadcast_buffer.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [
+      "broadcast timed out before every reader drained",
+      "broadcast timed out before every reader drained",
+      "broadcast timed out before every reader drained"
+    ],
+    "load_average_after": [
+      4.40966796875,
+      1.82275390625,
+      1.29248046875
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 1,
+    "target": "benchmark_optimized_broadcast_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass1-benchmark_optimized_broadcast_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      4.40966796875,
+      1.82275390625,
+      1.29248046875
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 2,
+    "target": "benchmark_disruptor",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_disruptor",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass2-benchmark_disruptor.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      4.77734375,
+      1.9423828125,
+      1.333984375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 2,
+    "target": "benchmark_optimized_broadcast_buffer",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass2-benchmark_optimized_broadcast_buffer.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [
+      "reader 6: payload/order/count validation failed",
+      "broadcast timed out before every reader drained",
+      "reader 7: payload/order/count validation failed",
+      "broadcast timed out before every reader drained",
+      "broadcast timed out before every reader drained"
+    ],
+    "load_average_after": [
+      4.87255859375,
+      2.05908203125,
+      1.37890625
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 2,
+    "target": "benchmark_optimized_broadcast_queue_2",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass2-benchmark_optimized_broadcast_queue_2.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      4.87255859375,
+      2.05908203125,
+      1.37890625
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 2,
+    "target": "benchmark_optimized_broadcast_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass2-benchmark_optimized_broadcast_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      4.8828125,
+      2.10791015625,
+      1.3984375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 2,
+    "target": "benchmark_spmc_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass2-benchmark_spmc_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      4.75341796875,
+      2.1708984375,
+      1.4267578125
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 3,
+    "target": "benchmark_optimized_broadcast_buffer",
+    "error": "Result file incomplete; earlier passes already contained timeouts and payload/count failures. Excluded from conclusions."
+  },
+  {
+    "stage": "timing",
+    "pass": 3,
+    "target": "benchmark_optimized_broadcast_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass3-benchmark_optimized_broadcast_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      2.58984375,
+      2.05224609375,
+      1.43505859375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 3,
+    "target": "benchmark_spmc_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass3-benchmark_spmc_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      3.08837890625,
+      2.18115234375,
+      1.484375
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 3,
+    "target": "benchmark_disruptor",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_disruptor",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass3-benchmark_disruptor.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      3.16162109375,
+      2.21142578125,
+      1.498046875
+    ]
+  },
+  {
+    "stage": "timing",
+    "pass": 3,
+    "target": "benchmark_optimized_broadcast_queue_2",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2",
+      "--benchmark_min_time=0.1s",
+      "--benchmark_repetitions=3",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/timing-pass3-benchmark_optimized_broadcast_queue_2.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": [],
+    "load_average_after": [
+      3.16162109375,
+      2.21142578125,
+      1.498046875
+    ]
+  },
+  {
+    "stage": "long-rounds",
+    "messages": 16777216,
+    "target": "benchmark_spmc_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:(1|2)/",
+      "--benchmark_min_time=1x",
+      "--benchmark_repetitions=7",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/long-rounds-benchmark_spmc_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "long-rounds",
+    "messages": 16777216,
+    "target": "benchmark_optimized_broadcast_queue",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue",
+      "--benchmark_filter=MultiReader/readers:1/",
+      "--benchmark_min_time=1x",
+      "--benchmark_repetitions=7",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/long-rounds-benchmark_optimized_broadcast_queue.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "long-rounds",
+    "messages": 16777216,
+    "target": "benchmark_optimized_broadcast_queue_2",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2",
+      "--benchmark_filter=MultiReader/readers:1/",
+      "--benchmark_min_time=1x",
+      "--benchmark_repetitions=7",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/long-rounds-benchmark_optimized_broadcast_queue_2.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  },
+  {
+    "stage": "long-rounds",
+    "messages": 16777216,
+    "target": "benchmark_disruptor",
+    "command": [
+      "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_disruptor",
+      "--benchmark_filter=MultiReader/readers:1/",
+      "--benchmark_min_time=1x",
+      "--benchmark_repetitions=7",
+      "--benchmark_enable_random_interleaving=true",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast/long-rounds-benchmark_disruptor.json",
+      "--benchmark_out_format=json"
+    ],
+    "returncode": 0,
+    "errors": []
+  }
+]

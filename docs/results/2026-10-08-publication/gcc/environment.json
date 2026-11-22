@@ -1,0 +1,729 @@
+{
+  "started_utc": "2026-10-08T22:05:57.601278+00:00",
+  "arguments": {
+    "binary": "/tmp/bring-candidate-evaluation/spsc_compare_gcc",
+    "compiler": "g++",
+    "suite": "work",
+    "items": 50000000,
+    "repetitions": 5,
+    "seed": 20261008,
+    "writer_cpu": 2,
+    "reader_cpu": 4,
+    "blocks": [
+      4,
+      16
+    ],
+    "work_pairs": [
+      "0:0",
+      "0:1",
+      "0:2"
+    ],
+    "timeout": 90,
+    "output": "/tmp/bring-candidate-evaluation/confirm-gcc"
+  },
+  "platform": "Linux-7.2.9-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "topology": {
+    "0": {
+      "siblings": "0-1",
+      "core": "0",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "1": {
+      "siblings": "0-1",
+      "core": "0",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "2": {
+      "siblings": "2-3",
+      "core": "1",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "3": {
+      "siblings": "2-3",
+      "core": "1",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "4": {
+      "siblings": "4-5",
+      "core": "2",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "5": {
+      "siblings": "4-5",
+      "core": "2",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "6": {
+      "siblings": "6-7",
+      "core": "3",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "7": {
+      "siblings": "6-7",
+      "core": "3",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "8": {
+      "siblings": "8-9",
+      "core": "4",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "9": {
+      "siblings": "8-9",
+      "core": "4",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "10": {
+      "siblings": "10-11",
+      "core": "5",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "11": {
+      "siblings": "10-11",
+      "core": "5",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "12": {
+      "siblings": "12-13",
+      "core": "6",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "13": {
+      "siblings": "12-13",
+      "core": "6",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "14": {
+      "siblings": "14-15",
+      "core": "7",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "15": {
+      "siblings": "14-15",
+      "core": "7",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    }
+  },
+  "binary": "/tmp/bring-candidate-evaluation/spsc_compare_gcc",
+  "binary_sha256": "3a3f01f558cd48b6445006b51467f85964fc68208980ae164a6f9d2d2d659feb",
+  "sources": {
+    "cpp/benchmarks/run_spsc_comparison.py": "f7624ca3838f1742266b66452ff5b810ae77c5866ea20b503f999900993e8c2b",
+    "cpp/benchmarks/spsc_compare.cpp": "8f840e972c611a7675ad9e4f40e40f8a1e4f55f2295da2c60980b0ae8bf34c03",
+    "cpp/implementations/include/bring/spsc_queue.hpp": "464437d6efa0e64c2a78c1b3bdcd5baba48e0b304cecef0ae22ca01cfc40fd1c",
+    "cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp": "fbc0d3fc9303363ce2b1f8c67db8eb0970d3978d1709749272f4c0ec3066609d"
+  },
+  "git_revision": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "2ed31c770e871859611cd2e93e12575612f75deb\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": " M README.md\n M cpp/benchmarks/CMakeLists.txt\n M cpp/benchmarks/spsc_codegen.cpp\n M cpp/tests/test_spsc_queue.cpp\n?? cpp/benchmarks/run_spsc_comparison.py\n?? cpp/benchmarks/spsc_compare.cpp\n?? cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp\n?? docs/benchmarks/SPSC_PUBLICATION_COMPARISON.md\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "g++ (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "lscpu": {
+    "command": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 7 6800H with Radeon Graphics\nCPU family:                              25\nModel:                                   68\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                1\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      92%\nCPU max MHz:                             4769.8521\nCPU min MHz:                             402.2770\nBogoMIPS:                                5390.13\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nModel name:                              AMD Ryzen 7 6800U with Radeon Graphics\nCPU family:                              25\nModel:                                   68\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      87%\nCPU max MHz:                             4769.8521\nCPU min MHz:                             402.2770\nBogoMIPS:                                5390.13\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nVirtualization:                          AMD-V\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                4 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "stderr": ""
+  },
+  "cmake_cache": null,
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800H with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2185.437\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2187.724\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 3176.881\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2702.453\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4390.870\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4360.574\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4386.303\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4390.950\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4390.908\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4355.549\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4305.197\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4380.078\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 12\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4385.064\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 13\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4359.551\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 14\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 3045.329\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 15\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2336.764\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]",
+  "load_before": [
+    2.705078125,
+    2.63671875,
+    1.79296875
+  ],
+  "finished_utc": "2026-10-08T22:07:29.592728+00:00",
+  "load_after": [
+    3.01904296875,
+    2.95556640625,
+    2.0
+  ],
+  "interpretation_status": "Contended exploratory runs: do not use timings to rank designs.",
+  "known_background_work": "User subsequently reported concurrent OpenROAD circuit layout work. Further timed runs were stopped."
+}

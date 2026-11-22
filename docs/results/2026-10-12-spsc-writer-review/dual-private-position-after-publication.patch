@@ -1,0 +1,12 @@
+--- a/cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp
++++ b/cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp
+@@ -138,8 +138,8 @@
+         void commit(State &state, Counter begin, std::size_t count) noexcept
+         {
+             const auto end = static_cast<Counter>(begin + count);
++            state.publish(begin, count);
+             pos_ = end;
+-            state.publish(begin, count);
+         }
+ 
+       public:

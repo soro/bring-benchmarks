@@ -1,0 +1,76 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 134217728,
+    "readers": 1,
+    "seconds": 0.382277212,
+    "outer_seconds": 0.384095875,
+    "process_cpu_seconds": 0.762653,
+    "publications_per_second": 351100520.216,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 134217728,
+        "checksum": 72057597259153408,
+        "retries": 0
+      }
+    ],
+    "command": [
+      "perf",
+      "record",
+      "-q",
+      "-e",
+      "cycles:u",
+      "-c",
+      "100003",
+      "-o",
+      "/tmp/bring-broadcast-audit/native-disruptor.perf",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "134217728",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 134217728,
+    "readers": 1,
+    "seconds": 0.323251068,
+    "outer_seconds": 0.323643249,
+    "process_cpu_seconds": 0.644096,
+    "publications_per_second": 415212017.18,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 134217728,
+        "checksum": 72057597259153408,
+        "retries": 0
+      }
+    ],
+    "command": [
+      "perf",
+      "record",
+      "-q",
+      "-e",
+      "cycles:u",
+      "-c",
+      "100003",
+      "-o",
+      "/tmp/bring-broadcast-audit/scalar-native-spmc2.perf",
+      "--",
+      "/tmp/bring-broadcast-audit/scalar-native",
+      "spmc2",
+      "134217728",
+      "0,2",
+      "0"
+    ]
+  }
+]

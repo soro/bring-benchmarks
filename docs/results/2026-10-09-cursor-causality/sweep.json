@@ -1,0 +1,4442 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.271638751,
+    "outer_seconds": 0.273872419,
+    "process_cpu_seconds": 0.542402,
+    "publications_per_second": 247051879.575,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/private-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 0,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 5,
+        "instructions": 1685778087,
+        "cycles": 816467812,
+        "branch_misses": 280697,
+        "enabled_ns": 271644855,
+        "running_ns": 271644855,
+        "instructions_per_message": 25.120051011443138,
+        "cycles_per_message": 12.166318476200104,
+        "branch_misses_per_message": 0.004182711243629456
+      },
+      {
+        "counter_role": "producer",
+        "tid": 4,
+        "instructions": 2740053901,
+        "cycles": 818224339,
+        "branch_misses": 19318,
+        "enabled_ns": 273718996,
+        "running_ns": 273718996,
+        "instructions_per_message": 40.82998485863209,
+        "cycles_per_message": 12.19249276816845,
+        "branch_misses_per_message": 0.000287860631942749
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 476830,
+      "windows": 341531,
+      "items": 67108864,
+      "max_window": 10467,
+      "mean_window": 196.494209896027,
+      "refreshes_per_message": 0.007105320692062378,
+      "empty_refreshes": 135299
+    },
+    "utc": "2026-10-09T18:04:45.507437+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.585018171,
+    "outer_seconds": 0.586843336,
+    "process_cpu_seconds": 1.166819,
+    "publications_per_second": 114712443.693,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/cursor-load",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 1,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 7,
+        "instructions": 1835426428,
+        "cycles": 2489882306,
+        "branch_misses": 10361584,
+        "enabled_ns": 585007124,
+        "running_ns": 585007124,
+        "instructions_per_message": 27.34998506307602,
+        "cycles_per_message": 37.102137595415115,
+        "branch_misses_per_message": 0.15439963340759277
+      },
+      {
+        "counter_role": "producer",
+        "tid": 6,
+        "instructions": 2692847184,
+        "cycles": 2492658800,
+        "branch_misses": 7318,
+        "enabled_ns": 586571217,
+        "running_ns": 586571217,
+        "instructions_per_message": 40.12654995918274,
+        "cycles_per_message": 37.143510580062866,
+        "branch_misses_per_message": 0.00010904669761657715
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:46.097622+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.475391536,
+    "outer_seconds": 0.476684985,
+    "process_cpu_seconds": 0.948278,
+    "publications_per_second": 141165458.192,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/cursor-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 2,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 9,
+        "instructions": 1834126435,
+        "cycles": 2112014995,
+        "branch_misses": 6874676,
+        "enabled_ns": 475399538,
+        "running_ns": 475399538,
+        "instructions_per_message": 27.330613657832146,
+        "cycles_per_message": 31.47147588431835,
+        "branch_misses_per_message": 0.10244065523147583
+      },
+      {
+        "counter_role": "producer",
+        "tid": 8,
+        "instructions": 2693735745,
+        "cycles": 2114995665,
+        "branch_misses": 7384,
+        "enabled_ns": 476553753,
+        "running_ns": 476553753,
+        "instructions_per_message": 40.139790549874306,
+        "cycles_per_message": 31.515891328454018,
+        "branch_misses_per_message": 0.0001100301742553711
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 9406713,
+      "windows": 6108306,
+      "items": 67108864,
+      "max_window": 14086,
+      "mean_window": 10.9864934729858,
+      "refreshes_per_message": 0.14017094671726227,
+      "empty_refreshes": 3298407
+    },
+    "utc": "2026-10-09T18:04:46.576998+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 1.027589957,
+    "outer_seconds": 1.028350457,
+    "process_cpu_seconds": 2.049203,
+    "publications_per_second": 65307045.4249,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "compact",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 3,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 11,
+        "instructions": 1970485931,
+        "cycles": 4590107983,
+        "branch_misses": 16093913,
+        "enabled_ns": 1027478978,
+        "running_ns": 1027478978,
+        "instructions_per_message": 29.36252848803997,
+        "cycles_per_message": 68.39793895184994,
+        "branch_misses_per_message": 0.23981799185276031
+      },
+      {
+        "counter_role": "producer",
+        "tid": 10,
+        "instructions": 2685053662,
+        "cycles": 4593380334,
+        "branch_misses": 7303,
+        "enabled_ns": 1028204025,
+        "running_ns": 1028204025,
+        "instructions_per_message": 40.01041743159294,
+        "cycles_per_message": 68.44670078158379,
+        "branch_misses_per_message": 0.00010882318019866943
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:47.607900+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.517501726,
+    "outer_seconds": 0.518784374,
+    "process_cpu_seconds": 1.032335,
+    "publications_per_second": 129678531.739,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/cursor-load",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 4,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 13,
+        "instructions": 1802454163,
+        "cycles": 2293324520,
+        "branch_misses": 8857598,
+        "enabled_ns": 517466918,
+        "running_ns": 517466918,
+        "instructions_per_message": 26.858660027384758,
+        "cycles_per_message": 34.1731983423233,
+        "branch_misses_per_message": 0.1319884955883026
+      },
+      {
+        "counter_role": "producer",
+        "tid": 12,
+        "instructions": 2691475688,
+        "cycles": 2296022743,
+        "branch_misses": 7004,
+        "enabled_ns": 518640999,
+        "running_ns": 518640999,
+        "instructions_per_message": 40.10611307621002,
+        "cycles_per_message": 34.21340499818325,
+        "branch_misses_per_message": 0.00010436773300170898
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:48.129110+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.455209329,
+    "outer_seconds": 0.456446992,
+    "process_cpu_seconds": 0.908229,
+    "publications_per_second": 147424184.27,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/cursor-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 5,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 15,
+        "instructions": 1815361118,
+        "cycles": 2010303658,
+        "branch_misses": 6165380,
+        "enabled_ns": 455210643,
+        "running_ns": 455210643,
+        "instructions_per_message": 27.050988644361496,
+        "cycles_per_message": 29.95585885643959,
+        "branch_misses_per_message": 0.09187132120132446
+      },
+      {
+        "counter_role": "producer",
+        "tid": 14,
+        "instructions": 2691743088,
+        "cycles": 2012960658,
+        "branch_misses": 6891,
+        "enabled_ns": 456322017,
+        "running_ns": 456322017,
+        "instructions_per_message": 40.11009764671326,
+        "cycles_per_message": 29.995451241731644,
+        "branch_misses_per_message": 0.0001026839017868042
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 8233491,
+      "windows": 5535730,
+      "items": 67108864,
+      "max_window": 11113,
+      "mean_window": 12.122857148018419,
+      "refreshes_per_message": 0.12268857657909393,
+      "empty_refreshes": 2697761
+    },
+    "utc": "2026-10-09T18:04:48.587933+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.193427078,
+    "outer_seconds": 0.195225493,
+    "process_cpu_seconds": 0.386943,
+    "publications_per_second": 346946584.18,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/ack-each-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 6,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 17,
+        "instructions": 1879210305,
+        "cycles": 829289276,
+        "branch_misses": 10450,
+        "enabled_ns": 193428875,
+        "running_ns": 193428875,
+        "instructions_per_message": 28.00241567194462,
+        "cycles_per_message": 12.357373178005219,
+        "branch_misses_per_message": 0.000155717134475708
+      },
+      {
+        "counter_role": "producer",
+        "tid": 16,
+        "instructions": 2684910272,
+        "cycles": 834662892,
+        "branch_misses": 13064,
+        "enabled_ns": 195033227,
+        "running_ns": 195033227,
+        "instructions_per_message": 40.008280754089355,
+        "cycles_per_message": 12.437446296215057,
+        "branch_misses_per_message": 0.00019466876983642578
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 11332,
+      "windows": 10334,
+      "items": 67108864,
+      "max_window": 16316,
+      "mean_window": 6493.98722663054,
+      "refreshes_per_message": 0.00016885995864868164,
+      "empty_refreshes": 998
+    },
+    "utc": "2026-10-09T18:04:48.786269+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.192031857,
+    "outer_seconds": 0.193299035,
+    "process_cpu_seconds": 0.383458,
+    "publications_per_second": 349467349.056,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/split-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 7,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 19,
+        "instructions": 1745309849,
+        "cycles": 814710807,
+        "branch_misses": 20480,
+        "enabled_ns": 191840126,
+        "running_ns": 191840126,
+        "instructions_per_message": 26.007143393158913,
+        "cycles_per_message": 12.140137061476707,
+        "branch_misses_per_message": 0.00030517578125
+      },
+      {
+        "counter_role": "producer",
+        "tid": 18,
+        "instructions": 2700560095,
+        "cycles": 819051034,
+        "branch_misses": 12338,
+        "enabled_ns": 193171134,
+        "running_ns": 193171134,
+        "instructions_per_message": 40.24148128926754,
+        "cycles_per_message": 12.204811483621597,
+        "branch_misses_per_message": 0.00018385052680969238
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 27547,
+      "windows": 22470,
+      "items": 67108864,
+      "max_window": 10711,
+      "mean_window": 2986.598308856253,
+      "refreshes_per_message": 0.0004104822874069214,
+      "empty_refreshes": 5077
+    },
+    "utc": "2026-10-09T18:04:48.982104+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 1.060800908,
+    "outer_seconds": 1.061545337,
+    "process_cpu_seconds": 2.115537,
+    "publications_per_second": 63262449.6208,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "compact",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 8,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 21,
+        "instructions": 1991496537,
+        "cycles": 4731162032,
+        "branch_misses": 16777566,
+        "enabled_ns": 1060711240,
+        "running_ns": 1060711240,
+        "instructions_per_message": 29.675610914826393,
+        "cycles_per_message": 70.49980807304382,
+        "branch_misses_per_message": 0.25000521540641785
+      },
+      {
+        "counter_role": "producer",
+        "tid": 20,
+        "instructions": 2687219256,
+        "cycles": 4733016022,
+        "branch_misses": 7411,
+        "enabled_ns": 1061357035,
+        "running_ns": 1061357035,
+        "instructions_per_message": 40.04268729686737,
+        "cycles_per_message": 70.5274346768856,
+        "branch_misses_per_message": 0.00011043250560760498
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:50.046141+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.189937672,
+    "outer_seconds": 0.19197551,
+    "process_cpu_seconds": 0.380308,
+    "publications_per_second": 353320451.353,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/baseline",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 9,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 23,
+        "instructions": 1611567757,
+        "cycles": 815481591,
+        "branch_misses": 33301,
+        "enabled_ns": 189932057,
+        "running_ns": 189932057,
+        "instructions_per_message": 24.01423092186451,
+        "cycles_per_message": 12.151622638106346,
+        "branch_misses_per_message": 0.0004962235689163208
+      },
+      {
+        "counter_role": "producer",
+        "tid": 22,
+        "instructions": 2692066338,
+        "cycles": 818200494,
+        "branch_misses": 9850,
+        "enabled_ns": 191847221,
+        "running_ns": 191847221,
+        "instructions_per_message": 40.11491444706917,
+        "cycles_per_message": 12.192137449979782,
+        "branch_misses_per_message": 0.00014677643775939941
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:50.241683+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.908928528,
+    "outer_seconds": 0.91021853,
+    "process_cpu_seconds": 1.812511,
+    "publications_per_second": 73832938.3804,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/simd-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 10,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 25,
+        "instructions": 2312300954,
+        "cycles": 4041218491,
+        "branch_misses": 8823265,
+        "enabled_ns": 908851202,
+        "running_ns": 908851202,
+        "instructions_per_message": 34.455969244241714,
+        "cycles_per_message": 60.218848153948784,
+        "branch_misses_per_message": 0.13147689402103424
+      },
+      {
+        "counter_role": "producer",
+        "tid": 24,
+        "instructions": 2688928787,
+        "cycles": 4044018919,
+        "branch_misses": 7496,
+        "enabled_ns": 910066481,
+        "running_ns": 910066481,
+        "instructions_per_message": 40.06816129386425,
+        "cycles_per_message": 60.26057778298855,
+        "branch_misses_per_message": 0.00011169910430908203
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 28739702,
+      "windows": 24410455,
+      "items": 67108864,
+      "max_window": 11667,
+      "mean_window": 2.749185297857004,
+      "refreshes_per_message": 0.4282549321651459,
+      "empty_refreshes": 4329247
+    },
+    "utc": "2026-10-09T18:04:51.154438+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.847871851,
+    "outer_seconds": 0.849521344,
+    "process_cpu_seconds": 1.687765,
+    "publications_per_second": 79149772.3634,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/simd-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 11,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 27,
+        "instructions": 2128719894,
+        "cycles": 3745704196,
+        "branch_misses": 6777495,
+        "enabled_ns": 844542376,
+        "running_ns": 844542376,
+        "instructions_per_message": 31.720398277044296,
+        "cycles_per_message": 55.815342009067535,
+        "branch_misses_per_message": 0.10099254548549652
+      },
+      {
+        "counter_role": "producer",
+        "tid": 26,
+        "instructions": 2768358834,
+        "cycles": 3759645459,
+        "branch_misses": 9807,
+        "enabled_ns": 849306471,
+        "running_ns": 849306471,
+        "instructions_per_message": 41.251761227846146,
+        "cycles_per_message": 56.02308301627636,
+        "branch_misses_per_message": 0.00014613568782806396
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:52.006606+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19047013,
+    "outer_seconds": 0.191831057,
+    "process_cpu_seconds": 0.380626,
+    "publications_per_second": 352332746.347,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/baseline-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 12,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 29,
+        "instructions": 1618199373,
+        "cycles": 809691633,
+        "branch_misses": 274791,
+        "enabled_ns": 190478594,
+        "running_ns": 190478594,
+        "instructions_per_message": 24.11304970085621,
+        "cycles_per_message": 12.065345540642738,
+        "branch_misses_per_message": 0.004094704985618591
+      },
+      {
+        "counter_role": "producer",
+        "tid": 28,
+        "instructions": 2685815154,
+        "cycles": 810045688,
+        "branch_misses": 12270,
+        "enabled_ns": 191719330,
+        "running_ns": 191719330,
+        "instructions_per_message": 40.02176454663277,
+        "cycles_per_message": 12.070621371269226,
+        "branch_misses_per_message": 0.00018283724784851074
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 449490,
+      "windows": 319884,
+      "items": 67108864,
+      "max_window": 9901,
+      "mean_window": 209.79124932788136,
+      "refreshes_per_message": 0.006697922945022583,
+      "empty_refreshes": 129606
+    },
+    "utc": "2026-10-09T18:04:52.201751+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.912872193,
+    "outer_seconds": 0.914691889,
+    "process_cpu_seconds": 1.820452,
+    "publications_per_second": 73513975.4662,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/simd-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 13,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 31,
+        "instructions": 2329179238,
+        "cycles": 4053680381,
+        "branch_misses": 9062824,
+        "enabled_ns": 912637241,
+        "running_ns": 912637241,
+        "instructions_per_message": 34.707475274801254,
+        "cycles_per_message": 60.40454478561878,
+        "branch_misses_per_message": 0.1350466012954712
+      },
+      {
+        "counter_role": "producer",
+        "tid": 30,
+        "instructions": 2695475583,
+        "cycles": 4057052985,
+        "branch_misses": 8636,
+        "enabled_ns": 914391361,
+        "running_ns": 914391361,
+        "instructions_per_message": 40.16571615636349,
+        "cycles_per_message": 60.4548005014658,
+        "branch_misses_per_message": 0.00012868642807006836
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 29894874,
+      "windows": 24566233,
+      "items": 67108864,
+      "max_window": 16381,
+      "mean_window": 2.7317523203496443,
+      "refreshes_per_message": 0.44546833634376526,
+      "empty_refreshes": 5328641
+    },
+    "utc": "2026-10-09T18:04:53.119386+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197741626,
+    "outer_seconds": 0.199843134,
+    "process_cpu_seconds": 0.395916,
+    "publications_per_second": 339376515.494,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/ack-each",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 14,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 33,
+        "instructions": 1881561260,
+        "cycles": 843929315,
+        "branch_misses": 83973,
+        "enabled_ns": 197777322,
+        "running_ns": 197777322,
+        "instructions_per_message": 28.0374476313591,
+        "cycles_per_message": 12.575526759028435,
+        "branch_misses_per_message": 0.0012512952089309692
+      },
+      {
+        "counter_role": "producer",
+        "tid": 32,
+        "instructions": 2684759146,
+        "cycles": 846518838,
+        "branch_misses": 13117,
+        "enabled_ns": 199570194,
+        "running_ns": 199570194,
+        "instructions_per_message": 40.006028801202774,
+        "cycles_per_message": 12.61411365866661,
+        "branch_misses_per_message": 0.0001954585313796997
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:53.322507+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 1.03353959,
+    "outer_seconds": 1.034774367,
+    "process_cpu_seconds": 2.061128,
+    "publications_per_second": 64931101.4782,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "compact",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 15,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 35,
+        "instructions": 1979195417,
+        "cycles": 4539376510,
+        "branch_misses": 16422633,
+        "enabled_ns": 1033420279,
+        "running_ns": 1033420279,
+        "instructions_per_message": 29.49230994284153,
+        "cycles_per_message": 67.64198109507561,
+        "branch_misses_per_message": 0.24471630156040192
+      },
+      {
+        "counter_role": "producer",
+        "tid": 34,
+        "instructions": 2688372451,
+        "cycles": 4537352705,
+        "branch_misses": 7994,
+        "enabled_ns": 1034518518,
+        "running_ns": 1034518518,
+        "instructions_per_message": 40.05987124145031,
+        "cycles_per_message": 67.61182405054569,
+        "branch_misses_per_message": 0.00011911988258361816
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:54.360262+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190151326,
+    "outer_seconds": 0.191495602,
+    "process_cpu_seconds": 0.379921,
+    "publications_per_second": 352923460.55,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/split-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 16,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 37,
+        "instructions": 1748218093,
+        "cycles": 790626254,
+        "branch_misses": 127106,
+        "enabled_ns": 190164333,
+        "running_ns": 190164333,
+        "instructions_per_message": 26.050479605793953,
+        "cycles_per_message": 11.78124925494194,
+        "branch_misses_per_message": 0.0018940269947052002
+      },
+      {
+        "counter_role": "producer",
+        "tid": 36,
+        "instructions": 2706429960,
+        "cycles": 793767677,
+        "branch_misses": 14183,
+        "enabled_ns": 191340530,
+        "running_ns": 191340530,
+        "instructions_per_message": 40.328949093818665,
+        "cycles_per_message": 11.828060105443,
+        "branch_misses_per_message": 0.0002113431692123413
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:54.554619+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.203379278,
+    "outer_seconds": 0.20508632,
+    "process_cpu_seconds": 0.406726,
+    "publications_per_second": 329969034.505,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/baseline",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 17,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 39,
+        "instructions": 1617411551,
+        "cycles": 852172057,
+        "branch_misses": 243244,
+        "enabled_ns": 203442930,
+        "running_ns": 203442930,
+        "instructions_per_message": 24.10131023824215,
+        "cycles_per_message": 12.698353186249733,
+        "branch_misses_per_message": 0.0036246180534362793
+      },
+      {
+        "counter_role": "producer",
+        "tid": 38,
+        "instructions": 2694334136,
+        "cycles": 854760174,
+        "branch_misses": 10653,
+        "enabled_ns": 204870617,
+        "running_ns": 204870617,
+        "instructions_per_message": 40.14870727062225,
+        "cycles_per_message": 12.73691913485527,
+        "branch_misses_per_message": 0.00015874207019805908
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:54.762916+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190793563,
+    "outer_seconds": 0.192321205,
+    "process_cpu_seconds": 0.381078,
+    "publications_per_second": 351735472.334,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 18,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 41,
+        "instructions": 1615024633,
+        "cycles": 790548289,
+        "branch_misses": 167461,
+        "enabled_ns": 190519981,
+        "running_ns": 190519981,
+        "instructions_per_message": 24.065742388367653,
+        "cycles_per_message": 11.780087485909462,
+        "branch_misses_per_message": 0.0024953633546829224
+      },
+      {
+        "counter_role": "producer",
+        "tid": 40,
+        "instructions": 2705280668,
+        "cycles": 795553959,
+        "branch_misses": 12830,
+        "enabled_ns": 192149327,
+        "running_ns": 192149327,
+        "instructions_per_message": 40.311823308467865,
+        "cycles_per_message": 11.85467778146267,
+        "branch_misses_per_message": 0.00019118189811706543
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:54.958055+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197108778,
+    "outer_seconds": 0.198362742,
+    "process_cpu_seconds": 0.39376,
+    "publications_per_second": 340466135.912,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/split-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 19,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 43,
+        "instructions": 1748995216,
+        "cycles": 820705174,
+        "branch_misses": 140198,
+        "enabled_ns": 197127973,
+        "running_ns": 197127973,
+        "instructions_per_message": 26.0620596408844,
+        "cycles_per_message": 12.229460090398788,
+        "branch_misses_per_message": 0.0020891129970550537
+      },
+      {
+        "counter_role": "producer",
+        "tid": 42,
+        "instructions": 2702289762,
+        "cycles": 823756796,
+        "branch_misses": 13100,
+        "enabled_ns": 198271049,
+        "running_ns": 198271049,
+        "instructions_per_message": 40.26725533604622,
+        "cycles_per_message": 12.27493280172348,
+        "branch_misses_per_message": 0.0001952052116394043
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 248263,
+      "windows": 169776,
+      "items": 67108864,
+      "max_window": 11098,
+      "mean_window": 395.2788615587598,
+      "refreshes_per_message": 0.0036994069814682007,
+      "empty_refreshes": 78487
+    },
+    "utc": "2026-10-09T18:04:55.159108+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205275589,
+    "outer_seconds": 0.206557485,
+    "process_cpu_seconds": 0.4098,
+    "publications_per_second": 326920820.576,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/ack-each",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 20,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 45,
+        "instructions": 1882376427,
+        "cycles": 837659615,
+        "branch_misses": 150827,
+        "enabled_ns": 205294591,
+        "running_ns": 205294591,
+        "instructions_per_message": 28.049594566226006,
+        "cycles_per_message": 12.482100948691368,
+        "branch_misses_per_message": 0.0022474974393844604
+      },
+      {
+        "counter_role": "producer",
+        "tid": 44,
+        "instructions": 2684711298,
+        "cycles": 837632166,
+        "branch_misses": 12479,
+        "enabled_ns": 206411808,
+        "running_ns": 206411808,
+        "instructions_per_message": 40.00531581044197,
+        "cycles_per_message": 12.481691926717758,
+        "branch_misses_per_message": 0.0001859515905380249
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:55.368400+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196230064,
+    "outer_seconds": 0.198184314,
+    "process_cpu_seconds": 0.39186,
+    "publications_per_second": 341990735.935,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/split-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 21,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 47,
+        "instructions": 1750443285,
+        "cycles": 789940564,
+        "branch_misses": 186822,
+        "enabled_ns": 196253325,
+        "running_ns": 196253325,
+        "instructions_per_message": 26.083637550473213,
+        "cycles_per_message": 11.771031677722931,
+        "branch_misses_per_message": 0.002783864736557007
+      },
+      {
+        "counter_role": "producer",
+        "tid": 46,
+        "instructions": 2866451637,
+        "cycles": 791335486,
+        "branch_misses": 23068,
+        "enabled_ns": 197354128,
+        "running_ns": 197354128,
+        "instructions_per_message": 42.71345789730549,
+        "cycles_per_message": 11.791817635297775,
+        "branch_misses_per_message": 0.00034373998641967773
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 337636,
+      "windows": 218137,
+      "items": 67108864,
+      "max_window": 9468,
+      "mean_window": 307.6454888441667,
+      "refreshes_per_message": 0.005031168460845947,
+      "empty_refreshes": 119499
+    },
+    "utc": "2026-10-09T18:04:55.569291+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.195218169,
+    "outer_seconds": 0.196572542,
+    "process_cpu_seconds": 0.389865,
+    "publications_per_second": 343763412.718,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/split-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 22,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 49,
+        "instructions": 1749187499,
+        "cycles": 792268495,
+        "branch_misses": 189466,
+        "enabled_ns": 195211180,
+        "running_ns": 195211180,
+        "instructions_per_message": 26.064924880862236,
+        "cycles_per_message": 11.805720552802086,
+        "branch_misses_per_message": 0.00282326340675354
+      },
+      {
+        "counter_role": "producer",
+        "tid": 48,
+        "instructions": 2845864313,
+        "cycles": 794465228,
+        "branch_misses": 22895,
+        "enabled_ns": 196386864,
+        "running_ns": 196386864,
+        "instructions_per_message": 42.40668286383152,
+        "cycles_per_message": 11.83845442533493,
+        "branch_misses_per_message": 0.0003411620855331421
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:55.768618+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.673783033,
+    "outer_seconds": 0.675060131,
+    "process_cpu_seconds": 1.343153,
+    "publications_per_second": 99600109.6988,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/simd-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 23,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 51,
+        "instructions": 2140845326,
+        "cycles": 2908502690,
+        "branch_misses": 6391454,
+        "enabled_ns": 673756409,
+        "running_ns": 673756409,
+        "instructions_per_message": 31.901081293821335,
+        "cycles_per_message": 43.34006741642952,
+        "branch_misses_per_message": 0.09524008631706238
+      },
+      {
+        "counter_role": "producer",
+        "tid": 50,
+        "instructions": 2719972018,
+        "cycles": 2912665510,
+        "branch_misses": 11683,
+        "enabled_ns": 674929127,
+        "running_ns": 674929127,
+        "instructions_per_message": 40.5307414829731,
+        "cycles_per_message": 43.40209826827049,
+        "branch_misses_per_message": 0.00017409026622772217
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 18941825,
+      "windows": 15865248,
+      "items": 67108864,
+      "max_window": 10411,
+      "mean_window": 4.2299284574688025,
+      "refreshes_per_message": 0.2822551876306534,
+      "empty_refreshes": 3076577
+    },
+    "utc": "2026-10-09T18:04:56.447255+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.203549902,
+    "outer_seconds": 0.205078816,
+    "process_cpu_seconds": 0.406697,
+    "publications_per_second": 329692440.726,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/private-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 24,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 53,
+        "instructions": 1685881895,
+        "cycles": 849374211,
+        "branch_misses": 287781,
+        "enabled_ns": 203569456,
+        "running_ns": 203569456,
+        "instructions_per_message": 25.12159787118435,
+        "cycles_per_message": 12.656662032008171,
+        "branch_misses_per_message": 0.004288271069526672
+      },
+      {
+        "counter_role": "producer",
+        "tid": 52,
+        "instructions": 2712071173,
+        "cycles": 850027700,
+        "branch_misses": 14537,
+        "enabled_ns": 204958420,
+        "running_ns": 204958420,
+        "instructions_per_message": 40.41300971806049,
+        "cycles_per_message": 12.666399776935577,
+        "branch_misses_per_message": 0.00021661818027496338
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 491797,
+      "windows": 314224,
+      "items": 67108864,
+      "max_window": 10913,
+      "mean_window": 213.5701410458781,
+      "refreshes_per_message": 0.007328346371650696,
+      "empty_refreshes": 177573
+    },
+    "utc": "2026-10-09T18:04:56.655419+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.2236328,
+    "outer_seconds": 0.225920081,
+    "process_cpu_seconds": 0.446829,
+    "publications_per_second": 300085068.022,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/private-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 25,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 55,
+        "instructions": 1699966911,
+        "cycles": 931448751,
+        "branch_misses": 805263,
+        "enabled_ns": 223621343,
+        "running_ns": 223621343,
+        "instructions_per_message": 25.331480965018272,
+        "cycles_per_message": 13.879667982459068,
+        "branch_misses_per_message": 0.011999353766441345
+      },
+      {
+        "counter_role": "producer",
+        "tid": 54,
+        "instructions": 2699220737,
+        "cycles": 933138547,
+        "branch_misses": 13447,
+        "enabled_ns": 225206978,
+        "running_ns": 225206978,
+        "instructions_per_message": 40.22152329981327,
+        "cycles_per_message": 13.904847905039787,
+        "branch_misses_per_message": 0.00020037591457366943
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 1307374,
+      "windows": 977811,
+      "items": 67108864,
+      "max_window": 10745,
+      "mean_window": 68.63173353541738,
+      "refreshes_per_message": 0.019481390714645386,
+      "empty_refreshes": 329563
+    },
+    "utc": "2026-10-09T18:04:56.884674+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.20581525,
+    "outer_seconds": 0.207754311,
+    "process_cpu_seconds": 0.411432,
+    "publications_per_second": 326063612.876,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/ack-each",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 26,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 57,
+        "instructions": 1881557965,
+        "cycles": 847495907,
+        "branch_misses": 132268,
+        "enabled_ns": 205614152,
+        "running_ns": 205614152,
+        "instructions_per_message": 28.037398532032967,
+        "cycles_per_message": 12.628673121333122,
+        "branch_misses_per_message": 0.001970946788787842
+      },
+      {
+        "counter_role": "producer",
+        "tid": 56,
+        "instructions": 2686234383,
+        "cycles": 851068598,
+        "branch_misses": 15337,
+        "enabled_ns": 207495700,
+        "running_ns": 207495700,
+        "instructions_per_message": 40.0280115455389,
+        "cycles_per_message": 12.681910365819931,
+        "branch_misses_per_message": 0.0002285391092300415
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:57.096253+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201278422,
+    "outer_seconds": 0.202875454,
+    "process_cpu_seconds": 0.402358,
+    "publications_per_second": 333413106.746,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/private-load",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 27,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 59,
+        "instructions": 1682785102,
+        "cycles": 831145821,
+        "branch_misses": 161691,
+        "enabled_ns": 201314217,
+        "running_ns": 201314217,
+        "instructions_per_message": 25.07545205950737,
+        "cycles_per_message": 12.38503785431385,
+        "branch_misses_per_message": 0.0024093836545944214
+      },
+      {
+        "counter_role": "producer",
+        "tid": 58,
+        "instructions": 2696280029,
+        "cycles": 834428531,
+        "branch_misses": 13260,
+        "enabled_ns": 202644823,
+        "running_ns": 202644823,
+        "instructions_per_message": 40.17770333588123,
+        "cycles_per_message": 12.433954045176506,
+        "branch_misses_per_message": 0.00019758939743041992
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:57.302540+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.870201734,
+    "outer_seconds": 0.871515992,
+    "process_cpu_seconds": 1.734688,
+    "publications_per_second": 77118743.135,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/simd-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 28,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 61,
+        "instructions": 2123197474,
+        "cycles": 3770568659,
+        "branch_misses": 7214492,
+        "enabled_ns": 870083367,
+        "running_ns": 870083367,
+        "instructions_per_message": 31.638107806444168,
+        "cycles_per_message": 56.185851380228996,
+        "branch_misses_per_message": 0.10750430822372437
+      },
+      {
+        "counter_role": "producer",
+        "tid": 60,
+        "instructions": 2689661228,
+        "cycles": 3775129229,
+        "branch_misses": 7627,
+        "enabled_ns": 871315320,
+        "running_ns": 871315320,
+        "instructions_per_message": 40.07907551527023,
+        "cycles_per_message": 56.25380916893482,
+        "branch_misses_per_message": 0.00011365115642547607
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:58.177011+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.199902446,
+    "outer_seconds": 0.202213923,
+    "process_cpu_seconds": 0.400242,
+    "publications_per_second": 335708068.324,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/private-load",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 29,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 63,
+        "instructions": 1681399055,
+        "cycles": 829022965,
+        "branch_misses": 135622,
+        "enabled_ns": 199919669,
+        "running_ns": 199919669,
+        "instructions_per_message": 25.05479834973812,
+        "cycles_per_message": 12.353404834866524,
+        "branch_misses_per_message": 0.002020925283432007
+      },
+      {
+        "counter_role": "producer",
+        "tid": 62,
+        "instructions": 2689819781,
+        "cycles": 831994536,
+        "branch_misses": 13155,
+        "enabled_ns": 201993450,
+        "running_ns": 201993450,
+        "instructions_per_message": 40.081438139081,
+        "cycles_per_message": 12.397684693336487,
+        "branch_misses_per_message": 0.00019602477550506592
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:58.382271+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200222934,
+    "outer_seconds": 0.201931247,
+    "process_cpu_seconds": 0.400201,
+    "publications_per_second": 335170715.259,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/baseline",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 30,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 65,
+        "instructions": 1617971123,
+        "cycles": 826830589,
+        "branch_misses": 276210,
+        "enabled_ns": 200233990,
+        "running_ns": 200233990,
+        "instructions_per_message": 24.109648510813713,
+        "cycles_per_message": 12.320735886693,
+        "branch_misses_per_message": 0.004115849733352661
+      },
+      {
+        "counter_role": "producer",
+        "tid": 64,
+        "instructions": 2693813743,
+        "cycles": 830544831,
+        "branch_misses": 12429,
+        "enabled_ns": 201742480,
+        "running_ns": 201742480,
+        "instructions_per_message": 40.1409528106451,
+        "cycles_per_message": 12.37608240544796,
+        "branch_misses_per_message": 0.00018520653247833252
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:58.587331+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.804343297,
+    "outer_seconds": 0.805858616,
+    "process_cpu_seconds": 1.604154,
+    "publications_per_second": 83433111.5213,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/simd-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 31,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 67,
+        "instructions": 2096408016,
+        "cycles": 3545988935,
+        "branch_misses": 6492503,
+        "enabled_ns": 804271615,
+        "running_ns": 804271615,
+        "instructions_per_message": 31.238913774490356,
+        "cycles_per_message": 52.83935271203518,
+        "branch_misses_per_message": 0.09674583375453949
+      },
+      {
+        "counter_role": "producer",
+        "tid": 66,
+        "instructions": 2684993295,
+        "cycles": 3548528636,
+        "branch_misses": 7333,
+        "enabled_ns": 805659480,
+        "running_ns": 805659480,
+        "instructions_per_message": 40.00951789319515,
+        "cycles_per_message": 52.877197206020355,
+        "branch_misses_per_message": 0.00010927021503448486
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:59.396645+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.194692874,
+    "outer_seconds": 0.196197753,
+    "process_cpu_seconds": 0.389167,
+    "publications_per_second": 344690910.464,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/split-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 32,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 69,
+        "instructions": 1749673231,
+        "cycles": 819543364,
+        "branch_misses": 97789,
+        "enabled_ns": 194702525,
+        "running_ns": 194702525,
+        "instructions_per_message": 26.072162851691246,
+        "cycles_per_message": 12.212147772312164,
+        "branch_misses_per_message": 0.0014571696519851685
+      },
+      {
+        "counter_role": "producer",
+        "tid": 68,
+        "instructions": 2690096453,
+        "cycles": 818235261,
+        "branch_misses": 12430,
+        "enabled_ns": 196091590,
+        "running_ns": 196091590,
+        "instructions_per_message": 40.085560873150826,
+        "cycles_per_message": 12.192655518651009,
+        "branch_misses_per_message": 0.00018522143363952637
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:04:59.596506+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.48212307,
+    "outer_seconds": 0.483541947,
+    "process_cpu_seconds": 0.962101,
+    "publications_per_second": 139194467.504,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/cursor-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 33,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 71,
+        "instructions": 1823879385,
+        "cycles": 2122468964,
+        "branch_misses": 6718005,
+        "enabled_ns": 482089756,
+        "running_ns": 482089756,
+        "instructions_per_message": 27.17792071402073,
+        "cycles_per_message": 31.627252161502838,
+        "branch_misses_per_message": 0.10010607540607452
+      },
+      {
+        "counter_role": "producer",
+        "tid": 70,
+        "instructions": 2690933941,
+        "cycles": 2127021753,
+        "branch_misses": 7075,
+        "enabled_ns": 483449997,
+        "running_ns": 483449997,
+        "instructions_per_message": 40.09804041683674,
+        "cycles_per_message": 31.695094004273415,
+        "branch_misses_per_message": 0.00010542571544647217
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 8694553,
+      "windows": 6052709,
+      "items": 67108864,
+      "max_window": 12830,
+      "mean_window": 11.08740962104737,
+      "refreshes_per_message": 0.12955893576145172,
+      "empty_refreshes": 2641844
+    },
+    "utc": "2026-10-09T18:05:00.084098+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.932997883,
+    "outer_seconds": 0.934072639,
+    "process_cpu_seconds": 1.860013,
+    "publications_per_second": 71928206.0793,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "compact",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 34,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 73,
+        "instructions": 1931324543,
+        "cycles": 4132306299,
+        "branch_misses": 14612254,
+        "enabled_ns": 932164807,
+        "running_ns": 932164807,
+        "instructions_per_message": 28.77897833287716,
+        "cycles_per_message": 61.57616226375103,
+        "branch_misses_per_message": 0.2177395522594452
+      },
+      {
+        "counter_role": "producer",
+        "tid": 72,
+        "instructions": 2704601547,
+        "cycles": 4137252851,
+        "branch_misses": 8796,
+        "enabled_ns": 933909629,
+        "running_ns": 933909629,
+        "instructions_per_message": 40.30170361697674,
+        "cycles_per_message": 61.64987163245678,
+        "branch_misses_per_message": 0.00013107061386108398
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:01.022040+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197051018,
+    "outer_seconds": 0.198325511,
+    "process_cpu_seconds": 0.393655,
+    "publications_per_second": 340565934.047,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/baseline-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 35,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 75,
+        "instructions": 1618457246,
+        "cycles": 831312609,
+        "branch_misses": 222583,
+        "enabled_ns": 197068542,
+        "running_ns": 197068542,
+        "instructions_per_message": 24.11689230799675,
+        "cycles_per_message": 12.38752318918705,
+        "branch_misses_per_message": 0.003316745162010193
+      },
+      {
+        "counter_role": "producer",
+        "tid": 74,
+        "instructions": 2696779352,
+        "cycles": 834042569,
+        "branch_misses": 12951,
+        "enabled_ns": 198181421,
+        "running_ns": 198181421,
+        "instructions_per_message": 40.18514382839203,
+        "cycles_per_message": 12.428202763199806,
+        "branch_misses_per_message": 0.000192984938621521
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 485861,
+      "windows": 254949,
+      "items": 67108864,
+      "max_window": 11268,
+      "mean_window": 263.22466061839816,
+      "refreshes_per_message": 0.007239893078804016,
+      "empty_refreshes": 230912
+    },
+    "utc": "2026-10-09T18:05:01.224371+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196315896,
+    "outer_seconds": 0.198139058,
+    "process_cpu_seconds": 0.392796,
+    "publications_per_second": 341841212.899,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/private-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 36,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 77,
+        "instructions": 1682347927,
+        "cycles": 821166663,
+        "branch_misses": 163159,
+        "enabled_ns": 196340667,
+        "running_ns": 196340667,
+        "instructions_per_message": 25.06893764436245,
+        "cycles_per_message": 12.236336812376976,
+        "branch_misses_per_message": 0.0024312585592269897
+      },
+      {
+        "counter_role": "producer",
+        "tid": 76,
+        "instructions": 2702560808,
+        "cycles": 824657025,
+        "branch_misses": 13584,
+        "enabled_ns": 197992576,
+        "running_ns": 197992576,
+        "instructions_per_message": 40.27129423618317,
+        "cycles_per_message": 12.288347259163857,
+        "branch_misses_per_message": 0.00020241737365722656
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 274962,
+      "windows": 191615,
+      "items": 67108864,
+      "max_window": 10345,
+      "mean_window": 350.2276126608042,
+      "refreshes_per_message": 0.004097253084182739,
+      "empty_refreshes": 83347
+    },
+    "utc": "2026-10-09T18:05:01.426273+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.526615038,
+    "outer_seconds": 0.528078609,
+    "process_cpu_seconds": 1.050532,
+    "publications_per_second": 127434385.951,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/cursor-load",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 37,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 79,
+        "instructions": 1802597364,
+        "cycles": 2321437682,
+        "branch_misses": 8772444,
+        "enabled_ns": 526520690,
+        "running_ns": 526520690,
+        "instructions_per_message": 26.860793888568878,
+        "cycles_per_message": 34.592117100954056,
+        "branch_misses_per_message": 0.1307196021080017
+      },
+      {
+        "counter_role": "producer",
+        "tid": 78,
+        "instructions": 2692611762,
+        "cycles": 2326313704,
+        "branch_misses": 7585,
+        "enabled_ns": 527949418,
+        "running_ns": 527949418,
+        "instructions_per_message": 40.12304189801216,
+        "cycles_per_message": 34.6647754907608,
+        "branch_misses_per_message": 0.00011302530765533447
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:01.957741+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.189683631,
+    "outer_seconds": 0.190952203,
+    "process_cpu_seconds": 0.379096,
+    "publications_per_second": 353793649.174,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 38,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 81,
+        "instructions": 1610984721,
+        "cycles": 790772298,
+        "branch_misses": 15227,
+        "enabled_ns": 189680625,
+        "running_ns": 189680625,
+        "instructions_per_message": 24.005543008446693,
+        "cycles_per_message": 11.783425480127335,
+        "branch_misses_per_message": 0.00022689998149871826
+      },
+      {
+        "counter_role": "producer",
+        "tid": 80,
+        "instructions": 2698805527,
+        "cycles": 794307193,
+        "branch_misses": 13264,
+        "enabled_ns": 190853607,
+        "running_ns": 190853607,
+        "instructions_per_message": 40.21533618867397,
+        "cycles_per_message": 11.83609952032566,
+        "branch_misses_per_message": 0.0001976490020751953
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:02.151526+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.191072109,
+    "outer_seconds": 0.192365548,
+    "process_cpu_seconds": 0.381887,
+    "publications_per_second": 351222710.375,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/split-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 39,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 83,
+        "instructions": 1745021549,
+        "cycles": 789969557,
+        "branch_misses": 14021,
+        "enabled_ns": 191075223,
+        "running_ns": 191075223,
+        "instructions_per_message": 26.002847388386726,
+        "cycles_per_message": 11.771463707089424,
+        "branch_misses_per_message": 0.000208929181098938
+      },
+      {
+        "counter_role": "producer",
+        "tid": 82,
+        "instructions": 2710540422,
+        "cycles": 793851829,
+        "branch_misses": 13689,
+        "enabled_ns": 192258652,
+        "running_ns": 192258652,
+        "instructions_per_message": 40.39019975066185,
+        "cycles_per_message": 11.829314067959785,
+        "branch_misses_per_message": 0.00020398199558258057
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:02.347077+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190852584,
+    "outer_seconds": 0.192115635,
+    "process_cpu_seconds": 0.381352,
+    "publications_per_second": 351626698.437,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/private-load",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 40,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 85,
+        "instructions": 1677896057,
+        "cycles": 794396003,
+        "branch_misses": 11480,
+        "enabled_ns": 190846864,
+        "running_ns": 190846864,
+        "instructions_per_message": 25.002599611878395,
+        "cycles_per_message": 11.837422892451286,
+        "branch_misses_per_message": 0.0001710653305053711
+      },
+      {
+        "counter_role": "producer",
+        "tid": 84,
+        "instructions": 2693515167,
+        "cycles": 795208339,
+        "branch_misses": 12880,
+        "enabled_ns": 191990820,
+        "running_ns": 191990820,
+        "instructions_per_message": 40.13650368154049,
+        "cycles_per_message": 11.849527642130852,
+        "branch_misses_per_message": 0.0001919269561767578
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:02.542113+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19156913,
+    "outer_seconds": 0.192937181,
+    "process_cpu_seconds": 0.382934,
+    "publications_per_second": 350311472.417,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 41,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 87,
+        "instructions": 1611240650,
+        "cycles": 797738030,
+        "branch_misses": 27261,
+        "enabled_ns": 191601579,
+        "running_ns": 191601579,
+        "instructions_per_message": 24.009356647729874,
+        "cycles_per_message": 11.887222975492477,
+        "branch_misses_per_message": 0.00040622055530548096
+      },
+      {
+        "counter_role": "producer",
+        "tid": 86,
+        "instructions": 2698342202,
+        "cycles": 801668781,
+        "branch_misses": 13033,
+        "enabled_ns": 192810247,
+        "running_ns": 192810247,
+        "instructions_per_message": 40.208432108163834,
+        "cycles_per_message": 11.945795729756355,
+        "branch_misses_per_message": 0.0001942068338394165
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:02.739184+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.427559004,
+    "outer_seconds": 0.428851692,
+    "process_cpu_seconds": 0.853096,
+    "publications_per_second": 156958135.303,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/cursor-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 42,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 89,
+        "instructions": 1785439822,
+        "cycles": 1877828173,
+        "branch_misses": 4893168,
+        "enabled_ns": 427501254,
+        "running_ns": 427501254,
+        "instructions_per_message": 26.605126589536667,
+        "cycles_per_message": 27.981820300221443,
+        "branch_misses_per_message": 0.07291388511657715
+      },
+      {
+        "counter_role": "producer",
+        "tid": 88,
+        "instructions": 2690039559,
+        "cycles": 1881230720,
+        "branch_misses": 6915,
+        "enabled_ns": 428701604,
+        "running_ns": 428701604,
+        "instructions_per_message": 40.08471308648586,
+        "cycles_per_message": 28.032522201538086,
+        "branch_misses_per_message": 0.00010304152965545654
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 6421766,
+      "windows": 4410690,
+      "items": 67108864,
+      "max_window": 8987,
+      "mean_window": 15.215048892576899,
+      "refreshes_per_message": 0.09569177031517029,
+      "empty_refreshes": 2011076
+    },
+    "utc": "2026-10-09T18:05:03.171354+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196350192,
+    "outer_seconds": 0.198060049,
+    "process_cpu_seconds": 0.392816,
+    "publications_per_second": 341781504.344,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/ack-each-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 43,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 91,
+        "instructions": 1879552705,
+        "cycles": 824561448,
+        "branch_misses": 24927,
+        "enabled_ns": 196399988,
+        "running_ns": 196399988,
+        "instructions_per_message": 28.00751782953739,
+        "cycles_per_message": 12.286923050880432,
+        "branch_misses_per_message": 0.00037144124507904053
+      },
+      {
+        "counter_role": "producer",
+        "tid": 90,
+        "instructions": 2684675003,
+        "cycles": 825029932,
+        "branch_misses": 9977,
+        "enabled_ns": 197807349,
+        "running_ns": 197807349,
+        "instructions_per_message": 40.00477497279644,
+        "cycles_per_message": 12.29390400648117,
+        "branch_misses_per_message": 0.00014866888523101807
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 35722,
+      "windows": 25482,
+      "items": 67108864,
+      "max_window": 11972,
+      "mean_window": 2633.5791539125657,
+      "refreshes_per_message": 0.000532299280166626,
+      "empty_refreshes": 10240
+    },
+    "utc": "2026-10-09T18:05:03.373515+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.194233455,
+    "outer_seconds": 0.195547612,
+    "process_cpu_seconds": 0.387905,
+    "publications_per_second": 345506205.406,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/split-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 44,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 93,
+        "instructions": 1745508207,
+        "cycles": 807269834,
+        "branch_misses": 26451,
+        "enabled_ns": 194006832,
+        "running_ns": 194006832,
+        "instructions_per_message": 26.010099157691002,
+        "cycles_per_message": 12.02925792336464,
+        "branch_misses_per_message": 0.00039415061473846436
+      },
+      {
+        "counter_role": "producer",
+        "tid": 92,
+        "instructions": 2698750974,
+        "cycles": 810977858,
+        "branch_misses": 12720,
+        "enabled_ns": 195385735,
+        "running_ns": 195385735,
+        "instructions_per_message": 40.214523285627365,
+        "cycles_per_message": 12.084511786699295,
+        "branch_misses_per_message": 0.0001895427703857422
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 39390,
+      "windows": 30517,
+      "items": 67108864,
+      "max_window": 10988,
+      "mean_window": 2199.0649146377427,
+      "refreshes_per_message": 0.0005869567394256592,
+      "empty_refreshes": 8873
+    },
+    "utc": "2026-10-09T18:05:03.572707+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.191984998,
+    "outer_seconds": 0.193564478,
+    "process_cpu_seconds": 0.38391,
+    "publications_per_second": 349552645.775,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/baseline",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 45,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 95,
+        "instructions": 1611826452,
+        "cycles": 797080430,
+        "branch_misses": 31857,
+        "enabled_ns": 191990649,
+        "running_ns": 191990649,
+        "instructions_per_message": 24.018085777759552,
+        "cycles_per_message": 11.877423971891403,
+        "branch_misses_per_message": 0.0004747062921524048
+      },
+      {
+        "counter_role": "producer",
+        "tid": 94,
+        "instructions": 2699834454,
+        "cycles": 800668943,
+        "branch_misses": 12876,
+        "enabled_ns": 193339368,
+        "running_ns": 193339368,
+        "instructions_per_message": 40.230668395757675,
+        "cycles_per_message": 11.930896982550621,
+        "branch_misses_per_message": 0.00019186735153198242
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:03.769891+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19404081,
+    "outer_seconds": 0.195427264,
+    "process_cpu_seconds": 0.387682,
+    "publications_per_second": 345849226.253,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 46,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 97,
+        "instructions": 1611861189,
+        "cycles": 807232986,
+        "branch_misses": 49129,
+        "enabled_ns": 194033070,
+        "running_ns": 194033070,
+        "instructions_per_message": 24.018603399395943,
+        "cycles_per_message": 12.028708845376968,
+        "branch_misses_per_message": 0.0007320791482925415
+      },
+      {
+        "counter_role": "producer",
+        "tid": 96,
+        "instructions": 2688271505,
+        "cycles": 808352266,
+        "branch_misses": 11638,
+        "enabled_ns": 195293424,
+        "running_ns": 195293424,
+        "instructions_per_message": 40.058367028832436,
+        "cycles_per_message": 12.045387417078018,
+        "branch_misses_per_message": 0.00017341971397399902
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:03.968763+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.201109151,
+    "outer_seconds": 0.202489464,
+    "process_cpu_seconds": 0.401829,
+    "publications_per_second": 333693736.293,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/ack-each-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 47,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 99,
+        "instructions": 1879391538,
+        "cycles": 836269733,
+        "branch_misses": 19659,
+        "enabled_ns": 201075899,
+        "running_ns": 201075899,
+        "instructions_per_message": 28.005116254091263,
+        "cycles_per_message": 12.46139009296894,
+        "branch_misses_per_message": 0.0002929419279098511
+      },
+      {
+        "counter_role": "producer",
+        "tid": 98,
+        "instructions": 2685256779,
+        "cycles": 841389110,
+        "branch_misses": 15280,
+        "enabled_ns": 202339458,
+        "running_ns": 202339458,
+        "instructions_per_message": 40.01344411075115,
+        "cycles_per_message": 12.537674754858017,
+        "branch_misses_per_message": 0.0002276897430419922
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 24261,
+      "windows": 21496,
+      "items": 67108864,
+      "max_window": 16368,
+      "mean_window": 3121.9233345738744,
+      "refreshes_per_message": 0.000361517071723938,
+      "empty_refreshes": 2765
+    },
+    "utc": "2026-10-09T18:05:04.175210+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198846247,
+    "outer_seconds": 0.200160444,
+    "process_cpu_seconds": 0.397328,
+    "publications_per_second": 337491227.581,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/ack-each",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 48,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 101,
+        "instructions": 1879260126,
+        "cycles": 831970012,
+        "branch_misses": 16828,
+        "enabled_ns": 198843642,
+        "running_ns": 198843642,
+        "instructions_per_message": 28.003158062696457,
+        "cycles_per_message": 12.397319257259369,
+        "branch_misses_per_message": 0.00025075674057006836
+      },
+      {
+        "counter_role": "producer",
+        "tid": 100,
+        "instructions": 2685153711,
+        "cycles": 832832404,
+        "branch_misses": 10152,
+        "enabled_ns": 200014757,
+        "running_ns": 200014757,
+        "instructions_per_message": 40.011908277869225,
+        "cycles_per_message": 12.410169899463654,
+        "branch_misses_per_message": 0.0001512765884399414
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:04.379049+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.812789927,
+    "outer_seconds": 0.814031748,
+    "process_cpu_seconds": 1.620924,
+    "publications_per_second": 82566062.6082,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/simd-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 49,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 103,
+        "instructions": 2232050175,
+        "cycles": 3570801789,
+        "branch_misses": 7067715,
+        "enabled_ns": 812626045,
+        "running_ns": 812626045,
+        "instructions_per_message": 33.26013945043087,
+        "cycles_per_message": 53.20909304916859,
+        "branch_misses_per_message": 0.10531716048717499
+      },
+      {
+        "counter_role": "producer",
+        "tid": 102,
+        "instructions": 2691898883,
+        "cycles": 3576440353,
+        "branch_misses": 7548,
+        "enabled_ns": 813895517,
+        "running_ns": 813895517,
+        "instructions_per_message": 40.11241917312145,
+        "cycles_per_message": 53.29311420023441,
+        "branch_misses_per_message": 0.00011247396469116211
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 23997439,
+      "windows": 20972841,
+      "items": 67108864,
+      "max_window": 16382,
+      "mean_window": 3.199798444092529,
+      "refreshes_per_message": 0.3575897067785263,
+      "empty_refreshes": 3024598
+    },
+    "utc": "2026-10-09T18:05:05.197149+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.194304829,
+    "outer_seconds": 0.195574093,
+    "process_cpu_seconds": 0.388287,
+    "publications_per_second": 345379290.599,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/split-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 50,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 105,
+        "instructions": 1745419081,
+        "cycles": 811655269,
+        "branch_misses": 24314,
+        "enabled_ns": 194307304,
+        "running_ns": 194307304,
+        "instructions_per_message": 26.00877107679844,
+        "cycles_per_message": 12.09460599720478,
+        "branch_misses_per_message": 0.0003623068332672119
+      },
+      {
+        "counter_role": "producer",
+        "tid": 104,
+        "instructions": 2697130680,
+        "cycles": 815293135,
+        "branch_misses": 12894,
+        "enabled_ns": 195470806,
+        "running_ns": 195470806,
+        "instructions_per_message": 40.19037902355194,
+        "cycles_per_message": 12.148814424872398,
+        "branch_misses_per_message": 0.00019213557243347168
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 33919,
+      "windows": 27424,
+      "items": 67108864,
+      "max_window": 10507,
+      "mean_window": 2447.085180863477,
+      "refreshes_per_message": 0.0005054324865341187,
+      "empty_refreshes": 6495
+    },
+    "utc": "2026-10-09T18:05:05.396523+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.193531486,
+    "outer_seconds": 0.195180237,
+    "process_cpu_seconds": 0.38633,
+    "publications_per_second": 346759410.507,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/baseline-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 51,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 107,
+        "instructions": 1612589805,
+        "cycles": 799575486,
+        "branch_misses": 70244,
+        "enabled_ns": 192844001,
+        "running_ns": 192844001,
+        "instructions_per_message": 24.02946062386036,
+        "cycles_per_message": 11.91460320353508,
+        "branch_misses_per_message": 0.0010467171669006348
+      },
+      {
+        "counter_role": "producer",
+        "tid": 106,
+        "instructions": 2719581499,
+        "cycles": 806321226,
+        "branch_misses": 14145,
+        "enabled_ns": 195021234,
+        "running_ns": 195021234,
+        "instructions_per_message": 40.52492229640484,
+        "cycles_per_message": 12.015122562646866,
+        "branch_misses_per_message": 0.0002107769250869751
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 116326,
+      "windows": 85665,
+      "items": 67108864,
+      "max_window": 11139,
+      "mean_window": 783.3871943033911,
+      "refreshes_per_message": 0.0017333924770355225,
+      "empty_refreshes": 30661
+    },
+    "utc": "2026-10-09T18:05:05.595927+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.53276958,
+    "outer_seconds": 0.534450882,
+    "process_cpu_seconds": 1.063264,
+    "publications_per_second": 125962266.84,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/cursor-load",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 52,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 109,
+        "instructions": 1803014888,
+        "cycles": 2344324098,
+        "branch_misses": 9059171,
+        "enabled_ns": 532694497,
+        "running_ns": 532694497,
+        "instructions_per_message": 26.867015480995178,
+        "cycles_per_message": 34.93315127491951,
+        "branch_misses_per_message": 0.13499216735363007
+      },
+      {
+        "counter_role": "producer",
+        "tid": 108,
+        "instructions": 2693006463,
+        "cycles": 2348967151,
+        "branch_misses": 7013,
+        "enabled_ns": 534302003,
+        "running_ns": 534302003,
+        "instructions_per_message": 40.128923401236534,
+        "cycles_per_message": 35.00233815610409,
+        "branch_misses_per_message": 0.00010450184345245361
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:06.134239+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.865096409,
+    "outer_seconds": 0.866387333,
+    "process_cpu_seconds": 1.72445,
+    "publications_per_second": 77573855.7019,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/simd-sum-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 53,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 111,
+        "instructions": 2271420024,
+        "cycles": 3802810987,
+        "branch_misses": 7922251,
+        "enabled_ns": 864190918,
+        "running_ns": 864190918,
+        "instructions_per_message": 33.84679591655731,
+        "cycles_per_message": 56.666299507021904,
+        "branch_misses_per_message": 0.11805073916912079
+      },
+      {
+        "counter_role": "producer",
+        "tid": 110,
+        "instructions": 2708219557,
+        "cycles": 3811217762,
+        "branch_misses": 8235,
+        "enabled_ns": 866224044,
+        "running_ns": 866224044,
+        "instructions_per_message": 40.35561616718769,
+        "cycles_per_message": 56.79157021641731,
+        "branch_misses_per_message": 0.00012271106243133545
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 26317591,
+      "windows": 22682063,
+      "items": 67108864,
+      "max_window": 16384,
+      "mean_window": 2.9586754961398354,
+      "refreshes_per_message": 0.39216266572475433,
+      "empty_refreshes": 3635528
+    },
+    "utc": "2026-10-09T18:05:07.004832+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.772829257,
+    "outer_seconds": 0.774191276,
+    "process_cpu_seconds": 1.541379,
+    "publications_per_second": 86835304.6836,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/simd-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 54,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 113,
+        "instructions": 2079928604,
+        "cycles": 3400962571,
+        "branch_misses": 5967110,
+        "enabled_ns": 772755064,
+        "running_ns": 772755064,
+        "instructions_per_message": 30.99335139989853,
+        "cycles_per_message": 50.678291484713554,
+        "branch_misses_per_message": 0.08891686797142029
+      },
+      {
+        "counter_role": "producer",
+        "tid": 112,
+        "instructions": 2686893978,
+        "cycles": 3405785691,
+        "branch_misses": 7127,
+        "enabled_ns": 773951649,
+        "running_ns": 773951649,
+        "instructions_per_message": 40.03784027695656,
+        "cycles_per_message": 50.750161573290825,
+        "branch_misses_per_message": 0.00010620057582855225
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:07.783700+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190759889,
+    "outer_seconds": 0.191993965,
+    "process_cpu_seconds": 0.381056,
+    "publications_per_second": 351797562.642,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/private-load",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 55,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 115,
+        "instructions": 1678182495,
+        "cycles": 787324527,
+        "branch_misses": 24036,
+        "enabled_ns": 190756506,
+        "running_ns": 190756506,
+        "instructions_per_message": 25.00686787068844,
+        "cycles_per_message": 11.732049688696861,
+        "branch_misses_per_message": 0.00035816431045532227
+      },
+      {
+        "counter_role": "producer",
+        "tid": 114,
+        "instructions": 2781377891,
+        "cycles": 792602595,
+        "branch_misses": 17532,
+        "enabled_ns": 191861526,
+        "running_ns": 191861526,
+        "instructions_per_message": 41.445760294795036,
+        "cycles_per_message": 11.81069903075695,
+        "branch_misses_per_message": 0.0002612471580505371
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:07.979589+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19915431,
+    "outer_seconds": 0.200403475,
+    "process_cpu_seconds": 0.397911,
+    "publications_per_second": 336969177.318,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/ack-each",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 56,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 117,
+        "instructions": 1879576614,
+        "cycles": 828492291,
+        "branch_misses": 21463,
+        "enabled_ns": 199155528,
+        "running_ns": 199155528,
+        "instructions_per_message": 28.007874101400375,
+        "cycles_per_message": 12.34549717605114,
+        "branch_misses_per_message": 0.00031982362270355225
+      },
+      {
+        "counter_role": "producer",
+        "tid": 116,
+        "instructions": 2684677951,
+        "cycles": 831461272,
+        "branch_misses": 10154,
+        "enabled_ns": 200279424,
+        "running_ns": 200279424,
+        "instructions_per_message": 40.00481890141964,
+        "cycles_per_message": 12.38973844051361,
+        "branch_misses_per_message": 0.0001513063907623291
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:08.183282+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19923354,
+    "outer_seconds": 0.200537378,
+    "process_cpu_seconds": 0.398143,
+    "publications_per_second": 336835173.435,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/ack-each-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 57,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 119,
+        "instructions": 1879422205,
+        "cycles": 828656064,
+        "branch_misses": 16603,
+        "enabled_ns": 199237631,
+        "running_ns": 199237631,
+        "instructions_per_message": 28.005573228001595,
+        "cycles_per_message": 12.34793758392334,
+        "branch_misses_per_message": 0.00024740397930145264
+      },
+      {
+        "counter_role": "producer",
+        "tid": 118,
+        "instructions": 2684718563,
+        "cycles": 833922582,
+        "branch_misses": 10482,
+        "enabled_ns": 200405933,
+        "running_ns": 200405933,
+        "instructions_per_message": 40.005424067378044,
+        "cycles_per_message": 12.42641481757164,
+        "branch_misses_per_message": 0.00015619397163391113
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 26413,
+      "windows": 17579,
+      "items": 67108864,
+      "max_window": 16062,
+      "mean_window": 3817.55867796803,
+      "refreshes_per_message": 0.00039358437061309814,
+      "empty_refreshes": 8834
+    },
+    "utc": "2026-10-09T18:05:08.387785+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196788852,
+    "outer_seconds": 0.198094254,
+    "process_cpu_seconds": 0.393251,
+    "publications_per_second": 341019642.718,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "split-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/split-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/split-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 58,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 121,
+        "instructions": 1745428707,
+        "cycles": 807248654,
+        "branch_misses": 27887,
+        "enabled_ns": 196806793,
+        "running_ns": 196806793,
+        "instructions_per_message": 26.00891451537609,
+        "cycles_per_message": 12.028942316770554,
+        "branch_misses_per_message": 0.0004155486822128296
+      },
+      {
+        "counter_role": "producer",
+        "tid": 120,
+        "instructions": 2702759175,
+        "cycles": 811594386,
+        "branch_misses": 12278,
+        "enabled_ns": 197966047,
+        "running_ns": 197966047,
+        "instructions_per_message": 40.27425013482571,
+        "cycles_per_message": 12.093698769807816,
+        "branch_misses_per_message": 0.00018295645713806152
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:08.589620+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.192289945,
+    "outer_seconds": 0.193632377,
+    "process_cpu_seconds": 0.384048,
+    "publications_per_second": 348998300.457,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/private-load",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 59,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 123,
+        "instructions": 1678224537,
+        "cycles": 792644494,
+        "branch_misses": 22407,
+        "enabled_ns": 192042084,
+        "running_ns": 192042084,
+        "instructions_per_message": 25.00749434530735,
+        "cycles_per_message": 11.811323374509811,
+        "branch_misses_per_message": 0.00033389031887054443
+      },
+      {
+        "counter_role": "producer",
+        "tid": 122,
+        "instructions": 2714467609,
+        "cycles": 797348673,
+        "branch_misses": 13802,
+        "enabled_ns": 193464462,
+        "running_ns": 193464462,
+        "instructions_per_message": 40.44871939718723,
+        "cycles_per_message": 11.881421104073524,
+        "branch_misses_per_message": 0.00020566582679748535
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:08.787164+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.193108024,
+    "outer_seconds": 0.194883966,
+    "process_cpu_seconds": 0.38632,
+    "publications_per_second": 347519810.984,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/baseline-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 60,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 125,
+        "instructions": 1611513232,
+        "cycles": 796422364,
+        "branch_misses": 38142,
+        "enabled_ns": 193114918,
+        "running_ns": 193114918,
+        "instructions_per_message": 24.013418436050415,
+        "cycles_per_message": 11.867618024349213,
+        "branch_misses_per_message": 0.0005683600902557373
+      },
+      {
+        "counter_role": "producer",
+        "tid": 124,
+        "instructions": 2703781488,
+        "cycles": 801575493,
+        "branch_misses": 13185,
+        "enabled_ns": 194716020,
+        "running_ns": 194716020,
+        "instructions_per_message": 40.28948378562927,
+        "cycles_per_message": 11.944405630230904,
+        "branch_misses_per_message": 0.00019647181034088135
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 52595,
+      "windows": 39908,
+      "items": 67108864,
+      "max_window": 11720,
+      "mean_window": 1681.5892552871605,
+      "refreshes_per_message": 0.0007837265729904175,
+      "empty_refreshes": 12687
+    },
+    "utc": "2026-10-09T18:05:08.985461+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.451973894,
+    "outer_seconds": 0.453605102,
+    "process_cpu_seconds": 0.902078,
+    "publications_per_second": 148479513.73,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/cursor-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 61,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 127,
+        "instructions": 1804818695,
+        "cycles": 1978390249,
+        "branch_misses": 5707172,
+        "enabled_ns": 451841372,
+        "running_ns": 451841372,
+        "instructions_per_message": 26.89389429986477,
+        "cycles_per_message": 29.480312004685402,
+        "branch_misses_per_message": 0.08504348993301392
+      },
+      {
+        "counter_role": "producer",
+        "tid": 126,
+        "instructions": 2696308822,
+        "cycles": 1983994608,
+        "branch_misses": 7168,
+        "enabled_ns": 453402751,
+        "running_ns": 453402751,
+        "instructions_per_message": 40.17813238501549,
+        "cycles_per_message": 29.563823461532593,
+        "branch_misses_per_message": 0.0001068115234375
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 7591644,
+      "windows": 5151950,
+      "items": 67108864,
+      "max_window": 16384,
+      "mean_window": 13.02591523597861,
+      "refreshes_per_message": 0.1131243109703064,
+      "empty_refreshes": 2439694
+    },
+    "utc": "2026-10-09T18:05:09.442424+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.773117693,
+    "outer_seconds": 0.774485052,
+    "process_cpu_seconds": 1.541903,
+    "publications_per_second": 86802908.0276,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/simd-sum",
+    "command": [
+      "/tmp/bring-cursor-causality/simd-sum",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 62,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 129,
+        "instructions": 2075500199,
+        "cycles": 3398006639,
+        "branch_misses": 5781719,
+        "enabled_ns": 772998641,
+        "running_ns": 772998641,
+        "instructions_per_message": 30.927363023161888,
+        "cycles_per_message": 50.6342446655035,
+        "branch_misses_per_message": 0.08615432679653168
+      },
+      {
+        "counter_role": "producer",
+        "tid": 128,
+        "instructions": 2691405412,
+        "cycles": 3404900672,
+        "branch_misses": 7449,
+        "enabled_ns": 774298191,
+        "running_ns": 774298191,
+        "instructions_per_message": 40.10506588220596,
+        "cycles_per_message": 50.73697376251221,
+        "branch_misses_per_message": 0.00011099874973297119
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:10.220756+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.191667116,
+    "outer_seconds": 0.193502661,
+    "process_cpu_seconds": 0.383614,
+    "publications_per_second": 350132382.646,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/baseline-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 63,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 131,
+        "instructions": 1611152579,
+        "cycles": 796733216,
+        "branch_misses": 24931,
+        "enabled_ns": 191662233,
+        "running_ns": 191662233,
+        "instructions_per_message": 24.00804428756237,
+        "cycles_per_message": 11.872250080108643,
+        "branch_misses_per_message": 0.0003715008497238159
+      },
+      {
+        "counter_role": "producer",
+        "tid": 130,
+        "instructions": 2702255835,
+        "cycles": 801555896,
+        "branch_misses": 12299,
+        "enabled_ns": 193335812,
+        "running_ns": 193335812,
+        "instructions_per_message": 40.266749784350395,
+        "cycles_per_message": 11.944113612174988,
+        "branch_misses_per_message": 0.00018326938152313232
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 30895,
+      "windows": 25867,
+      "items": 67108864,
+      "max_window": 11147,
+      "mean_window": 2594.381412610662,
+      "refreshes_per_message": 0.00046037137508392334,
+      "empty_refreshes": 5028
+    },
+    "utc": "2026-10-09T18:05:10.418184+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.195058196,
+    "outer_seconds": 0.196393925,
+    "process_cpu_seconds": 0.389877,
+    "publications_per_second": 344045343.268,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/private-load-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/private-load-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 64,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 133,
+        "instructions": 1678295651,
+        "cycles": 807088317,
+        "branch_misses": 25970,
+        "enabled_ns": 195050978,
+        "running_ns": 195050978,
+        "instructions_per_message": 25.00855402648449,
+        "cycles_per_message": 12.026553109288216,
+        "branch_misses_per_message": 0.00038698315620422363
+      },
+      {
+        "counter_role": "producer",
+        "tid": 132,
+        "instructions": 2709637341,
+        "cycles": 810634495,
+        "branch_misses": 13738,
+        "enabled_ns": 196235161,
+        "running_ns": 196235161,
+        "instructions_per_message": 40.37674279510975,
+        "cycles_per_message": 12.079395279288292,
+        "branch_misses_per_message": 0.0002047121524810791
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 32419,
+      "windows": 29106,
+      "items": 67108864,
+      "max_window": 10925,
+      "mean_window": 2305.6711330997045,
+      "refreshes_per_message": 0.00048308074474334717,
+      "empty_refreshes": 3313
+    },
+    "utc": "2026-10-09T18:05:10.618857+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.192919206,
+    "outer_seconds": 0.194221211,
+    "process_cpu_seconds": 0.38555,
+    "publications_per_second": 347859942.986,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/baseline",
+    "command": [
+      "/tmp/bring-cursor-causality/baseline",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 65,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 135,
+        "instructions": 1611769425,
+        "cycles": 802074174,
+        "branch_misses": 38889,
+        "enabled_ns": 192928989,
+        "running_ns": 192928989,
+        "instructions_per_message": 24.01723600924015,
+        "cycles_per_message": 11.951836556196213,
+        "branch_misses_per_message": 0.0005794912576675415
+      },
+      {
+        "counter_role": "producer",
+        "tid": 134,
+        "instructions": 2697139862,
+        "cycles": 802819708,
+        "branch_misses": 12155,
+        "enabled_ns": 194084145,
+        "running_ns": 194084145,
+        "instructions_per_message": 40.19051584601402,
+        "cycles_per_message": 11.962945878505707,
+        "branch_misses_per_message": 0.00018112361431121826
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:10.817041+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196836612,
+    "outer_seconds": 0.198323278,
+    "process_cpu_seconds": 0.393559,
+    "publications_per_second": 340936898.467,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "instrument": true,
+    "binary": "/tmp/bring-cursor-causality/ack-each-stats",
+    "command": [
+      "/tmp/bring-cursor-causality/ack-each-stats",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 66,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 137,
+        "instructions": 1879542624,
+        "cycles": 819376173,
+        "branch_misses": 24431,
+        "enabled_ns": 196840044,
+        "running_ns": 196840044,
+        "instructions_per_message": 28.007367610931396,
+        "cycles_per_message": 12.209656432271004,
+        "branch_misses_per_message": 0.0003640502691268921
+      },
+      {
+        "counter_role": "producer",
+        "tid": 136,
+        "instructions": 2684835128,
+        "cycles": 822885486,
+        "branch_misses": 13471,
+        "enabled_ns": 198189816,
+        "running_ns": 198189816,
+        "instructions_per_message": 40.007161021232605,
+        "cycles_per_message": 12.261949270963669,
+        "branch_misses_per_message": 0.00020073354244232178
+      }
+    ],
+    "cursor_stats": {
+      "refreshes": 35026,
+      "windows": 28534,
+      "items": 67108864,
+      "max_window": 16346,
+      "mean_window": 2351.8912174949182,
+      "refreshes_per_message": 0.000521928071975708,
+      "empty_refreshes": 6492
+    },
+    "utc": "2026-10-09T18:05:11.018712+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.191171768,
+    "outer_seconds": 0.192483612,
+    "process_cpu_seconds": 0.382035,
+    "publications_per_second": 351039615.85,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 67,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 139,
+        "instructions": 1611102389,
+        "cycles": 794297243,
+        "branch_misses": 26427,
+        "enabled_ns": 191177655,
+        "running_ns": 191177655,
+        "instructions_per_message": 24.00729639828205,
+        "cycles_per_message": 11.835951253771782,
+        "branch_misses_per_message": 0.000393792986869812
+      },
+      {
+        "counter_role": "producer",
+        "tid": 138,
+        "instructions": 2687206444,
+        "cycles": 794943877,
+        "branch_misses": 12021,
+        "enabled_ns": 192307073,
+        "running_ns": 192307073,
+        "instructions_per_message": 40.042496383190155,
+        "cycles_per_message": 11.845586851239204,
+        "branch_misses_per_message": 0.00017912685871124268
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:11.215452+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.457381221,
+    "outer_seconds": 0.458700929,
+    "process_cpu_seconds": 0.91281,
+    "publications_per_second": 146724134.964,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "instrument": false,
+    "binary": "/tmp/bring-cursor-causality/cursor-load",
+    "command": [
+      "/tmp/bring-cursor-causality/cursor-load",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 68,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 141,
+        "instructions": 1767531603,
+        "cycles": 2005272286,
+        "branch_misses": 6415173,
+        "enabled_ns": 457325040,
+        "running_ns": 457325040,
+        "instructions_per_message": 26.33827333152294,
+        "cycles_per_message": 29.88088557124138,
+        "branch_misses_per_message": 0.09559352695941925
+      },
+      {
+        "counter_role": "producer",
+        "tid": 140,
+        "instructions": 2691561667,
+        "cycles": 2008821474,
+        "branch_misses": 6811,
+        "enabled_ns": 458539908,
+        "running_ns": 458539908,
+        "instructions_per_message": 40.10739426314831,
+        "cycles_per_message": 29.93377259373665,
+        "branch_misses_per_message": 0.00010149180889129639
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:11.678385+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.789535424,
+    "outer_seconds": 0.790937098,
+    "process_cpu_seconds": 1.575199,
+    "publications_per_second": 84997913.9125,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "compact",
+    "instrument": false,
+    "binary": "/tmp/bring-broadcast-audit/compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 69,
+    "cpus": "0,2",
+    "counters": [
+      {
+        "counter_role": "reader",
+        "tid": 143,
+        "instructions": 1862261535,
+        "cycles": 3484842037,
+        "branch_misses": 11668330,
+        "enabled_ns": 789470262,
+        "running_ns": 789470262,
+        "instructions_per_message": 27.74985931813717,
+        "cycles_per_message": 51.92819292843342,
+        "branch_misses_per_message": 0.17387166619300842
+      },
+      {
+        "counter_role": "producer",
+        "tid": 142,
+        "instructions": 2692066787,
+        "cycles": 3490168630,
+        "branch_misses": 8752,
+        "enabled_ns": 790706535,
+        "running_ns": 790706535,
+        "instructions_per_message": 40.114921137690544,
+        "cycles_per_message": 52.00756534934044,
+        "branch_misses_per_message": 0.0001304149627685547
+      }
+    ],
+    "cursor_stats": null,
+    "utc": "2026-10-09T18:05:12.473439+00:00"
+  }
+]

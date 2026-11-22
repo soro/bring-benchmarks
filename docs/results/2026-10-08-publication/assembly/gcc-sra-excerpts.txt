@@ -1,0 +1,21 @@
+Case 0:
+Candidate (118877): value
+! Disqualifying value - Encountered a store to a read-only decl.
+
+Case 1:
+Candidate (118877): value
+! Disqualifying value - No scalar replacements to be created.
+
+Case 2:
+Candidate (118877): value
+Will attempt to totally scalarize value (UID: 118877): 
+
+Case 3:
+Candidate (118879): value
+Will attempt to totally scalarize value (UID: 118879): 
+
+Case 4:
+
+
+Case 5:
+

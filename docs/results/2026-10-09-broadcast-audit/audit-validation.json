@@ -1,0 +1,198 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.062469773,
+    "outer_seconds": 0.063979884,
+    "process_cpu_seconds": 0.125715,
+    "publications_per_second": 268565390.817,
+    "writer_retries": 10857034,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 56241
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.061517186,
+    "outer_seconds": 0.062177522,
+    "process_cpu_seconds": 0.123125,
+    "publications_per_second": 272724096.97,
+    "writer_retries": 1424866,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 20489
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.050926015,
+    "outer_seconds": 0.051690267,
+    "process_cpu_seconds": 0.100834,
+    "publications_per_second": 329442996.865,
+    "writer_retries": 682409,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 34970
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.050122498,
+    "outer_seconds": 0.050673248,
+    "process_cpu_seconds": 0.100236,
+    "publications_per_second": 334724318.808,
+    "writer_retries": 3296180,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 629772
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.04867726,
+    "outer_seconds": 0.048965895,
+    "process_cpu_seconds": 0.097224,
+    "publications_per_second": 344662353.633,
+    "writer_retries": 693248,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 254142
+      }
+    ],
+    "driver": "scalar-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/scalar-native",
+      "spmc2",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc128",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.050620027,
+    "outer_seconds": 0.050884787,
+    "process_cpu_seconds": 0.101064,
+    "publications_per_second": 331434414.288,
+    "writer_retries": 68849,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 339070
+      }
+    ],
+    "driver": "controls",
+    "command": [
+      "/tmp/bring-broadcast-audit/controls",
+      "spmc128",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "block64",
+    "validate": true,
+    "messages": 16777219,
+    "readers": 1,
+    "seconds": 0.048294698,
+    "outer_seconds": 0.048553507,
+    "process_cpu_seconds": 0.096456,
+    "publications_per_second": 347392564.708,
+    "writer_retries": 96447,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777219,
+        "checksum": 1125900712149100,
+        "retries": 335891
+      }
+    ],
+    "driver": "controls",
+    "command": [
+      "/tmp/bring-broadcast-audit/controls",
+      "block64",
+      "16777219",
+      "0,2",
+      "1"
+    ]
+  }
+]

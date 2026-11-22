@@ -1,0 +1,506 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.014660225,
+    "outer_seconds": 0.016678663,
+    "process_cpu_seconds": 0.031181,
+    "publications_per_second": 286101134.191,
+    "writer_retries": 1848228,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 7680
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "disruptor",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.01764116,
+    "outer_seconds": 0.019304268,
+    "process_cpu_seconds": 0.036105,
+    "publications_per_second": 237756870.863,
+    "writer_retries": 3418793,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 533340
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "disruptor",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.015536188,
+    "outer_seconds": 0.016565139,
+    "process_cpu_seconds": 0.031953,
+    "publications_per_second": 269970149.692,
+    "writer_retries": 2666723,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 0
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "disruptor",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.013228764,
+    "outer_seconds": 0.013474618,
+    "process_cpu_seconds": 0.026534,
+    "publications_per_second": 317059628.549,
+    "writer_retries": 1000156,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 280564
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "spmc2",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.012324156,
+    "outer_seconds": 0.012596991,
+    "process_cpu_seconds": 0.024779,
+    "publications_per_second": 340332189.888,
+    "writer_retries": 2114,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 590925
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "spmc2",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.013990822,
+    "outer_seconds": 0.014300897,
+    "process_cpu_seconds": 0.028085,
+    "publications_per_second": 299789890.83,
+    "writer_retries": 1442116,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 336146
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "spmc2",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.016483456,
+    "outer_seconds": 0.017340562,
+    "process_cpu_seconds": 0.033573,
+    "publications_per_second": 254455558.349,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 0
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "bbq8",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.017823734,
+    "outer_seconds": 0.018593467,
+    "process_cpu_seconds": 0.036198,
+    "publications_per_second": 235321453.967,
+    "writer_retries": 108628,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 14
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "bbq8",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.017197853,
+    "outer_seconds": 0.018379864,
+    "process_cpu_seconds": 0.035315,
+    "publications_per_second": 243885501.289,
+    "writer_retries": 57663,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 17919
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "bbq8",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq64",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.016578284,
+    "outer_seconds": 0.017295718,
+    "process_cpu_seconds": 0.033692,
+    "publications_per_second": 253000069.247,
+    "writer_retries": 60686,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 110753
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "bbq64",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq64",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.020282744,
+    "outer_seconds": 0.020999908,
+    "process_cpu_seconds": 0.04108,
+    "publications_per_second": 206791891.669,
+    "writer_retries": 167082,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 332081
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "bbq64",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq64",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.022489629,
+    "outer_seconds": 0.023351105,
+    "process_cpu_seconds": 0.045533,
+    "publications_per_second": 186499608.331,
+    "writer_retries": 817786,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 0
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "bbq64",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq2048",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.035415692,
+    "outer_seconds": 0.035717942,
+    "process_cpu_seconds": 0.070794,
+    "publications_per_second": 118430750.979,
+    "writer_retries": 571995,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 1591051
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "bbq2048",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq2048",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.11293729,
+    "outer_seconds": 0.113246574,
+    "process_cpu_seconds": 0.225328,
+    "publications_per_second": 37138371.2147,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 10678854
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "bbq2048",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq2048",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.082886252,
+    "outer_seconds": 0.083211626,
+    "process_cpu_seconds": 0.165428,
+    "publications_per_second": 50603168.7861,
+    "writer_retries": 72651,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 8094862
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "bbq2048",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8192",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.121258923,
+    "outer_seconds": 0.12160149,
+    "process_cpu_seconds": 0.239421,
+    "publications_per_second": 34589677.1654,
+    "writer_retries": 947246,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 10894723
+      }
+    ],
+    "mode": "checksum",
+    "command": [
+      "/tmp/bring-bbq-workload/checksum",
+      "bbq8192",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8192",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.121247271,
+    "outer_seconds": 0.121563779,
+    "process_cpu_seconds": 0.241861,
+    "publications_per_second": 34593001.2726,
+    "writer_retries": 1505,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 11075481
+      }
+    ],
+    "mode": "load64",
+    "command": [
+      "/tmp/bring-bbq-workload/load64",
+      "bbq8192",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  },
+  {
+    "kind": "bbq8192",
+    "validate": true,
+    "messages": 4194307,
+    "readers": 1,
+    "seconds": 0.125171246,
+    "outer_seconds": 0.125495147,
+    "process_cpu_seconds": 0.249689,
+    "publications_per_second": 33508550.3583,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 4194307,
+        "checksum": 70368945504364,
+        "retries": 12122604
+      }
+    ],
+    "mode": "control",
+    "command": [
+      "/tmp/bring-bbq-workload/control",
+      "bbq8192",
+      "4194307",
+      "0,2",
+      "1"
+    ]
+  }
+]

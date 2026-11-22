@@ -1,0 +1,174 @@
+{
+  "created_utc": "2026-10-09T18:08:30.939623+00:00",
+  "question": "Why does a 24-instruction reader not necessarily catch a 40-instruction writer, and what role does cursor handling play?",
+  "method": {
+    "primary": "Five randomized runs per variant, 67,108,864 messages, one reader on CPU 2 and writer on CPU 0. Temporary assembly modifications to original Clang 22.1.8 -O3 C++23 driver. Original producer source assembly unchanged.",
+    "counters": "LD_PRELOAD per-thread instructions/cycles/branch-misses groups, user space only, no multiplexing. Includes thread/startup teardown around timed loop; rates use original harness timed interval.",
+    "confirmation": "Three randomized runs per selected variant on each of CPU pairs 0,2 and 4,6, no performance counter preload.",
+    "cursor_stats": "Additional diagnostic binaries count acquire attempts and successful acquired windows only on refresh paths, using one reader-owned global metrics block read after joining. Cached loop unchanged. These diagnostics can perturb timing; their rates are kept separate.",
+    "isolated": "Five runs per loop on each of CPUs 2 and 6. Original consume assembly reads a preinitialized 16,384-slot ring repeatedly with available manually set to N-1. No concurrent producer, publication or live cache-line transfer. This is a kernel probe, not a queue correctness test or a prediction of concurrent service capacity."
+  },
+  "variants": {
+    "baseline": "Original reader assembly, reassembled; cached path 24 instructions.",
+    "split-sum": "Eight memory adds to one accumulator replaced by two four-word partial sums combined into checksum; cached path 26 instructions.",
+    "simd-sum": "Same eight-word checksum using four 128-bit loads and packed additions; cached path 27 instructions. No change to any cursor logic or producer assembly.",
+    "private-load": "One extra reader-private position load per message, cached path 25 instructions.",
+    "cursor-load": "One extra publication-cursor load per message, cached path 25 instructions; value discarded, existing cached availability and acknowledgments preserved.",
+    "ack-each": "Acknowledge actual just-consumed position each message; cached path 28 instructions. Published-range acquisition unchanged.",
+    "compact": "Existing compact-layout diagnostic, 64-byte rather than 128-byte physical slots. Queue logic and cached instruction counts unchanged."
+  },
+  "confirmation": [
+    {
+      "cpus": "0,2",
+      "label": "baseline",
+      "median_mps": 340.811477892,
+      "min_mps": 298.426118212,
+      "max_mps": 341.553457838
+    },
+    {
+      "cpus": "0,2",
+      "label": "simd-sum",
+      "median_mps": 92.35636673549999,
+      "min_mps": 84.6305086788,
+      "max_mps": 101.420763463
+    },
+    {
+      "cpus": "0,2",
+      "label": "private-load",
+      "median_mps": 352.49925387400003,
+      "min_mps": 221.737488576,
+      "max_mps": 354.70063169499997
+    },
+    {
+      "cpus": "0,2",
+      "label": "cursor-load",
+      "median_mps": 129.572753403,
+      "min_mps": 113.66905518700001,
+      "max_mps": 132.365961293
+    },
+    {
+      "cpus": "0,2",
+      "label": "ack-each",
+      "median_mps": 341.715996225,
+      "min_mps": 338.295402489,
+      "max_mps": 342.25070197
+    },
+    {
+      "cpus": "4,6",
+      "label": "baseline",
+      "median_mps": 363.734533859,
+      "min_mps": 342.024683918,
+      "max_mps": 364.294476516
+    },
+    {
+      "cpus": "4,6",
+      "label": "simd-sum",
+      "median_mps": 102.677784487,
+      "min_mps": 83.5385997325,
+      "max_mps": 103.218861232
+    },
+    {
+      "cpus": "4,6",
+      "label": "private-load",
+      "median_mps": 363.21654451,
+      "min_mps": 348.657555548,
+      "max_mps": 368.40189733899996
+    },
+    {
+      "cpus": "4,6",
+      "label": "cursor-load",
+      "median_mps": 108.1842763,
+      "min_mps": 103.419713387,
+      "max_mps": 111.45974913500001
+    },
+    {
+      "cpus": "4,6",
+      "label": "ack-each",
+      "median_mps": 316.52466616900006,
+      "min_mps": 184.43878447600002,
+      "max_mps": 354.15097110399995
+    }
+  ],
+  "isolated": [
+    {
+      "cpu": 2,
+      "label": "baseline",
+      "median_mps": 405.253,
+      "min_mps": 401.259,
+      "max_mps": 408.727
+    },
+    {
+      "cpu": 2,
+      "label": "split-sum",
+      "median_mps": 392.45,
+      "min_mps": 389.544,
+      "max_mps": 398.306
+    },
+    {
+      "cpu": 2,
+      "label": "simd-sum",
+      "median_mps": 569.95,
+      "min_mps": 565.195,
+      "max_mps": 575.34
+    },
+    {
+      "cpu": 6,
+      "label": "baseline",
+      "median_mps": 406.868,
+      "min_mps": 401.861,
+      "max_mps": 411.739
+    },
+    {
+      "cpu": 6,
+      "label": "split-sum",
+      "median_mps": 394.621,
+      "min_mps": 388.732,
+      "max_mps": 395.673
+    },
+    {
+      "cpu": 6,
+      "label": "simd-sum",
+      "median_mps": 564.08,
+      "min_mps": 558.114,
+      "max_mps": 568.602
+    }
+  ],
+  "findings": [
+    "Cursor caching imposes no minimum lag: exhausted cached availability reloads the fine-grained publication cursor immediately, and the producer publishes each message.",
+    "The baseline instrumented mean acquired window ranges from about 210 to 2594 messages (median 783); SIMD is about 2.73 to 4.23 (median 2.96).",
+    "SIMD is about 40 percent faster in the isolated initialized-data loop but about four times slower in the coupled benchmark; the 24-versus-40 retired-instruction ratio is not a service-rate comparison.",
+    "A redundant publication-cursor read reduces coupled throughput sharply; a same-count private load does not. This supports publication-cursor sharing as a material cost.",
+    "Per-message acknowledgments retain most baseline throughput: delayed reader acknowledgment is not necessary to obtain the fast result in this one-reader configuration.",
+    "Two scalar partial sums alone do not reproduce the SIMD effect. Dependency length alone is not established as the complete cause; SIMD also changes load width, memory operation count, and scheduling.",
+    "Physical slot layout independently shifts the benchmark into a slow state; this was also observed in the earlier audit."
+  ],
+  "limits": [
+    "Assembly changes alter instruction addresses and branch alignment; the private-load control and independent core-pair confirmation constrain but do not eliminate these effects.",
+    "Window counts are from separate instrumented binaries and not exact observations of the untouched binaries.",
+    "Core cycles measured during a coupled run include waiting and memory stalls; similar cycles per message do not prove equal standalone service cost.",
+    "The isolated probe has immutable repeatedly read data and does not model cache-line ownership transfer from a producer.",
+    "No claim of zero coherence traffic or minimum maintained backlog; exact microarchitectural stall attribution is unresolved.",
+    "Results are for this machine, one reader, 64-byte payload, 16384 slots, and this checksum workload."
+  ],
+  "verification": {
+    "coupled_runs": 100,
+    "isolated_runs": 30,
+    "all_counts_and_checksums_passed": true,
+    "source_hashes_unchanged": true,
+    "source_sha256": {
+      "cpp/benchmarks/comparisons/CMakeLists.txt": "b87fa1b1afa197f15bcb481572897031e9b7bd5049dd4314de4cb701b24d6c0d",
+      "cpp/benchmarks/comparisons/benchmark_disruptor.cpp": "53dffcf1ba32ff4a5387d0cd68f609bd4f18e49a1f6f16b783b6c6aac897600e",
+      "cpp/benchmarks/comparisons/benchmark_common.hpp": "e4f6751c7a5aff8348914a1b7cd9a98d9e2f360726ac79277e4230629747ffab",
+      "cpp/benchmarks/comparisons/benchmark_folly_spsc_queue.cpp": "3a5490d541822059efd013aeb34f27e0da2d6602825e21d3d3ace8f0676a6d79",
+      "cpp/benchmarks/comparisons/dependencies.cmake": "cba0e68f915a3921d3c6a4f908a91d8c6d47261e36cd57c4faf867be5b17c0ef",
+      "cpp/benchmarks/comparisons/broadcast_benchmark.hpp": "850bfff8c84d36147beecff09fdd0564a49b451476c2a5f38c85232947b4c5eb",
+      "cpp/benchmarks/comparisons/broadcast_adapters.hpp": "b4e9af8f3071ed175efaa8c595b8dc2b3afb35d66f3e07e8192fa6f30c5774a7",
+      "cpp/benchmarks/comparisons/benchmark_spmc_queue.cpp": "b231cc4fa155a93dbfd6f9960bd9d22d858e033ef544ee2898d2bdd2c8155797",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue.cpp": "c2498a4821b09629c9d2d2f85961b1e5b01e0e8da4cce1b2ddf6ff332f4c3f0d",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2.cpp": "1a6b580ddbb8e54d14776ce7f80aefb56f47cfb3419d161bd38fbfdaf5d703fe",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer.cpp": "d630a3b1541abcbfc78ede417cbecba0451c783e4621ff01408a794e900ccf10",
+      "cpp/benchmarks/comparisons/broadcast_harness.hpp": "288444b8f4d50a99a203839656ef026efaeccadbf2fa60176c7665be10ec2959",
+      "cpp/implementations/include/bring/spmc_queue.hpp": "fa45ab1dbfa4831677c58f46b33fe4640ec3f794f1b4be6e1dc63803e52b7004"
+    }
+  }
+}

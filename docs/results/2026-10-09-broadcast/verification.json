@@ -1,0 +1,15 @@
+{
+  "debug_suites": [
+    "test_broadcast_harness",
+    "test_spmc_queue"
+  ],
+  "release_suites": [
+    "test_broadcast_harness",
+    "test_spmc_queue"
+  ],
+  "gcc_harness_tests_passed": 10,
+  "asan_ubsan_harness_tests_passed": 10,
+  "tsan": "warning on latch-published deadline; reproduced without queue",
+  "spmc_clang_assembly": "byte-for-byte identical before and after private-name cleanup",
+  "source_edits_after_approval_boundary": false
+}

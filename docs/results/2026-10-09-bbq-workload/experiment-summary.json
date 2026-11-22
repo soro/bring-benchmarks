@@ -1,0 +1,347 @@
+{
+  "created_utc": "2026-10-09T18:22:18.605454+00:00",
+  "question": "Remove benchmark checksum confounding, compare BBQ, and determine whether BBQ also benefits from producer/consumer execution balance.",
+  "method": {
+    "capacity": 16384,
+    "payload_bytes": 64,
+    "producer_count": 1,
+    "reader_count": 1,
+    "messages_per_timed_run": 67108864,
+    "primary": "Five randomized runs per queue and workload, CPU pair 0,2, no performance counter preload.",
+    "confirmation": "Three randomized load-only runs per queue on CPU pair 4,6.",
+    "validation": "18 companion full-order/full-payload checks, 4194307 messages each (6 queues x 3 workload binaries). Validation instantiation retains checksum and sequence checking.",
+    "counters": "Separate three-run load64 measurements per queue, CPU pair 0,2. Per-thread user-space instructions, cycles, branch-misses, no multiplexing. These runs include startup/teardown in counter totals.",
+    "padding": "Temporary generated assembly adds 0/8/12/24 dependent addq $0,%r12 instructions after the BBQ load-only payload sink. R12 is the live reader endpoint pointer, so additions preserve values and lengthen a dependency carried to the next iteration. Flags overwritten before use. Three randomized runs per selected case on each of CPU pairs 0,2 and 4,6. No library or repository harness changes."
+  },
+  "workloads": {
+    "checksum": "Original eight-word additive checksum; Clang emits scalar code for Disruptor, SIMD for BBQ and SPMC. Historical context, not equal instruction work.",
+    "load64": "Four 128-bit payload loads forced by register operands of an empty volatile inline-assembly sink. No checksum arithmetic, sink instructions, or memory clobber. Verified in generated assembly for all compared queues.",
+    "control": "No use of payload. Assembly contains no payload loads; producer still fills all 64 bytes. Measures control only, not transfer of full payload."
+  },
+  "assembly_checks": {
+    "normalized_producer_body_identical_across_workloads": true,
+    "producer_functions_compared": 10,
+    "cached_common_path_instructions": {
+      "disruptor": {
+        "producer": 40,
+        "reader": 17
+      },
+      "spmc2": {
+        "producer": 31,
+        "reader": 15,
+        "note": "Producer adds two instructions every 8-item publication boundary, approximately 31.25 before rare segment paths."
+      },
+      "bbq": {
+        "producer": 33,
+        "reader": 25,
+        "note": "Same counts for all tested block sizes. Excludes block transitions, failed attempts, and startup/teardown."
+      }
+    }
+  },
+  "confirmation_summary": [
+    {
+      "kind": "disruptor",
+      "median_mps": 81.5506909466,
+      "min_mps": 77.7785949697,
+      "max_mps": 82.2907777139
+    },
+    {
+      "kind": "spmc2",
+      "median_mps": 72.8146321161,
+      "min_mps": 70.13805769599999,
+      "max_mps": 74.62527331620001
+    },
+    {
+      "kind": "bbq8",
+      "median_mps": 357.582518598,
+      "min_mps": 285.52021231599997,
+      "max_mps": 357.687140979
+    },
+    {
+      "kind": "bbq64",
+      "median_mps": 40.2260441282,
+      "min_mps": 39.9720923243,
+      "max_mps": 47.4675320104
+    },
+    {
+      "kind": "bbq2048",
+      "median_mps": 33.2611151639,
+      "min_mps": 33.064712379999996,
+      "max_mps": 44.6946662923
+    },
+    {
+      "kind": "bbq8192",
+      "median_mps": 33.3205772266,
+      "min_mps": 33.188834026500004,
+      "max_mps": 33.4867894555
+    }
+  ],
+  "counter_summary": [
+    {
+      "kind": "disruptor",
+      "median_mps": 79.9336222633,
+      "producer": {
+        "instructions": 40.04995459318161,
+        "cycles": 53.16466833651066,
+        "branch_misses": 0.00010995566844940186
+      },
+      "reader": {
+        "instructions": 20.759888097643852,
+        "cycles": 53.14802114665508,
+        "branch_misses": 0.04926091432571411
+      }
+    },
+    {
+      "kind": "spmc2",
+      "median_mps": 66.941208338,
+      "producer": {
+        "instructions": 31.359763383865356,
+        "cycles": 66.74224197864532,
+        "branch_misses": 0.00020270049571990967
+      },
+      "reader": {
+        "instructions": 28.008261680603027,
+        "cycles": 66.71501263976097,
+        "branch_misses": 0.21077954769134521
+      }
+    },
+    {
+      "kind": "bbq8",
+      "median_mps": 255.878341047,
+      "producer": {
+        "instructions": 39.00120297074318,
+        "cycles": 17.060470566153526,
+        "branch_misses": 4.4986605644226074e-05
+      },
+      "reader": {
+        "instructions": 29.8645066767931,
+        "cycles": 16.98924359679222,
+        "branch_misses": 0.025985553860664368
+      }
+    },
+    {
+      "kind": "bbq64",
+      "median_mps": 46.7764934546,
+      "producer": {
+        "instructions": 33.878075420856476,
+        "cycles": 95.1867977976799,
+        "branch_misses": 0.014778748154640198
+      },
+      "reader": {
+        "instructions": 104.96089607477188,
+        "cycles": 95.00354525446892,
+        "branch_misses": 0.36457134783267975
+      }
+    },
+    {
+      "kind": "bbq2048",
+      "median_mps": 32.311668055,
+      "producer": {
+        "instructions": 33.30098995566368,
+        "cycles": 138.39405266940594,
+        "branch_misses": 0.0005577057600021362
+      },
+      "reader": {
+        "instructions": 142.2102521955967,
+        "cycles": 138.3526605963707,
+        "branch_misses": 0.5494413524866104
+      }
+    },
+    {
+      "kind": "bbq8192",
+      "median_mps": 32.0504723967,
+      "producer": {
+        "instructions": 33.02906374633312,
+        "cycles": 138.86359332501888,
+        "branch_misses": 0.00018391013145446777
+      },
+      "reader": {
+        "instructions": 163.95074926316738,
+        "cycles": 138.8540184646845,
+        "branch_misses": 0.5232912003993988
+      }
+    }
+  ],
+  "padding_summary": [
+    {
+      "cpus": "0,2",
+      "kind": "bbq64",
+      "extra_instructions": 0,
+      "median_mps": 34.6991028872,
+      "min_mps": 34.5414304571,
+      "max_mps": 36.3736383301
+    },
+    {
+      "cpus": "0,2",
+      "kind": "bbq64",
+      "extra_instructions": 8,
+      "median_mps": 45.2655165212,
+      "min_mps": 36.3387204796,
+      "max_mps": 54.899133001500005
+    },
+    {
+      "cpus": "0,2",
+      "kind": "bbq64",
+      "extra_instructions": 12,
+      "median_mps": 292.382038493,
+      "min_mps": 228.605202974,
+      "max_mps": 296.926690802
+    },
+    {
+      "cpus": "0,2",
+      "kind": "bbq64",
+      "extra_instructions": 24,
+      "median_mps": 143.45937828,
+      "min_mps": 131.922477674,
+      "max_mps": 144.049800458
+    },
+    {
+      "cpus": "0,2",
+      "kind": "bbq8",
+      "extra_instructions": 0,
+      "median_mps": 249.211539051,
+      "min_mps": 113.643925594,
+      "max_mps": 250.51700758
+    },
+    {
+      "cpus": "0,2",
+      "kind": "bbq8",
+      "extra_instructions": 12,
+      "median_mps": 270.69537474299995,
+      "min_mps": 267.264098393,
+      "max_mps": 307.69078407800004
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq64",
+      "extra_instructions": 0,
+      "median_mps": 51.864348905,
+      "min_mps": 35.969361112899996,
+      "max_mps": 72.4017558432
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq64",
+      "extra_instructions": 8,
+      "median_mps": 56.0985913379,
+      "min_mps": 48.0934107348,
+      "max_mps": 245.17934665
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq64",
+      "extra_instructions": 12,
+      "median_mps": 288.509531435,
+      "min_mps": 244.144339369,
+      "max_mps": 342.08979602899996
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq64",
+      "extra_instructions": 24,
+      "median_mps": 144.27600345,
+      "min_mps": 142.04618832699998,
+      "max_mps": 144.37463238299998
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq8",
+      "extra_instructions": 0,
+      "median_mps": 310.04454516000004,
+      "min_mps": 216.83298812799998,
+      "max_mps": 357.764763921
+    },
+    {
+      "cpus": "4,6",
+      "kind": "bbq8",
+      "extra_instructions": 12,
+      "median_mps": 282.329347332,
+      "min_mps": 80.337917127,
+      "max_mps": 292.684954749
+    }
+  ],
+  "bbq_layout": [
+    {
+      "entries_per_block": 8,
+      "blocks": 2048,
+      "queue_bytes": 1310848,
+      "payload_bytes": 1048576,
+      "metadata_bytes": 262272,
+      "metadata_over_payload_percent": 25.01220703125
+    },
+    {
+      "entries_per_block": 64,
+      "blocks": 256,
+      "queue_bytes": 1081472,
+      "payload_bytes": 1048576,
+      "metadata_bytes": 32896,
+      "metadata_over_payload_percent": 3.13720703125
+    },
+    {
+      "entries_per_block": 2048,
+      "blocks": 8,
+      "queue_bytes": 1049728,
+      "payload_bytes": 1048576,
+      "metadata_bytes": 1152,
+      "metadata_over_payload_percent": 0.10986328125
+    },
+    {
+      "entries_per_block": 8192,
+      "blocks": 2,
+      "queue_bytes": 1048960,
+      "payload_bytes": 1048576,
+      "metadata_bytes": 384,
+      "metadata_over_payload_percent": 0.03662109375
+    }
+  ],
+  "bbq": {
+    "source": "/home/soro/code/cpp/bring-benchmarks/contrib/bbq/bbq.h",
+    "revision": "940910bd63467eb9c81fa816bcdadf8afa2ae11a",
+    "sha256": "9f74b4794889ffe511d4bd62fc139cff078e4ce6860805bdd2794bbeaf0dabae",
+    "semantics": "Author SPSC retry-new implementation; no multi-reader broadcast equivalence claimed.",
+    "source_url": "https://github.com/likewise/BBQ",
+    "paper_url": "https://www.usenix.org/conference/atc22/presentation/wang-jiawei"
+  },
+  "findings": [
+    "Removing checksum arithmetic does not remove sensitivity to producer/consumer relative execution time.",
+    "BBQ8 wins the minimal full-payload-read workload here but is variable across runs and core pairs. Its common reader path has more instructions than the other queues.",
+    "BBQ64 is very sensitive to artificial reader delay at fixed block geometry: adding 12 identity additions raises throughput roughly 35 to 292 M/s on 0,2 and 52 to 289 M/s on 4,6.",
+    "This establishes execution-balance sensitivity within BBQ. It does not partition the BBQ8 benefit quantitatively between block separation and additional transition overhead.",
+    "BBQ reads its current block publication cursor each item. It avoids a continually written publication line when producer and consumer occupy different blocks; it is not protected when they occupy the same active block.",
+    "Small BBQ blocks trade additional metadata and frequent transition work against easier producer/consumer block separation.",
+    "Control-only runs eliminate consumer payload traffic and are not substitutes for a complete-payload transfer benchmark."
+  ],
+  "limits": [
+    "Fixed message counts, capacities, and full drain; not a latency benchmark or equal useful application work comparison.",
+    "Native Disruptor retains its 128-byte slot layout (about 2 MiB), versus 64-byte payload slots plus metadata for BBQ/SPMC. Same nominal capacity, not equal allocated bytes.",
+    "BBQ copy-out interface differs from borrowed-reference interfaces; the load-only generated loop eliminates intermediate copies and emits four direct payload loads.",
+    "Instruction counts are not service times; coupled cycle counts include stalls and waiting.",
+    "Padding alters instruction addresses/alignment and is a diagnostic, not an implementation proposal.",
+    "No direct measurement of the fraction of time BBQ endpoints occupy the same block; source inspection supports the mechanism but cannot assign exact stall costs.",
+    "Timed checksum runs check final checksum and count; load64/control runs check count only. Companion validation cannot prove correctness of each unvalidated timing trace."
+  ],
+  "verification": {
+    "primary_timed_runs": 90,
+    "confirmation_timed_runs": 18,
+    "counter_timed_runs": 18,
+    "padding_timed_runs": 36,
+    "full_validation_runs": 18,
+    "all_requested_checks_passed": true,
+    "production_source_unchanged": true,
+    "source_sha256": {
+      "cpp/benchmarks/comparisons/CMakeLists.txt": "b87fa1b1afa197f15bcb481572897031e9b7bd5049dd4314de4cb701b24d6c0d",
+      "cpp/benchmarks/comparisons/benchmark_disruptor.cpp": "53dffcf1ba32ff4a5387d0cd68f609bd4f18e49a1f6f16b783b6c6aac897600e",
+      "cpp/benchmarks/comparisons/benchmark_common.hpp": "e4f6751c7a5aff8348914a1b7cd9a98d9e2f360726ac79277e4230629747ffab",
+      "cpp/benchmarks/comparisons/benchmark_folly_spsc_queue.cpp": "3a5490d541822059efd013aeb34f27e0da2d6602825e21d3d3ace8f0676a6d79",
+      "cpp/benchmarks/comparisons/dependencies.cmake": "cba0e68f915a3921d3c6a4f908a91d8c6d47261e36cd57c4faf867be5b17c0ef",
+      "cpp/benchmarks/comparisons/broadcast_benchmark.hpp": "850bfff8c84d36147beecff09fdd0564a49b451476c2a5f38c85232947b4c5eb",
+      "cpp/benchmarks/comparisons/broadcast_adapters.hpp": "b4e9af8f3071ed175efaa8c595b8dc2b3afb35d66f3e07e8192fa6f30c5774a7",
+      "cpp/benchmarks/comparisons/benchmark_spmc_queue.cpp": "b231cc4fa155a93dbfd6f9960bd9d22d858e033ef544ee2898d2bdd2c8155797",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue.cpp": "c2498a4821b09629c9d2d2f85961b1e5b01e0e8da4cce1b2ddf6ff332f4c3f0d",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2.cpp": "1a6b580ddbb8e54d14776ce7f80aefb56f47cfb3419d161bd38fbfdaf5d703fe",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer.cpp": "d630a3b1541abcbfc78ede417cbecba0451c783e4621ff01408a794e900ccf10",
+      "cpp/benchmarks/comparisons/broadcast_harness.hpp": "288444b8f4d50a99a203839656ef026efaeccadbf2fa60176c7665be10ec2959",
+      "cpp/implementations/include/bring/spmc_queue.hpp": "fa45ab1dbfa4831677c58f46b33fe4640ec3f794f1b4be6e1dc63803e52b7004"
+    }
+  }
+}

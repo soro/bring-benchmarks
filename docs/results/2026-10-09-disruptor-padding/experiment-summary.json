@@ -1,0 +1,550 @@
+{
+  "finished_utc": "2026-10-09T17:55:01.216511+00:00",
+  "messages_per_run": 67108864,
+  "sweep_repetitions": 5,
+  "sweep_cpus": [
+    0,
+    2
+  ],
+  "source_sha256": {
+    "cpp/benchmarks/comparisons/CMakeLists.txt": "b87fa1b1afa197f15bcb481572897031e9b7bd5049dd4314de4cb701b24d6c0d",
+    "cpp/benchmarks/comparisons/benchmark_disruptor.cpp": "53dffcf1ba32ff4a5387d0cd68f609bd4f18e49a1f6f16b783b6c6aac897600e",
+    "cpp/benchmarks/comparisons/benchmark_common.hpp": "e4f6751c7a5aff8348914a1b7cd9a98d9e2f360726ac79277e4230629747ffab",
+    "cpp/benchmarks/comparisons/benchmark_folly_spsc_queue.cpp": "3a5490d541822059efd013aeb34f27e0da2d6602825e21d3d3ace8f0676a6d79",
+    "cpp/benchmarks/comparisons/dependencies.cmake": "cba0e68f915a3921d3c6a4f908a91d8c6d47261e36cd57c4faf867be5b17c0ef",
+    "cpp/benchmarks/comparisons/broadcast_benchmark.hpp": "850bfff8c84d36147beecff09fdd0564a49b451476c2a5f38c85232947b4c5eb",
+    "cpp/benchmarks/comparisons/broadcast_adapters.hpp": "b4e9af8f3071ed175efaa8c595b8dc2b3afb35d66f3e07e8192fa6f30c5774a7",
+    "cpp/benchmarks/comparisons/benchmark_spmc_queue.cpp": "b231cc4fa155a93dbfd6f9960bd9d22d858e033ef544ee2898d2bdd2c8155797",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue.cpp": "c2498a4821b09629c9d2d2f85961b1e5b01e0e8da4cce1b2ddf6ff332f4c3f0d",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2.cpp": "1a6b580ddbb8e54d14776ce7f80aefb56f47cfb3419d161bd38fbfdaf5d703fe",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer.cpp": "d630a3b1541abcbfc78ede417cbecba0451c783e4621ff01408a794e900ccf10",
+    "cpp/benchmarks/comparisons/broadcast_harness.hpp": "288444b8f4d50a99a203839656ef026efaeccadbf2fa60176c7665be10ec2959",
+    "cpp/implementations/include/bring/spmc_queue.hpp": "fa45ab1dbfa4831677c58f46b33fe4640ec3f794f1b4be6e1dc63803e52b7004"
+  },
+  "changed_repository_sources": [],
+  "sweep": [
+    {
+      "label": "add-2",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 2,
+      "cached_loop_instructions": 26,
+      "median_Mpub_s": 335.05859895099996,
+      "min_Mpub_s": 319.18701182999996,
+      "max_Mpub_s": 344.57073282,
+      "reader": {
+        "instructions": 26.047364234924316,
+        "cycles": 12.081609234213829,
+        "branch_misses": 0.0016108304262161255
+      },
+      "producer": {
+        "instructions": 40.33432564139366,
+        "cycles": 12.141454130411148,
+        "branch_misses": 0.00022070109844207764
+      }
+    },
+    {
+      "label": "add-4",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 4,
+      "cached_loop_instructions": 28,
+      "median_Mpub_s": 326.096234343,
+      "min_Mpub_s": 288.32399934299997,
+      "max_Mpub_s": 330.60871212800004,
+      "reader": {
+        "instructions": 28.08164693415165,
+        "cycles": 12.849316328763962,
+        "branch_misses": 0.0033347010612487793
+      },
+      "producer": {
+        "instructions": 40.34985013306141,
+        "cycles": 12.8890310972929,
+        "branch_misses": 0.00018437206745147705
+      }
+    },
+    {
+      "label": "add-6",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 6,
+      "cached_loop_instructions": 30,
+      "median_Mpub_s": 314.63620017799997,
+      "min_Mpub_s": 295.364747286,
+      "max_Mpub_s": 333.23282882300003,
+      "reader": {
+        "instructions": 30.066798716783524,
+        "cycles": 13.02639353275299,
+        "branch_misses": 0.002897322177886963
+      },
+      "producer": {
+        "instructions": 41.616058856248856,
+        "cycles": 13.075605273246765,
+        "branch_misses": 0.0003185570240020752
+      }
+    },
+    {
+      "label": "add-8",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 8,
+      "cached_loop_instructions": 32,
+      "median_Mpub_s": 330.400917702,
+      "min_Mpub_s": 249.142445058,
+      "max_Mpub_s": 338.22032087,
+      "reader": {
+        "instructions": 32.09832173585892,
+        "cycles": 12.529749438166618,
+        "branch_misses": 0.0065803080797195435
+      },
+      "producer": {
+        "instructions": 44.03447966277599,
+        "cycles": 12.598729252815247,
+        "branch_misses": 0.000334814190864563
+      }
+    },
+    {
+      "label": "add-12",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 12,
+      "cached_loop_instructions": 36,
+      "median_Mpub_s": 270.75254982300004,
+      "min_Mpub_s": 252.11273939199998,
+      "max_Mpub_s": 285.633899239,
+      "reader": {
+        "instructions": 36.009385511279106,
+        "cycles": 15.176882550120354,
+        "branch_misses": 0.00044830143451690674
+      },
+      "producer": {
+        "instructions": 52.3521286547184,
+        "cycles": 15.195750266313553,
+        "branch_misses": 0.0006579607725143433
+      }
+    },
+    {
+      "label": "add-16",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 16,
+      "cached_loop_instructions": 40,
+      "median_Mpub_s": 216.702147898,
+      "min_Mpub_s": 214.046725797,
+      "max_Mpub_s": 219.26917311399998,
+      "reader": {
+        "instructions": 40.001275613904,
+        "cycles": 19.0392087996006,
+        "branch_misses": 0.00013273954391479492
+      },
+      "producer": {
+        "instructions": 73.46127508580685,
+        "cycles": 19.080595389008522,
+        "branch_misses": 0.0013060569763183594
+      }
+    },
+    {
+      "label": "add-24",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 24,
+      "cached_loop_instructions": 48,
+      "median_Mpub_s": 154.022888671,
+      "min_Mpub_s": 153.661677452,
+      "max_Mpub_s": 154.364621656,
+      "reader": {
+        "instructions": 48.00127735733986,
+        "cycles": 26.914454489946365,
+        "branch_misses": 0.000135079026222229
+      },
+      "producer": {
+        "instructions": 112.90216006338596,
+        "cycles": 27.01403684914112,
+        "branch_misses": 0.002511322498321533
+      }
+    },
+    {
+      "label": "add-32",
+      "n": 5,
+      "family": "add",
+      "extra_instructions": 32,
+      "cached_loop_instructions": 56,
+      "median_Mpub_s": 118.74193782799999,
+      "min_Mpub_s": 113.11376371600001,
+      "max_Mpub_s": 119.50063112000001,
+      "reader": {
+        "instructions": 56.001279696822166,
+        "cycles": 34.96177735924721,
+        "branch_misses": 0.00013728439807891846
+      },
+      "producer": {
+        "instructions": 157.41318379342556,
+        "cycles": 35.003500521183014,
+        "branch_misses": 0.003866851329803467
+      }
+    },
+    {
+      "label": "nop-0",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 0,
+      "cached_loop_instructions": 24,
+      "median_Mpub_s": 339.76478127999997,
+      "min_Mpub_s": 302.106492194,
+      "max_Mpub_s": 341.782017843,
+      "reader": {
+        "instructions": 24.04242792725563,
+        "cycles": 12.265243619680405,
+        "branch_misses": 0.002087518572807312
+      },
+      "producer": {
+        "instructions": 40.27950695157051,
+        "cycles": 12.302394807338715,
+        "branch_misses": 0.00017924606800079346
+      }
+    },
+    {
+      "label": "nop-2",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 2,
+      "cached_loop_instructions": 26,
+      "median_Mpub_s": 334.128276013,
+      "min_Mpub_s": 320.29567700300004,
+      "max_Mpub_s": 348.218194776,
+      "reader": {
+        "instructions": 26.067712664604187,
+        "cycles": 12.260774105787277,
+        "branch_misses": 0.002038702368736267
+      },
+      "producer": {
+        "instructions": 40.28632424771786,
+        "cycles": 12.333848908543587,
+        "branch_misses": 0.00018967688083648682
+      }
+    },
+    {
+      "label": "nop-4",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 4,
+      "cached_loop_instructions": 28,
+      "median_Mpub_s": 340.558832555,
+      "min_Mpub_s": 334.016842608,
+      "max_Mpub_s": 342.837859479,
+      "reader": {
+        "instructions": 28.021475419402122,
+        "cycles": 12.174274951219559,
+        "branch_misses": 0.0007481426000595093
+      },
+      "producer": {
+        "instructions": 40.239715695381165,
+        "cycles": 12.224326729774475,
+        "branch_misses": 0.00016449391841888428
+      }
+    },
+    {
+      "label": "nop-6",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 6,
+      "cached_loop_instructions": 30,
+      "median_Mpub_s": 314.07877714899996,
+      "min_Mpub_s": 303.248241292,
+      "max_Mpub_s": 325.826730015,
+      "reader": {
+        "instructions": 30.151204645633698,
+        "cycles": 13.492077276110649,
+        "branch_misses": 0.004934877157211304
+      },
+      "producer": {
+        "instructions": 40.369283854961395,
+        "cycles": 13.49702724814415,
+        "branch_misses": 0.00016829371452331543
+      }
+    },
+    {
+      "label": "nop-8",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 8,
+      "cached_loop_instructions": 32,
+      "median_Mpub_s": 317.621926323,
+      "min_Mpub_s": 304.949885743,
+      "max_Mpub_s": 338.26959746899996,
+      "reader": {
+        "instructions": 32.103669822216034,
+        "cycles": 12.877854213118553,
+        "branch_misses": 0.00423528254032135
+      },
+      "producer": {
+        "instructions": 40.97691397368908,
+        "cycles": 12.927905976772308,
+        "branch_misses": 0.00021935999393463135
+      }
+    },
+    {
+      "label": "nop-12",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 12,
+      "cached_loop_instructions": 36,
+      "median_Mpub_s": 326.213279471,
+      "min_Mpub_s": 279.853998394,
+      "max_Mpub_s": 344.16490930299994,
+      "reader": {
+        "instructions": 36.0989475697279,
+        "cycles": 12.818728178739548,
+        "branch_misses": 0.002559170126914978
+      },
+      "producer": {
+        "instructions": 40.665658965706825,
+        "cycles": 12.825571462512016,
+        "branch_misses": 0.00019977986812591553
+      }
+    },
+    {
+      "label": "nop-16",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 16,
+      "cached_loop_instructions": 40,
+      "median_Mpub_s": 342.35111431900003,
+      "min_Mpub_s": 326.730014933,
+      "max_Mpub_s": 351.57775453899995,
+      "reader": {
+        "instructions": 40.02341550588608,
+        "cycles": 12.15395613014698,
+        "branch_misses": 0.000685378909111023
+      },
+      "producer": {
+        "instructions": 40.534102097153664,
+        "cycles": 12.20588505268097,
+        "branch_misses": 0.0002055913209915161
+      }
+    },
+    {
+      "label": "nop-24",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 24,
+      "cached_loop_instructions": 48,
+      "median_Mpub_s": 336.709673865,
+      "min_Mpub_s": 317.59828292799995,
+      "max_Mpub_s": 341.949765756,
+      "reader": {
+        "instructions": 48.03248690068722,
+        "cycles": 12.36038339138031,
+        "branch_misses": 0.001253560185432434
+      },
+      "producer": {
+        "instructions": 40.187943175435066,
+        "cycles": 12.407416626811028,
+        "branch_misses": 0.00018936395645141602
+      }
+    },
+    {
+      "label": "nop-32",
+      "n": 5,
+      "family": "nop",
+      "extra_instructions": 32,
+      "cached_loop_instructions": 56,
+      "median_Mpub_s": 318.53851240200004,
+      "min_Mpub_s": 308.53751880699997,
+      "max_Mpub_s": 338.86191368,
+      "reader": {
+        "instructions": 56.184205293655396,
+        "cycles": 13.075415253639221,
+        "branch_misses": 0.012527450919151306
+      },
+      "producer": {
+        "instructions": 40.95935966074467,
+        "cycles": 13.090851873159409,
+        "branch_misses": 0.00016777217388153076
+      }
+    },
+    {
+      "label": "stock-disruptor",
+      "n": 5,
+      "family": "stock",
+      "extra_instructions": 0,
+      "cached_loop_instructions": 24,
+      "median_Mpub_s": 340.412599736,
+      "min_Mpub_s": 321.261430352,
+      "max_Mpub_s": 349.745784295,
+      "reader": {
+        "instructions": 24.032494753599167,
+        "cycles": 11.985959932208061,
+        "branch_misses": 0.0010176002979278564
+      },
+      "producer": {
+        "instructions": 40.25179997086525,
+        "cycles": 12.000625118613243,
+        "branch_misses": 0.0001735985279083252
+      }
+    },
+    {
+      "label": "stock-spmc",
+      "n": 5,
+      "family": "stock",
+      "extra_instructions": 0,
+      "cached_loop_instructions": 22,
+      "median_Mpub_s": 73.5452882318,
+      "min_Mpub_s": 73.2826480368,
+      "max_Mpub_s": 84.2458430268,
+      "reader": {
+        "instructions": 35.82521890103817,
+        "cycles": 59.15315738320351,
+        "branch_misses": 0.20409388840198517
+      },
+      "producer": {
+        "instructions": 31.266782760620117,
+        "cycles": 59.16506013274193,
+        "branch_misses": 0.0002033710479736328
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "label": "direct-add-12",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 256.31113843599996,
+      "min_Mpub_s": 177.603276128,
+      "max_Mpub_s": 264.714151054
+    },
+    {
+      "label": "direct-add-12",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 236.839365225,
+      "min_Mpub_s": 140.60468278,
+      "max_Mpub_s": 298.59928048
+    },
+    {
+      "label": "direct-add-32",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 121.703599002,
+      "min_Mpub_s": 121.572499639,
+      "max_Mpub_s": 123.530566975
+    },
+    {
+      "label": "direct-add-32",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 123.748917785,
+      "min_Mpub_s": 121.97803903399999,
+      "max_Mpub_s": 125.157292005
+    },
+    {
+      "label": "direct-add-4",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 240.31440115799998,
+      "min_Mpub_s": 168.475071271,
+      "max_Mpub_s": 330.572931207
+    },
+    {
+      "label": "direct-add-4",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 330.606656685,
+      "min_Mpub_s": 257.753098441,
+      "max_Mpub_s": 334.04184654
+    },
+    {
+      "label": "direct-nop-0",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 341.227708043,
+      "min_Mpub_s": 326.17199443,
+      "max_Mpub_s": 359.31524010799995
+    },
+    {
+      "label": "direct-nop-0",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 351.572201338,
+      "min_Mpub_s": 110.06502952400001,
+      "max_Mpub_s": 361.709610093
+    },
+    {
+      "label": "direct-nop-24",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 331.889583437,
+      "min_Mpub_s": 291.76537989999997,
+      "max_Mpub_s": 351.440716355
+    },
+    {
+      "label": "direct-nop-24",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 351.375968336,
+      "min_Mpub_s": 340.97934492400003,
+      "max_Mpub_s": 371.065894014
+    },
+    {
+      "label": "fixed-add-12",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 278.453488539,
+      "min_Mpub_s": 276.297855184,
+      "max_Mpub_s": 281.962624173
+    },
+    {
+      "label": "fixed-nop-0",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 340.349448389,
+      "min_Mpub_s": 328.93280031800003,
+      "max_Mpub_s": 345.942555831
+    },
+    {
+      "label": "fixed-nop-24",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 300.511707872,
+      "min_Mpub_s": 242.694092516,
+      "max_Mpub_s": 315.794947665
+    },
+    {
+      "label": "stock-disruptor",
+      "cpus": "0,2",
+      "n": 3,
+      "median_Mpub_s": 357.798014777,
+      "min_Mpub_s": 342.219599032,
+      "max_Mpub_s": 358.909807899
+    },
+    {
+      "label": "stock-disruptor",
+      "cpus": "4,6",
+      "n": 3,
+      "median_Mpub_s": 360.13699304299996,
+      "min_Mpub_s": 343.580006997,
+      "max_Mpub_s": 364.12674368800003
+    }
+  ],
+  "methodology": [
+    "Temporary experiment. Repository implementation and harness source unchanged. Disruptor retains original 128-byte slots and 64-byte payload, capacity 16384, one reader.",
+    "Primary results use direct padding inserted into previously generated assembly, immediately after the eight-word scalar checksum and before reader-position comparison/advancement. This avoids changing compiler decisions or adding the jump used by the prior SPMC padding experiment.",
+    "Two padding families: one-byte NOP; addq $0,%rax chained on the live reader index. Both preserve program values. The following cmp overwrites flags. Padding executes once per delivered message.",
+    "Direct cached reader count is 24+N instructions/message. Unlike the earlier fixed-address SPMC experiment, no additional common jump is executed.",
+    "Different direct padding lengths necessarily change subsequent code layout and branch displacements. Thus equal code addresses are not guaranteed; compiler register allocation and scalar checksum operation sequence remain fixed.",
+    "Zero-padding reader assembly exactly matches original after normalizing code addresses. Assembling compiler-emitted .s can choose different encodings/numbers of alignment NOPs in writer cold blocks. Productive writer instructions are unchanged.",
+    "Per-thread counters use the same LD_PRELOAD pthread_create wrapper as the previous experiment. Counts exclude kernel/hypervisor execution and include startup/teardown. All primary counter groups ran without multiplexing.",
+    "All 95 primary timing cases and 45 uninstrumented confirmation cases drained their requested message count and passed the additive eight-word payload checksum. This checksum alone does not establish ordering.",
+    "Primary cases randomized together, including original Disruptor and SPMC baselines. Five repetitions each. Confirmation covers selected cases on CPU pairs 0/2 and 4/6 without counters, plus three fixed-address controls on 0/2.",
+    "Initial short smoke runs suggested a substantial zero-padding jump penalty. Later longer confirmation did not reproduce that penalty consistently; fixed-zero median 340M/s versus direct-zero 341M/s on 0/2, with original 358M/s in that confirmation set.",
+    "Uninstrumented confirmation had large outliers, including a 110M/s zero-padding run on 4/6. These are retained. Exact percentages should not be treated as stable platform constants.",
+    "No pause instructions, fences, new payload memory accesses, or changes to synchronization algorithms."
+  ],
+  "findings": [
+    "No substantial speedup from padding Disruptor. NOP padding up to 32 instructions remains near the original throughput, with variations.",
+    "Longer dependent chains reduce throughput: medians about 271M/s for 12 additions, 217M/s for 16, 154M/s for 24, and 119M/s for 32.",
+    "Disruptor reader retired counts remain very close to 24+N, consistent with almost entirely cached successful reads rather than costly repeated publication polling.",
+    "With 32 dependent additions, the producer retires about 157 instructions/message versus 40 in baseline, consistent with increased capacity polling as the reader limits throughput.",
+    "Results differ qualitatively from the prior SPMC slow-state experiment, in which added work sharply reduced reader refresh/retry costs."
+  ]
+}

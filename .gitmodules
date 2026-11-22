@@ -14,3 +14,6 @@
 	path = contrib/bbq
 	url = https://github.com/likewise/BBQ.git
 	shallow = true
+[submodule "deps/bring"]
+	path = deps/bring
+	url = https://github.com/soro/bring.git

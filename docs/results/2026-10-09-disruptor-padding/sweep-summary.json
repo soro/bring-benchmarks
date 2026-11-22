@@ -1,0 +1,382 @@
+[
+  {
+    "label": "add-2",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 2,
+    "cached_loop_instructions": 26,
+    "median_Mpub_s": 335.05859895099996,
+    "min_Mpub_s": 319.18701182999996,
+    "max_Mpub_s": 344.57073282,
+    "reader": {
+      "instructions": 26.047364234924316,
+      "cycles": 12.081609234213829,
+      "branch_misses": 0.0016108304262161255
+    },
+    "producer": {
+      "instructions": 40.33432564139366,
+      "cycles": 12.141454130411148,
+      "branch_misses": 0.00022070109844207764
+    }
+  },
+  {
+    "label": "add-4",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 4,
+    "cached_loop_instructions": 28,
+    "median_Mpub_s": 326.096234343,
+    "min_Mpub_s": 288.32399934299997,
+    "max_Mpub_s": 330.60871212800004,
+    "reader": {
+      "instructions": 28.08164693415165,
+      "cycles": 12.849316328763962,
+      "branch_misses": 0.0033347010612487793
+    },
+    "producer": {
+      "instructions": 40.34985013306141,
+      "cycles": 12.8890310972929,
+      "branch_misses": 0.00018437206745147705
+    }
+  },
+  {
+    "label": "add-6",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 6,
+    "cached_loop_instructions": 30,
+    "median_Mpub_s": 314.63620017799997,
+    "min_Mpub_s": 295.364747286,
+    "max_Mpub_s": 333.23282882300003,
+    "reader": {
+      "instructions": 30.066798716783524,
+      "cycles": 13.02639353275299,
+      "branch_misses": 0.002897322177886963
+    },
+    "producer": {
+      "instructions": 41.616058856248856,
+      "cycles": 13.075605273246765,
+      "branch_misses": 0.0003185570240020752
+    }
+  },
+  {
+    "label": "add-8",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 8,
+    "cached_loop_instructions": 32,
+    "median_Mpub_s": 330.400917702,
+    "min_Mpub_s": 249.142445058,
+    "max_Mpub_s": 338.22032087,
+    "reader": {
+      "instructions": 32.09832173585892,
+      "cycles": 12.529749438166618,
+      "branch_misses": 0.0065803080797195435
+    },
+    "producer": {
+      "instructions": 44.03447966277599,
+      "cycles": 12.598729252815247,
+      "branch_misses": 0.000334814190864563
+    }
+  },
+  {
+    "label": "add-12",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 12,
+    "cached_loop_instructions": 36,
+    "median_Mpub_s": 270.75254982300004,
+    "min_Mpub_s": 252.11273939199998,
+    "max_Mpub_s": 285.633899239,
+    "reader": {
+      "instructions": 36.009385511279106,
+      "cycles": 15.176882550120354,
+      "branch_misses": 0.00044830143451690674
+    },
+    "producer": {
+      "instructions": 52.3521286547184,
+      "cycles": 15.195750266313553,
+      "branch_misses": 0.0006579607725143433
+    }
+  },
+  {
+    "label": "add-16",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 16,
+    "cached_loop_instructions": 40,
+    "median_Mpub_s": 216.702147898,
+    "min_Mpub_s": 214.046725797,
+    "max_Mpub_s": 219.26917311399998,
+    "reader": {
+      "instructions": 40.001275613904,
+      "cycles": 19.0392087996006,
+      "branch_misses": 0.00013273954391479492
+    },
+    "producer": {
+      "instructions": 73.46127508580685,
+      "cycles": 19.080595389008522,
+      "branch_misses": 0.0013060569763183594
+    }
+  },
+  {
+    "label": "add-24",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 24,
+    "cached_loop_instructions": 48,
+    "median_Mpub_s": 154.022888671,
+    "min_Mpub_s": 153.661677452,
+    "max_Mpub_s": 154.364621656,
+    "reader": {
+      "instructions": 48.00127735733986,
+      "cycles": 26.914454489946365,
+      "branch_misses": 0.000135079026222229
+    },
+    "producer": {
+      "instructions": 112.90216006338596,
+      "cycles": 27.01403684914112,
+      "branch_misses": 0.002511322498321533
+    }
+  },
+  {
+    "label": "add-32",
+    "n": 5,
+    "family": "add",
+    "extra_instructions": 32,
+    "cached_loop_instructions": 56,
+    "median_Mpub_s": 118.74193782799999,
+    "min_Mpub_s": 113.11376371600001,
+    "max_Mpub_s": 119.50063112000001,
+    "reader": {
+      "instructions": 56.001279696822166,
+      "cycles": 34.96177735924721,
+      "branch_misses": 0.00013728439807891846
+    },
+    "producer": {
+      "instructions": 157.41318379342556,
+      "cycles": 35.003500521183014,
+      "branch_misses": 0.003866851329803467
+    }
+  },
+  {
+    "label": "nop-0",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 0,
+    "cached_loop_instructions": 24,
+    "median_Mpub_s": 339.76478127999997,
+    "min_Mpub_s": 302.106492194,
+    "max_Mpub_s": 341.782017843,
+    "reader": {
+      "instructions": 24.04242792725563,
+      "cycles": 12.265243619680405,
+      "branch_misses": 0.002087518572807312
+    },
+    "producer": {
+      "instructions": 40.27950695157051,
+      "cycles": 12.302394807338715,
+      "branch_misses": 0.00017924606800079346
+    }
+  },
+  {
+    "label": "nop-2",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 2,
+    "cached_loop_instructions": 26,
+    "median_Mpub_s": 334.128276013,
+    "min_Mpub_s": 320.29567700300004,
+    "max_Mpub_s": 348.218194776,
+    "reader": {
+      "instructions": 26.067712664604187,
+      "cycles": 12.260774105787277,
+      "branch_misses": 0.002038702368736267
+    },
+    "producer": {
+      "instructions": 40.28632424771786,
+      "cycles": 12.333848908543587,
+      "branch_misses": 0.00018967688083648682
+    }
+  },
+  {
+    "label": "nop-4",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 4,
+    "cached_loop_instructions": 28,
+    "median_Mpub_s": 340.558832555,
+    "min_Mpub_s": 334.016842608,
+    "max_Mpub_s": 342.837859479,
+    "reader": {
+      "instructions": 28.021475419402122,
+      "cycles": 12.174274951219559,
+      "branch_misses": 0.0007481426000595093
+    },
+    "producer": {
+      "instructions": 40.239715695381165,
+      "cycles": 12.224326729774475,
+      "branch_misses": 0.00016449391841888428
+    }
+  },
+  {
+    "label": "nop-6",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 6,
+    "cached_loop_instructions": 30,
+    "median_Mpub_s": 314.07877714899996,
+    "min_Mpub_s": 303.248241292,
+    "max_Mpub_s": 325.826730015,
+    "reader": {
+      "instructions": 30.151204645633698,
+      "cycles": 13.492077276110649,
+      "branch_misses": 0.004934877157211304
+    },
+    "producer": {
+      "instructions": 40.369283854961395,
+      "cycles": 13.49702724814415,
+      "branch_misses": 0.00016829371452331543
+    }
+  },
+  {
+    "label": "nop-8",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 8,
+    "cached_loop_instructions": 32,
+    "median_Mpub_s": 317.621926323,
+    "min_Mpub_s": 304.949885743,
+    "max_Mpub_s": 338.26959746899996,
+    "reader": {
+      "instructions": 32.103669822216034,
+      "cycles": 12.877854213118553,
+      "branch_misses": 0.00423528254032135
+    },
+    "producer": {
+      "instructions": 40.97691397368908,
+      "cycles": 12.927905976772308,
+      "branch_misses": 0.00021935999393463135
+    }
+  },
+  {
+    "label": "nop-12",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 12,
+    "cached_loop_instructions": 36,
+    "median_Mpub_s": 326.213279471,
+    "min_Mpub_s": 279.853998394,
+    "max_Mpub_s": 344.16490930299994,
+    "reader": {
+      "instructions": 36.0989475697279,
+      "cycles": 12.818728178739548,
+      "branch_misses": 0.002559170126914978
+    },
+    "producer": {
+      "instructions": 40.665658965706825,
+      "cycles": 12.825571462512016,
+      "branch_misses": 0.00019977986812591553
+    }
+  },
+  {
+    "label": "nop-16",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 16,
+    "cached_loop_instructions": 40,
+    "median_Mpub_s": 342.35111431900003,
+    "min_Mpub_s": 326.730014933,
+    "max_Mpub_s": 351.57775453899995,
+    "reader": {
+      "instructions": 40.02341550588608,
+      "cycles": 12.15395613014698,
+      "branch_misses": 0.000685378909111023
+    },
+    "producer": {
+      "instructions": 40.534102097153664,
+      "cycles": 12.20588505268097,
+      "branch_misses": 0.0002055913209915161
+    }
+  },
+  {
+    "label": "nop-24",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 24,
+    "cached_loop_instructions": 48,
+    "median_Mpub_s": 336.709673865,
+    "min_Mpub_s": 317.59828292799995,
+    "max_Mpub_s": 341.949765756,
+    "reader": {
+      "instructions": 48.03248690068722,
+      "cycles": 12.36038339138031,
+      "branch_misses": 0.001253560185432434
+    },
+    "producer": {
+      "instructions": 40.187943175435066,
+      "cycles": 12.407416626811028,
+      "branch_misses": 0.00018936395645141602
+    }
+  },
+  {
+    "label": "nop-32",
+    "n": 5,
+    "family": "nop",
+    "extra_instructions": 32,
+    "cached_loop_instructions": 56,
+    "median_Mpub_s": 318.53851240200004,
+    "min_Mpub_s": 308.53751880699997,
+    "max_Mpub_s": 338.86191368,
+    "reader": {
+      "instructions": 56.184205293655396,
+      "cycles": 13.075415253639221,
+      "branch_misses": 0.012527450919151306
+    },
+    "producer": {
+      "instructions": 40.95935966074467,
+      "cycles": 13.090851873159409,
+      "branch_misses": 0.00016777217388153076
+    }
+  },
+  {
+    "label": "stock-disruptor",
+    "n": 5,
+    "family": "stock",
+    "extra_instructions": 0,
+    "cached_loop_instructions": 24,
+    "median_Mpub_s": 340.412599736,
+    "min_Mpub_s": 321.261430352,
+    "max_Mpub_s": 349.745784295,
+    "reader": {
+      "instructions": 24.032494753599167,
+      "cycles": 11.985959932208061,
+      "branch_misses": 0.0010176002979278564
+    },
+    "producer": {
+      "instructions": 40.25179997086525,
+      "cycles": 12.000625118613243,
+      "branch_misses": 0.0001735985279083252
+    }
+  },
+  {
+    "label": "stock-spmc",
+    "n": 5,
+    "family": "stock",
+    "extra_instructions": 0,
+    "cached_loop_instructions": 22,
+    "median_Mpub_s": 73.5452882318,
+    "min_Mpub_s": 73.2826480368,
+    "max_Mpub_s": 84.2458430268,
+    "reader": {
+      "instructions": 35.82521890103817,
+      "cycles": 59.15315738320351,
+      "branch_misses": 0.20409388840198517
+    },
+    "producer": {
+      "instructions": 31.266782760620117,
+      "cycles": 59.16506013274193,
+      "branch_misses": 0.0002033710479736328
+    }
+  }
+]

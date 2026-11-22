@@ -1,0 +1,19 @@
+---------------------------------------------------------------------------------------------------------
+Benchmark                                               Time             CPU   Iterations UserCounters...
+---------------------------------------------------------------------------------------------------------
+BM_Optimized_WriteOnly/manual_time                4244622 ns      4376220 ns            1 ReadPerWrite=0 bytes_per_second=14.7246Gi/s deliveries/s=0/s items_per_second=247.037M/s reader_retries/delivery=0 readers=0 writer_retries/write=0 validation;cpus=0;messages/round=1048579
+BM_Optimized_MultiReader/readers:1/manual_time   18626808 ns     18658965 ns            1 ReadPerWrite=1 bytes_per_second=3.35539Gi/s deliveries/s=56.2941M/s items_per_second=56.2941M/s reader_retries/delivery=0.272611 readers=1 writer_retries/write=3.21387m validation;cpus=0,2;messages/round=1048579
+BM_Optimized_MultiReader/readers:2/manual_time   39711146 ns     39666873 ns            1 ReadPerWrite=2 bytes_per_second=1.57387Gi/s deliveries/s=52.8103M/s items_per_second=26.4052M/s reader_retries/delivery=0.710645 readers=2 writer_retries/write=0 validation;cpus=0,2,4;messages/round=1048579
+BM_Optimized_MultiReader/readers:4/manual_time   68168450 ns     68057636 ns            1 ReadPerWrite=4 bytes_per_second=938.853Mi/s deliveries/s=61.5287M/s items_per_second=15.3822M/s reader_retries/delivery=2.53445 readers=4 writer_retries/write=0.0629852 validation;cpus=0,2,4,6,8;messages/round=1048579
+BM_Optimized_MultiReader/readers:7/manual_time   87332672 ns     87231685 ns            1 ReadPerWrite=7 bytes_per_second=732.832Mi/s deliveries/s=84.047M/s items_per_second=12.0067M/s reader_retries/delivery=5.42496 readers=7 writer_retries/write=0 validation;cpus=0,2,4,6,8,10,12,14;messages/round=1048579
+BM_Optimized_MultiReader/readers:8/manual_time   89849192 ns     89790233 ns            1 ReadPerWrite=8 bytes_per_second=712.307Mi/s deliveries/s=93.3635M/s items_per_second=11.6704M/s reader_retries/delivery=4.74113 readers=8 writer_retries/write=0 validation;cpus=0,2,4,6,8,10,12,14,3;messages/round=1048579
+2026-10-09T12:37:08-04:00
+Running /home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_validate
+Run on (16 X 4769.85 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x8)
+  L1 Instruction 32 KiB (x8)
+  L2 Unified 512 KiB (x8)
+  L3 Unified 16384 KiB (x1)
+Load Average: 1.40, 1.05, 1.03
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.

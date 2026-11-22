@@ -1,0 +1,569 @@
+{
+  "driver-and-stride": [
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 71.2158392922,
+      "min_Mpub_s": 55.8715599541,
+      "max_Mpub_s": 104.462619003
+    },
+    {
+      "driver": "google",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 94.46705683005173,
+      "min_Mpub_s": 71.66074690398015,
+      "max_Mpub_s": 120.56336897820061
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 361.144028937,
+      "min_Mpub_s": 349.078810627,
+      "max_Mpub_s": 365.219102518
+    },
+    {
+      "driver": "native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 74.3209450192,
+      "min_Mpub_s": 69.368466891,
+      "max_Mpub_s": 105.229875677
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 103.53408432799999,
+      "min_Mpub_s": 70.7863254495,
+      "max_Mpub_s": 122.479393109
+    }
+  ],
+  "perf-runs": [
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 63.699783871600005,
+      "min_Mpub_s": 63.4740513312,
+      "max_Mpub_s": 75.5588498516,
+      "median_counters_per_publication_combined_threads": {
+        "cycles:u": 118.7684638351202,
+        "instructions:u": 68.65741370618343,
+        "branches:u": 8.614895597100258,
+        "branch-misses:u": 0.20686273276805878,
+        "cache-misses:u": 2.211271271109581,
+        "context-switches:u": 0.0,
+        "cpu-migrations:u": 0.0
+      }
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 359.42925481599997,
+      "min_Mpub_s": 357.09933585100003,
+      "max_Mpub_s": 359.69016619,
+      "median_counters_per_publication_combined_threads": {
+        "cycles:u": 24.20561918616295,
+        "instructions:u": 64.28183087706566,
+        "branches:u": 8.048245549201965,
+        "branch-misses:u": 0.0007558315992355347,
+        "cache-misses:u": 2.4193084090948105,
+        "context-switches:u": 0.0,
+        "cpu-migrations:u": 0.0
+      }
+    },
+    {
+      "driver": "native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 76.1145133214,
+      "min_Mpub_s": 68.9497377411,
+      "max_Mpub_s": 88.8695944773,
+      "median_counters_per_publication_combined_threads": {
+        "cycles:u": 117.93299701809883,
+        "instructions:u": 66.04098229110241,
+        "branches:u": 7.9435922503471375,
+        "branch-misses:u": 0.177963986992836,
+        "cache-misses:u": 4.538773596286774,
+        "context-switches:u": 0.0,
+        "cpu-migrations:u": 0.0
+      }
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 71.2314108212,
+      "min_Mpub_s": 71.1007379289,
+      "max_Mpub_s": 72.4790143565,
+      "median_counters_per_publication_combined_threads": {
+        "cycles:u": 125.35322257876396,
+        "instructions:u": 68.10561273992062,
+        "branches:u": 8.441656917333603,
+        "branch-misses:u": 0.2140635848045349,
+        "cache-misses:u": 2.7077040672302246,
+        "context-switches:u": 0.0,
+        "cpu-migrations:u": 0.0
+      }
+    }
+  ],
+  "scalar-runs": [
+    {
+      "driver": "scalar-compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 65.39669010589999,
+      "min_Mpub_s": 55.8975384291,
+      "max_Mpub_s": 66.750494612
+    },
+    {
+      "driver": "scalar-native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 333.310145428,
+      "min_Mpub_s": 230.299637838,
+      "max_Mpub_s": 355.146879297
+    },
+    {
+      "driver": "scalar-native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 384.13785025,
+      "min_Mpub_s": 233.61183171000002,
+      "max_Mpub_s": 395.690307134
+    },
+    {
+      "driver": "scalar-native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 344.67963670899996,
+      "min_Mpub_s": 91.9232639601,
+      "max_Mpub_s": 382.32661952
+    }
+  ],
+  "control-runs": [
+    {
+      "driver": "controls",
+      "kind": "block64",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 87.3509161065,
+      "min_Mpub_s": 62.4577178244,
+      "max_Mpub_s": 88.0882583526
+    },
+    {
+      "driver": "controls",
+      "kind": "spmc128",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 65.8509481076,
+      "min_Mpub_s": 65.7327635815,
+      "max_Mpub_s": 66.104128446
+    },
+    {
+      "driver": "controls",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 74.0608888325,
+      "min_Mpub_s": 72.44407717520001,
+      "max_Mpub_s": 74.5239618349
+    },
+    {
+      "driver": "sum-compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 74.6535673213,
+      "min_Mpub_s": 73.5997907278,
+      "max_Mpub_s": 76.46331081720001
+    },
+    {
+      "driver": "sum-native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 362.950097514,
+      "min_Mpub_s": 362.205624014,
+      "max_Mpub_s": 363.10545464300003
+    },
+    {
+      "driver": "sum-native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 88.42332321510001,
+      "min_Mpub_s": 86.4480213591,
+      "max_Mpub_s": 90.87531723309999
+    }
+  ],
+  "window-metrics": [
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 66.5498352682,
+      "min_Mpub_s": 66.4977602232,
+      "max_Mpub_s": 66.5727578418,
+      "acquired_window_means": [
+        2.4637579512700003,
+        2.4633611136357327,
+        2.4656172289123517
+      ]
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 72.89548740469999,
+      "min_Mpub_s": 64.83229507419999,
+      "max_Mpub_s": 120.921608713,
+      "acquired_window_means": [
+        3.8627559327778145,
+        9.68139352104581,
+        2.708620331132927
+      ]
+    },
+    {
+      "driver": "native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 84.783268416,
+      "min_Mpub_s": 78.1832735776,
+      "max_Mpub_s": 90.4095060322,
+      "acquired_window_means": [
+        4.6167314666498624,
+        3.511233101479546,
+        3.817841014467194
+      ]
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 83.8798791799,
+      "min_Mpub_s": 83.8351979033,
+      "max_Mpub_s": 84.4741557047,
+      "acquired_window_means": [
+        3.5758522991877975,
+        3.5818612458149532,
+        3.5716737579774587
+      ]
+    }
+  ],
+  "light-window-metrics": [
+    {
+      "driver": "light-compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 67.07311376210001,
+      "min_Mpub_s": 48.466584683799994,
+      "max_Mpub_s": 67.8393767252,
+      "acquired_window_means": [
+        2.4621379438426394,
+        2.46851292439756,
+        2.459885483446241
+      ]
+    },
+    {
+      "driver": "light-native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 75.9646125104,
+      "min_Mpub_s": 74.1242208704,
+      "max_Mpub_s": 76.45786627330001,
+      "acquired_window_means": [
+        2.8531552111247303,
+        2.816986865256339,
+        2.740076537255505
+      ]
+    },
+    {
+      "driver": "light-native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 71.0221690368,
+      "min_Mpub_s": 67.95870170020001,
+      "max_Mpub_s": 101.977596521,
+      "acquired_window_means": [
+        2.6970808980422665,
+        2.7986505530170387,
+        4.411070627227921
+      ]
+    },
+    {
+      "driver": "light-native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 68.5381255839,
+      "min_Mpub_s": 68.3528794337,
+      "max_Mpub_s": 68.8269895241,
+      "acquired_window_means": [
+        2.7010013716537764,
+        2.7271376777170104,
+        2.6923996655927644
+      ]
+    }
+  ],
+  "scalar-light-metrics": [
+    {
+      "driver": "scalar-light-compact",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 73.7027913961,
+      "min_Mpub_s": 73.38443990530001,
+      "max_Mpub_s": 75.6432828998,
+      "acquired_window_means": [
+        2.7719815538460852,
+        2.7525375577413076,
+        2.841969988187267
+      ]
+    },
+    {
+      "driver": "scalar-light-native",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 361.620900794,
+      "min_Mpub_s": 356.94561166299997,
+      "max_Mpub_s": 365.779743059,
+      "acquired_window_means": [
+        3494.525307227661,
+        2874.2874764433786,
+        2230.864437204973
+      ]
+    },
+    {
+      "driver": "scalar-light-native",
+      "kind": "spaced2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 374.381316174,
+      "min_Mpub_s": 373.81230423299996,
+      "max_Mpub_s": 377.038580874,
+      "acquired_window_means": [
+        918.9218677255923,
+        1216.1809351214208,
+        1453.8315424610053
+      ]
+    },
+    {
+      "driver": "scalar-light-native",
+      "kind": "spmc2",
+      "cpus": "0,2",
+      "samples": 3,
+      "median_Mpub_s": 338.597483987,
+      "min_Mpub_s": 94.7538174518,
+      "max_Mpub_s": 412.151748601,
+      "acquired_window_means": [
+        34.534521726600936,
+        70.95865486081887,
+        4.205394150047945
+      ]
+    }
+  ],
+  "placement-runs": [
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "2,0",
+      "samples": 3,
+      "median_Mpub_s": 84.686790214,
+      "min_Mpub_s": 82.5408602193,
+      "max_Mpub_s": 91.1782967905
+    },
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "4,6",
+      "samples": 3,
+      "median_Mpub_s": 84.76711399259999,
+      "min_Mpub_s": 80.6409494901,
+      "max_Mpub_s": 109.5427256
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "2,0",
+      "samples": 3,
+      "median_Mpub_s": 366.713216154,
+      "min_Mpub_s": 355.74507272000005,
+      "max_Mpub_s": 367.70967611599997
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "4,6",
+      "samples": 3,
+      "median_Mpub_s": 359.498545734,
+      "min_Mpub_s": 355.374271893,
+      "max_Mpub_s": 361.83859909299997
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "2,0",
+      "samples": 3,
+      "median_Mpub_s": 77.1432743282,
+      "min_Mpub_s": 76.1006442989,
+      "max_Mpub_s": 78.4393474117
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "4,6",
+      "samples": 3,
+      "median_Mpub_s": 86.0054477447,
+      "min_Mpub_s": 84.6401330203,
+      "max_Mpub_s": 101.123884045
+    },
+    {
+      "driver": "scalar-native",
+      "kind": "spmc2",
+      "cpus": "2,0",
+      "samples": 3,
+      "median_Mpub_s": 136.69848285499998,
+      "min_Mpub_s": 109.175713736,
+      "max_Mpub_s": 503.758389453
+    },
+    {
+      "driver": "scalar-native",
+      "kind": "spmc2",
+      "cpus": "4,6",
+      "samples": 3,
+      "median_Mpub_s": 177.957569498,
+      "min_Mpub_s": 125.904130691,
+      "max_Mpub_s": 212.04081864
+    }
+  ],
+  "budget-and-producer-only": [
+    {
+      "driver": "compact",
+      "kind": "disruptor",
+      "cpus": "0",
+      "samples": 3,
+      "median_Mpub_s": 313.920398366,
+      "min_Mpub_s": 304.29690463599997,
+      "max_Mpub_s": 463.34783724299996
+    },
+    {
+      "driver": "equal-budget",
+      "kind": "disruptor",
+      "cpus": "0,2",
+      "samples": 5,
+      "median_Mpub_s": 302.125242375,
+      "min_Mpub_s": 251.417813859,
+      "max_Mpub_s": 303.81398167699996
+    },
+    {
+      "driver": "native",
+      "kind": "disruptor",
+      "cpus": "0",
+      "samples": 3,
+      "median_Mpub_s": 367.431706082,
+      "min_Mpub_s": 359.41081549800003,
+      "max_Mpub_s": 368.73931542400004
+    },
+    {
+      "driver": "native",
+      "kind": "spmc2",
+      "cpus": "0",
+      "samples": 3,
+      "median_Mpub_s": 593.598226212,
+      "min_Mpub_s": 588.272744306,
+      "max_Mpub_s": 596.4909455119999
+    }
+  ],
+  "audit": {
+    "finished_utc": "2026-10-09T17:04:50.799575+00:00",
+    "scope": "Read-only investigation of repository source; all experimental C++ changes are in /tmp/bring-broadcast-audit. Result artifacts added in this directory.",
+    "source_sha256": {
+      "cpp/benchmarks/comparisons/CMakeLists.txt": "b87fa1b1afa197f15bcb481572897031e9b7bd5049dd4314de4cb701b24d6c0d",
+      "cpp/benchmarks/comparisons/benchmark_disruptor.cpp": "53dffcf1ba32ff4a5387d0cd68f609bd4f18e49a1f6f16b783b6c6aac897600e",
+      "cpp/benchmarks/comparisons/benchmark_common.hpp": "e4f6751c7a5aff8348914a1b7cd9a98d9e2f360726ac79277e4230629747ffab",
+      "cpp/benchmarks/comparisons/benchmark_folly_spsc_queue.cpp": "3a5490d541822059efd013aeb34f27e0da2d6602825e21d3d3ace8f0676a6d79",
+      "cpp/benchmarks/comparisons/dependencies.cmake": "cba0e68f915a3921d3c6a4f908a91d8c6d47261e36cd57c4faf867be5b17c0ef",
+      "cpp/benchmarks/comparisons/broadcast_benchmark.hpp": "850bfff8c84d36147beecff09fdd0564a49b451476c2a5f38c85232947b4c5eb",
+      "cpp/benchmarks/comparisons/broadcast_adapters.hpp": "b4e9af8f3071ed175efaa8c595b8dc2b3afb35d66f3e07e8192fa6f30c5774a7",
+      "cpp/benchmarks/comparisons/benchmark_spmc_queue.cpp": "b231cc4fa155a93dbfd6f9960bd9d22d858e033ef544ee2898d2bdd2c8155797",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue.cpp": "c2498a4821b09629c9d2d2f85961b1e5b01e0e8da4cce1b2ddf6ff332f4c3f0d",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2.cpp": "1a6b580ddbb8e54d14776ce7f80aefb56f47cfb3419d161bd38fbfdaf5d703fe",
+      "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer.cpp": "d630a3b1541abcbfc78ede417cbecba0451c783e4621ff01408a794e900ccf10",
+      "cpp/benchmarks/comparisons/broadcast_harness.hpp": "288444b8f4d50a99a203839656ef026efaeccadbf2fa60176c7665be10ec2959",
+      "cpp/implementations/include/bring/spmc_queue.hpp": "fa45ab1dbfa4831677c58f46b33fe4640ec3f794f1b4be6e1dc63803e52b7004"
+    },
+    "changed_repository_sources": [],
+    "standalone_driver": "Uses the existing harness without Google Benchmark; wraps the whole run with a separate steady_clock and process getrusage CPU timing.",
+    "normalization": "One-reader publications/s equals deliveries/s. All rates include drain. Process counters include startup/teardown and both threads, and cannot be read as single-core cycles/item.",
+    "payload_bytes": 64,
+    "default_logical_capacity": 16384,
+    "default_spmc_segments": 2,
+    "default_spmc_publication_block": 8,
+    "disruptor_native_slot_bytes": 128,
+    "disruptor_compact_slot_bytes": 64,
+    "default_spmc_slot_bytes": 64,
+    "spaced_spmc_slot_bytes": 128,
+    "disruptor_native_buffer_size": 2097280,
+    "disruptor_compact_buffer_size": 1048704,
+    "disruptor_equal_budget_capacity": 8192,
+    "disruptor_equal_budget_buffer_size": 1048704,
+    "validation": "Seven diagnostic configurations passed full sequence/every-word/checksum validation for 16777219 messages each. Timing cases independently check final count and payload checksum.",
+    "assembly_verified": [
+      "Standalone and Google Benchmark SPMC producer/consumer loop instructions match; cold addresses differ.",
+      "Native vs compact Disruptor produce<false> and consume<false> differ only in the payload slot shift (7 vs 6), after normalizing code addresses.",
+      "Both native producer loops are identical after disabling vectorization, after normalizing code addresses.",
+      "Default SPMC consumer has four 128-bit payload loads and a SIMD horizontal sum; Disruptor has eight scalar memory-add instructions.",
+      "Disabling vectorization makes both consumers use scalar sums. All eight payload words remain consumed."
+    ],
+    "limitations": [
+      "Diagnostic counters perturb code generation and execution. In particular both original instrumented builds vectorized the Disruptor checksum and lost its fast state; they are not measurements of the original uninstrumented fast path.",
+      "Scalar-light diagnostics retain scalar checksum code but still perturb refresh paths. Window sizes characterize those runs only.",
+      "Regular cycle samples skid; sample attribution around a load does not precisely attribute its entire latency or prove an individual coherence transaction.",
+      "Generic cache-misses resolves to raw event 0x964 on this machine; not interpreted as DRAM or LLC misses. Context-switch/migration events were filtered to userspace and zeros are not evidence of no scheduling interference.",
+      "No frequency or prefetcher settings were changed. Large SPMC variation and placement dependence preclude treating its scalar-control median as a stable optimization result.",
+      "Matching slot stride, logical capacity and total allocation are distinct comparisons. The 8192-slot equal-budget case changes logical capacity.",
+      "Two-segment SPMC may block before all 16384 slots are used because a whole segment stays pinned. Disruptor reclamation has a different effective headroom."
+    ],
+    "findings": [
+      "The 354M/s Disruptor result independently reproduces and is not a Google Benchmark rate-accounting artifact or optimized-away payload read.",
+      "The original comparison differs materially in physical stride and emitted checksum instructions.",
+      "Low-rate SPMC profiles concentrate around publication refresh and producer payload stores. Segment transition samples are negligible in this one-reader experiment.",
+      "Similar aggregate retired instructions but approximately five times the aggregate cycles indicate that raw instruction count alone does not explain the throughput gap.",
+      "The results support reader/producer balance and small acquired windows causing publication contention. They do not uniquely separate payload prefetch, coherence and other stall contributions.",
+      "A harness compile-time limitation was found: alignas(64) Endpoint rejects a Reader aligned to 128 bytes. Only the temporary controls copy uses max(64,alignof(Reader)); repository harness unchanged."
+    ],
+    "recommended_changes_pending_approval": [
+      "Make payload stride and ring allocation explicit benchmark outputs; retain separate equal-capacity and equal-allocation comparisons.",
+      "Add deliberately matched scalar and vector checksum workload controls, checking emitted assembly.",
+      "Separate empty-chasing and backlog/occupancy-controlled workloads; report latency alongside throughput.",
+      "Add low-perturbation publication-refresh/fallback diagnostics in separate runs and preserve code-generation checks.",
+      "Allow endpoint wrapper alignment to be at least alignof(Reader)."
+    ]
+  }
+}

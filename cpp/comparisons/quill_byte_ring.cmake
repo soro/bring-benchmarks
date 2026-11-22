@@ -1,0 +1,15 @@
+set(BRING_QUILL_SOURCE_DIR "" CACHE PATH "Path to the Quill v13.1.0 source tree for byte-ring benchmarks")
+if(NOT BRING_QUILL_SOURCE_DIR)
+  return()
+endif()
+
+set(quill_header "${BRING_QUILL_SOURCE_DIR}/include/quill/core/BoundedSPSCQueue.h")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${quill_header}")
+file(SHA256 "${quill_header}" quill_queue_hash)
+if(NOT quill_queue_hash STREQUAL "c6931577229bd86e5d8040c330dea1b0ecdea871303f1276f3d39ab0e2c2b5e0")
+  message(FATAL_ERROR "Expected the Quill v13.1.0 bounded queue from commit 78c0696c5be589488d882c280796dfa06bdcd492")
+endif()
+
+add_library(bring_quill_byte_ring INTERFACE)
+target_include_directories(bring_quill_byte_ring SYSTEM INTERFACE "${BRING_QUILL_SOURCE_DIR}/include")
+target_compile_definitions(bring_quill_byte_ring INTERFACE BRING_HAS_QUILL_BYTE_RING=1)

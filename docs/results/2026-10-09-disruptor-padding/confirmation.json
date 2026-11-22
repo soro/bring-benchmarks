@@ -1,0 +1,1397 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.279254442,
+    "outer_seconds": 0.281362721,
+    "process_cpu_seconds": 0.557381,
+    "publications_per_second": 240314401.158,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 0,
+    "utc": "2026-10-09T17:52:24.863082+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.261825781,
+    "outer_seconds": 0.263608335,
+    "process_cpu_seconds": 0.522097,
+    "publications_per_second": 256311138.436,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 1,
+    "utc": "2026-10-09T17:52:25.129387+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.543257152,
+    "outer_seconds": 0.544738417,
+    "process_cpu_seconds": 1.083547,
+    "publications_per_second": 123530566.975,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 2,
+    "utc": "2026-10-09T17:52:25.676716+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196098833,
+    "outer_seconds": 0.197694695,
+    "process_cpu_seconds": 0.390568,
+    "publications_per_second": 342219599.032,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 3,
+    "utc": "2026-10-09T17:52:25.876946+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.186979744,
+    "outer_seconds": 0.188201209,
+    "process_cpu_seconds": 0.373483,
+    "publications_per_second": 358909807.899,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 4,
+    "utc": "2026-10-09T17:52:26.067380+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.202987032,
+    "outer_seconds": 0.204317744,
+    "process_cpu_seconds": 0.405697,
+    "publications_per_second": 330606656.685,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 5,
+    "utc": "2026-10-09T17:52:26.274547+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.536196197,
+    "outer_seconds": 0.538079611,
+    "process_cpu_seconds": 1.070299,
+    "publications_per_second": 125157292.005,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 6,
+    "utc": "2026-10-09T17:52:26.815766+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196668859,
+    "outer_seconds": 0.198018305,
+    "process_cpu_seconds": 0.393039,
+    "publications_per_second": 341227708.043,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 7,
+    "utc": "2026-10-09T17:52:27.016621+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.23800624,
+    "outer_seconds": 0.239779156,
+    "process_cpu_seconds": 0.475781,
+    "publications_per_second": 281962624.173,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 8,
+    "utc": "2026-10-09T17:52:27.258995+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.197176356,
+    "outer_seconds": 0.199264286,
+    "process_cpu_seconds": 0.394181,
+    "publications_per_second": 340349448.389,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 9,
+    "utc": "2026-10-09T17:52:27.461382+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19098877,
+    "outer_seconds": 0.192259617,
+    "process_cpu_seconds": 0.38192,
+    "publications_per_second": 351375968.336,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 10,
+    "utc": "2026-10-09T17:52:27.656221+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190882168,
+    "outer_seconds": 0.192266941,
+    "process_cpu_seconds": 0.381703,
+    "publications_per_second": 351572201.338,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 11,
+    "utc": "2026-10-09T17:52:27.851468+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.551412321,
+    "outer_seconds": 0.55264102,
+    "process_cpu_seconds": 1.099526,
+    "publications_per_second": 121703599.002,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 12,
+    "utc": "2026-10-09T17:52:28.406934+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.186768766,
+    "outer_seconds": 0.188003806,
+    "process_cpu_seconds": 0.373305,
+    "publications_per_second": 359315240.108,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 13,
+    "utc": "2026-10-09T17:52:28.597187+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190953583,
+    "outer_seconds": 0.193240439,
+    "process_cpu_seconds": 0.38264,
+    "publications_per_second": 351440716.355,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 14,
+    "utc": "2026-10-09T17:52:28.793292+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.224745565,
+    "outer_seconds": 0.226246186,
+    "process_cpu_seconds": 0.44948,
+    "publications_per_second": 298599280.48,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 15,
+    "utc": "2026-10-09T17:52:29.021997+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.242885939,
+    "outer_seconds": 0.244214776,
+    "process_cpu_seconds": 0.485045,
+    "publications_per_second": 276297855.184,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 16,
+    "utc": "2026-10-09T17:52:29.268428+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.552006944,
+    "outer_seconds": 0.553643152,
+    "process_cpu_seconds": 1.100924,
+    "publications_per_second": 121572499.639,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 17,
+    "utc": "2026-10-09T17:52:29.824765+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.223315306,
+    "outer_seconds": 0.224666515,
+    "process_cpu_seconds": 0.446113,
+    "publications_per_second": 300511707.872,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 18,
+    "utc": "2026-10-09T17:52:30.052091+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.230009688,
+    "outer_seconds": 0.231507104,
+    "process_cpu_seconds": 0.459663,
+    "publications_per_second": 291765379.9,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 19,
+    "utc": "2026-10-09T17:52:30.286635+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.186342601,
+    "outer_seconds": 0.188207861,
+    "process_cpu_seconds": 0.369676,
+    "publications_per_second": 360136993.043,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 20,
+    "utc": "2026-10-09T17:52:30.477682+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196812109,
+    "outer_seconds": 0.198610082,
+    "process_cpu_seconds": 0.393619,
+    "publications_per_second": 340979344.924,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 21,
+    "utc": "2026-10-09T17:52:30.679507+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.203007741,
+    "outer_seconds": 0.204541095,
+    "process_cpu_seconds": 0.405615,
+    "publications_per_second": 330572931.207,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 22,
+    "utc": "2026-10-09T17:52:30.886786+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.185532433,
+    "outer_seconds": 0.186889824,
+    "process_cpu_seconds": 0.371005,
+    "publications_per_second": 361709610.093,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 23,
+    "utc": "2026-10-09T17:52:31.076026+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.193988461,
+    "outer_seconds": 0.195438807,
+    "process_cpu_seconds": 0.387619,
+    "publications_per_second": 345942555.831,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 24,
+    "utc": "2026-10-09T17:52:31.274698+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.542298593,
+    "outer_seconds": 0.543988161,
+    "process_cpu_seconds": 1.082466,
+    "publications_per_second": 123748917.785,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 25,
+    "utc": "2026-10-09T17:52:31.821578+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.18756075,
+    "outer_seconds": 0.188859451,
+    "process_cpu_seconds": 0.374834,
+    "publications_per_second": 357798014.777,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 26,
+    "utc": "2026-10-09T17:52:32.013219+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.202202381,
+    "outer_seconds": 0.203615989,
+    "process_cpu_seconds": 0.403948,
+    "publications_per_second": 331889583.437,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 27,
+    "utc": "2026-10-09T17:52:32.220052+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.180854304,
+    "outer_seconds": 0.182275666,
+    "process_cpu_seconds": 0.361773,
+    "publications_per_second": 371065894.014,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-24",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-24",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 28,
+    "utc": "2026-10-09T17:52:32.405367+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.24100565,
+    "outer_seconds": 0.242221414,
+    "process_cpu_seconds": 0.481181,
+    "publications_per_second": 278453488.539,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 29,
+    "utc": "2026-10-09T17:52:32.650063+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.184300838,
+    "outer_seconds": 0.186374001,
+    "process_cpu_seconds": 0.368956,
+    "publications_per_second": 364126743.688,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 30,
+    "utc": "2026-10-09T17:52:32.839684+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.276516265,
+    "outer_seconds": 0.277967674,
+    "process_cpu_seconds": 0.551966,
+    "publications_per_second": 242694092.516,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 31,
+    "utc": "2026-10-09T17:52:33.120622+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.195322378,
+    "outer_seconds": 0.196825986,
+    "process_cpu_seconds": 0.39063,
+    "publications_per_second": 343580006.997,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "stock-disruptor",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 32,
+    "utc": "2026-10-09T17:52:33.320443+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.200899572,
+    "outer_seconds": 0.204007187,
+    "process_cpu_seconds": 0.401303,
+    "publications_per_second": 334041846.54,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 33,
+    "utc": "2026-10-09T17:52:33.527243+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.204019982,
+    "outer_seconds": 0.205721884,
+    "process_cpu_seconds": 0.407555,
+    "publications_per_second": 328932800.318,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 34,
+    "utc": "2026-10-09T17:52:33.735560+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.212507719,
+    "outer_seconds": 0.213765363,
+    "process_cpu_seconds": 0.424323,
+    "publications_per_second": 315794947.665,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "fixed-nop-24",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/nop-24",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 35,
+    "utc": "2026-10-09T17:52:33.952166+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.205746861,
+    "outer_seconds": 0.20698645,
+    "process_cpu_seconds": 0.410873,
+    "publications_per_second": 326171994.43,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 36,
+    "utc": "2026-10-09T17:52:34.161999+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.253514456,
+    "outer_seconds": 0.254946028,
+    "process_cpu_seconds": 0.506055,
+    "publications_per_second": 264714151.054,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 37,
+    "utc": "2026-10-09T17:52:34.419580+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.283351815,
+    "outer_seconds": 0.285851241,
+    "process_cpu_seconds": 0.56469,
+    "publications_per_second": 236839365.225,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 38,
+    "utc": "2026-10-09T17:52:34.708049+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.377858255,
+    "outer_seconds": 0.379793437,
+    "process_cpu_seconds": 0.752951,
+    "publications_per_second": 177603276.128,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 39,
+    "utc": "2026-10-09T17:52:35.090952+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.260361037,
+    "outer_seconds": 0.26173503,
+    "process_cpu_seconds": 0.517213,
+    "publications_per_second": 257753098.441,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 40,
+    "utc": "2026-10-09T17:52:35.356037+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.398331121,
+    "outer_seconds": 0.400039785,
+    "process_cpu_seconds": 0.793766,
+    "publications_per_second": 168475071.271,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-4",
+    "cpus": "0,2",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-4",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "index": 41,
+    "utc": "2026-10-09T17:52:35.759095+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.477287546,
+    "outer_seconds": 0.478887805,
+    "process_cpu_seconds": 0.95187,
+    "publications_per_second": 140604682.78,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-12",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-12",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 42,
+    "utc": "2026-10-09T17:52:36.241093+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.609720129,
+    "outer_seconds": 0.611321892,
+    "process_cpu_seconds": 1.216457,
+    "publications_per_second": 110065029.524,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-nop-0",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-nop-0",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 43,
+    "utc": "2026-10-09T17:52:36.855405+00:00"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.550171691,
+    "outer_seconds": 0.551430516,
+    "process_cpu_seconds": 1.097658,
+    "publications_per_second": 121978039.034,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "direct-add-32",
+    "cpus": "4,6",
+    "command": [
+      "/tmp/bring-disruptor-padding/direct-add-32",
+      "disruptor",
+      "67108864",
+      "4,6",
+      "0"
+    ],
+    "index": 44,
+    "utc": "2026-10-09T17:52:37.409508+00:00"
+  }
+]

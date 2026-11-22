@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "disruptor",
+    "mode": "checksum",
+    "median_mps": 351.474188144,
+    "min_mps": 338.209805591,
+    "max_mps": 355.222087301
+  },
+  {
+    "kind": "disruptor",
+    "mode": "load64",
+    "median_mps": 80.25077045569999,
+    "min_mps": 79.0953665831,
+    "max_mps": 84.35153578110001
+  },
+  {
+    "kind": "disruptor",
+    "mode": "control",
+    "median_mps": 250.225010568,
+    "min_mps": 211.658772553,
+    "max_mps": 250.39435539899998
+  },
+  {
+    "kind": "spmc2",
+    "mode": "checksum",
+    "median_mps": 70.4623375134,
+    "min_mps": 64.6109434801,
+    "max_mps": 74.407033703
+  },
+  {
+    "kind": "spmc2",
+    "mode": "load64",
+    "median_mps": 66.1364269146,
+    "min_mps": 65.7477377644,
+    "max_mps": 67.1629136234
+  },
+  {
+    "kind": "spmc2",
+    "mode": "control",
+    "median_mps": 137.19206935,
+    "min_mps": 135.513466845,
+    "max_mps": 138.609424286
+  },
+  {
+    "kind": "bbq8",
+    "mode": "checksum",
+    "median_mps": 282.006745223,
+    "min_mps": 240.031301098,
+    "max_mps": 331.348467609
+  },
+  {
+    "kind": "bbq8",
+    "mode": "load64",
+    "median_mps": 229.84876996399998,
+    "min_mps": 174.979420145,
+    "max_mps": 309.179078701
+  },
+  {
+    "kind": "bbq8",
+    "mode": "control",
+    "median_mps": 149.30407992300002,
+    "min_mps": 144.805127063,
+    "max_mps": 272.23087821499996
+  },
+  {
+    "kind": "bbq64",
+    "mode": "checksum",
+    "median_mps": 36.4208104405,
+    "min_mps": 35.3448563048,
+    "max_mps": 66.6498126158
+  },
+  {
+    "kind": "bbq64",
+    "mode": "load64",
+    "median_mps": 37.6876732729,
+    "min_mps": 35.5794468183,
+    "max_mps": 40.584930736100006
+  },
+  {
+    "kind": "bbq64",
+    "mode": "control",
+    "median_mps": 39.3324898221,
+    "min_mps": 38.8578426976,
+    "max_mps": 42.4491111666
+  },
+  {
+    "kind": "bbq2048",
+    "mode": "checksum",
+    "median_mps": 32.205065627,
+    "min_mps": 32.0369852332,
+    "max_mps": 32.9050354301
+  },
+  {
+    "kind": "bbq2048",
+    "mode": "load64",
+    "median_mps": 32.1786763279,
+    "min_mps": 32.154750563499995,
+    "max_mps": 32.3317107019
+  },
+  {
+    "kind": "bbq2048",
+    "mode": "control",
+    "median_mps": 34.411127648699996,
+    "min_mps": 33.9647751726,
+    "max_mps": 35.1930243889
+  },
+  {
+    "kind": "bbq8192",
+    "mode": "checksum",
+    "median_mps": 32.012263823,
+    "min_mps": 31.157031714899997,
+    "max_mps": 32.2223072189
+  },
+  {
+    "kind": "bbq8192",
+    "mode": "load64",
+    "median_mps": 31.940807996500002,
+    "min_mps": 31.6499071008,
+    "max_mps": 32.3554681913
+  },
+  {
+    "kind": "bbq8192",
+    "mode": "control",
+    "median_mps": 33.665728998000006,
+    "min_mps": 32.2995321592,
+    "max_mps": 33.8828930362
+  }
+]

@@ -18,3 +18,5 @@ compile_commands.json
 install_manifest.txt
 
 *.tcl
+
+__pycache__/

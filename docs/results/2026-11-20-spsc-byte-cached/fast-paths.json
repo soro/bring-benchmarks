@@ -1,0 +1,280 @@
+{
+  "sha256": "6b38513223c22b42c36703819f7b7ccb2d5f71fa06230ac50a3b45700907c549",
+  "compiler": "Clang 22.1.8, x86-64, -O3 -DNDEBUG -flto=thin",
+  "units": "x86-64 instructions per four-byte record on a successful steady-state timed iteration, including loop control, payload, checksum, and executed NOPs",
+  "path": "A writer has sufficient cached capacity and stays in the current segment. A reader consumes published bytes; Quill uses a cached writer position and defers read credit, and Aeron consumes one ordinary record and returns credit. The Aeron writer includes its call to the capacity helper and the helper return.",
+  "ranges": "Hexadecimal virtual addresses, inclusive at both ends, in execution order. Count decoded instructions with objdump -d --no-show-raw-insn. A reader key gives the number of explicit NOPs; matched_nops selects the writer+1 reader for that policy.",
+  "policies": {
+    "single": {
+      "matched_nops": 4,
+      "writer": {
+        "instructions": 27,
+        "ranges": [
+          "234c74-234c94",
+          "234cd8-234cdb",
+          "234d28-234d44",
+          "234c50-234c71"
+        ]
+      },
+      "reader_4": {
+        "instructions": 28,
+        "ranges": [
+          "23580b-23582c",
+          "2356ef-2356f3",
+          "235712-235715",
+          "2357b6-2357d8",
+          "235800-235804"
+        ]
+      },
+      "reader_16": {
+        "instructions": 40,
+        "ranges": [
+          "23689b-2368c8",
+          "23677f-236783",
+          "2367a2-2367a5",
+          "236846-236868",
+          "236890-236894"
+        ]
+      },
+      "reader_0": {
+        "instructions": 21,
+        "ranges": [
+          "236dbe-236dd7",
+          "236cd2-236cd5",
+          "236d76-236d97",
+          "236db4-236db7"
+        ]
+      }
+    },
+    "byte": {
+      "matched_nops": 8,
+      "writer": {
+        "instructions": 33,
+        "ranges": [
+          "22fe4b-22fe6b",
+          "22feb8-22febb",
+          "22ff63-22ff82",
+          "22fe10-22fe48"
+        ]
+      },
+      "reader_8": {
+        "instructions": 34,
+        "ranges": [
+          "230acb-230af0",
+          "23097f-230998",
+          "230a80-230aa2",
+          "230ac0-230ac4"
+        ]
+      },
+      "reader_16": {
+        "instructions": 42,
+        "ranges": [
+          "231c0b-231c38",
+          "231abf-231ad8",
+          "231bc0-231be2",
+          "231c00-231c04"
+        ]
+      },
+      "reader_0": {
+        "instructions": 23,
+        "ranges": [
+          "232168-232181",
+          "232030-232038",
+          "232120-232141",
+          "23215e-232161"
+        ]
+      }
+    },
+    "byte-wide": {
+      "matched_nops": 8,
+      "writer": {
+        "instructions": 33,
+        "ranges": [
+          "2325eb-23260b",
+          "232658-23265b",
+          "232703-232722",
+          "2325b0-2325e8"
+        ]
+      },
+      "reader_8": {
+        "instructions": 34,
+        "ranges": [
+          "23327b-2332a0",
+          "23312f-233148",
+          "233230-233252",
+          "233270-233274"
+        ]
+      },
+      "reader_16": {
+        "instructions": 42,
+        "ranges": [
+          "2343cb-2343f8",
+          "23427f-234298",
+          "234380-2343a2",
+          "2343c0-2343c4"
+        ]
+      },
+      "reader_0": {
+        "instructions": 23,
+        "ranges": [
+          "234928-234941",
+          "2347f0-2347f8",
+          "2348e0-234901",
+          "23491e-234921"
+        ]
+      }
+    },
+    "record": {
+      "matched_nops": 11,
+      "writer": {
+        "instructions": 34,
+        "ranges": [
+          "22ab58-22ab78",
+          "22abb8-22abc8",
+          "22ac72-22ac8e",
+          "22ab20-22ab55"
+        ]
+      },
+      "reader_11": {
+        "instructions": 35,
+        "ranges": [
+          "22bcfb-22bd32",
+          "22be00-22be22",
+          "22bcf0-22bcf4"
+        ]
+      },
+      "reader_16": {
+        "instructions": 40,
+        "ranges": [
+          "22cd7b-22cdb7",
+          "22ce80-22cea2",
+          "22cd70-22cd74"
+        ]
+      },
+      "reader_0": {
+        "instructions": 22,
+        "ranges": [
+          "22d398-22d3b4",
+          "22d2b2-22d2b5",
+          "22d366-22d387",
+          "22d38e-22d391"
+        ]
+      }
+    },
+    "cached": {
+      "matched_nops": 9,
+      "writer": {
+        "instructions": 26,
+        "ranges": [
+          "22d81a-22d835",
+          "22d878-22d894",
+          "22d7f0-22d817"
+        ]
+      },
+      "reader_9": {
+        "instructions": 27,
+        "ranges": [
+          "22e310-22e345",
+          "22e440-22e44f"
+        ]
+      },
+      "reader_16": {
+        "instructions": 34,
+        "ranges": [
+          "22f3a0-22f3dc",
+          "22f4e0-22f4ef"
+        ]
+      },
+      "reader_0": {
+        "instructions": 16,
+        "ranges": [
+          "22f9cb-22f9e7",
+          "22f902-22f905",
+          "22f9b6-22f9c4"
+        ]
+      }
+    },
+    "aeron": {
+      "matched_nops": 49,
+      "writer": {
+        "instructions": 87,
+        "ranges": [
+          "236e40-236e57",
+          "236e6e-236e82",
+          "23c080-23c0b0",
+          "23c0dc-23c0f0",
+          "23c10b-23c110",
+          "23c142-23c154",
+          "23c17f-23c1a1",
+          "236e87-236eb5",
+          "236ed9-236f05"
+        ]
+      },
+      "reader_0": {
+        "instructions": 39,
+        "ranges": [
+          "238d6c-238db1",
+          "238dc7-238dd8",
+          "238de7-238e0e",
+          "238d63-238d66",
+          "238e13-238e19"
+        ]
+      },
+      "reader_49": {
+        "instructions": 88,
+        "ranges": [
+          "2378ec-237931",
+          "237947-237958",
+          "237967-2379be",
+          "2378e3-2378e6",
+          "2379c3-2379c9"
+        ]
+      },
+      "reader_16": {
+        "instructions": 55,
+        "ranges": [
+          "23889c-2388e1",
+          "2388f7-238908",
+          "238917-23894e",
+          "238893-238896",
+          "238953-238959"
+        ]
+      }
+    },
+    "quill": {
+      "matched_nops": 1,
+      "writer": {
+        "instructions": 27,
+        "ranges": [
+          "239364-239390",
+          "2393c0-2393d5",
+          "239340-239361"
+        ]
+      },
+      "reader_1": {
+        "instructions": 28,
+        "ranges": [
+          "239db0-239def",
+          "239d27-239d47",
+          "239d90-239da0"
+        ]
+      },
+      "reader_16": {
+        "instructions": 43,
+        "ranges": [
+          "23ad30-23ad7e",
+          "23aca7-23acc7",
+          "23ad10-23ad20"
+        ]
+      },
+      "reader_0": {
+        "instructions": 27,
+        "ranges": [
+          "23b210-23b24e",
+          "23b187-23b1a7",
+          "23b1f0-23b200"
+        ]
+      }
+    }
+  }
+}

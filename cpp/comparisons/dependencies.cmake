@@ -1,0 +1,28 @@
+# Historical comparative benchmarks are optional. Dependencies can be supplied
+# as installed packages or source checkouts; configuring never downloads them.
+set(BRING_COMPARISON_DEPS_DIR "${PROJECT_SOURCE_DIR}/contrib" CACHE PATH "Root of optional comparison dependency checkouts")
+set(BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR "${BRING_COMPARISON_DEPS_DIR}/benchmark" CACHE PATH "Google Benchmark checkout")
+set(BRING_BENCHMARKS_DISRUPTOR_SOURCE_DIR "${BRING_COMPARISON_DEPS_DIR}/disruptor4cpp" CACHE PATH "disruptor4cpp checkout")
+set(BRING_BENCHMARKS_FOLLY_SOURCE_DIR "${BRING_COMPARISON_DEPS_DIR}/folly" CACHE PATH "Folly checkout")
+set(BRING_BENCHMARKS_BBQ_SOURCE_DIR "${BRING_COMPARISON_DEPS_DIR}/bbq" CACHE PATH "BBQ checkout")
+option(BRING_BENCHMARKS_BUILD_DISRUPTOR "Build the disruptor4cpp comparison" ON)
+option(BRING_BENCHMARKS_BUILD_FOLLY "Build the Folly comparison" ON)
+option(BRING_BENCHMARKS_BUILD_BBQ "Build the BBQ comparison" ON)
+
+find_package(benchmark CONFIG QUIET)
+if(NOT TARGET benchmark::benchmark)
+  if(NOT EXISTS "${BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR}/CMakeLists.txt")
+    message(FATAL_ERROR "Install Google Benchmark or set BRING_COMPARISON_DEPS_DIR / BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR")
+  endif()
+  set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+  set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+  set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+  add_subdirectory("${BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/_deps/benchmark" EXCLUDE_FROM_ALL)
+endif()
+
+function(bring_add_benchmark target source)
+  add_executable(${target} ${source})
+  target_compile_features(${target} PRIVATE cxx_std_23)
+  target_link_libraries(${target} PRIVATE bring::bring benchmark::benchmark Threads::Threads)
+  bring_bench_warnings(${target})
+endfunction()

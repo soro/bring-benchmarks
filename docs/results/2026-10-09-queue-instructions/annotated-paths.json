@@ -1,0 +1,1217 @@
+[
+  {
+    "name": "disruptor_writer",
+    "symbol": "_ZN15broadcast_bench7produceILb0E16DisruptorAdapterEEmRT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 40,
+    "queue_control": 22,
+    "queue_with_payload_access": 30,
+    "counts": {
+      "queue_control": 22,
+      "payload_prepare": 7,
+      "payload_memory": 8,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "movq (%r15), %r14",
+        "category": "queue_control"
+      },
+      {
+        "index": 2,
+        "instruction": "movq 96(%r14), %r13",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "movq 104(%r14), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "leaq -16383(%r13), %rbp",
+        "category": "queue_control"
+      },
+      {
+        "index": 5,
+        "instruction": "cmpq %rcx, %rbp",
+        "category": "queue_control"
+      },
+      {
+        "index": 6,
+        "instruction": "setle %al",
+        "category": "queue_control"
+      },
+      {
+        "index": 7,
+        "instruction": "cmpq %r13, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 8,
+        "instruction": "setle %dl",
+        "category": "queue_control"
+      },
+      {
+        "index": 9,
+        "instruction": "testb %dl, %al",
+        "category": "queue_control"
+      },
+      {
+        "index": 10,
+        "instruction": "jne .LBB46_9",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "cmpq %rcx, %rbp",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "jg .LBB46_11",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "movq %r14, %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "cmpq %r13, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "jle .LBB46_24",
+        "category": "queue_control"
+      },
+      {
+        "index": 16,
+        "instruction": "leaq 1(%r12), %rcx",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 17,
+        "instruction": "leaq 2(%r12), %rdx",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 18,
+        "instruction": "leaq 3(%r12), %rsi",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 19,
+        "instruction": "leaq 4(%r12), %rdi",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 20,
+        "instruction": "leaq 5(%r12), %r8",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 21,
+        "instruction": "leaq 6(%r12), %r9",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 22,
+        "instruction": "incq %r13",
+        "category": "queue_control"
+      },
+      {
+        "index": 23,
+        "instruction": "movq %r13, 96(%r14)",
+        "category": "queue_control"
+      },
+      {
+        "index": 24,
+        "instruction": "movl %r13d, %r10d",
+        "category": "queue_control"
+      },
+      {
+        "index": 25,
+        "instruction": "andl $16383, %r10d",
+        "category": "queue_control"
+      },
+      {
+        "index": 26,
+        "instruction": "shll $7, %r10d",
+        "category": "queue_control"
+      },
+      {
+        "index": 27,
+        "instruction": "movq %r12, 128(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 28,
+        "instruction": "addq $7, %r12",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 29,
+        "instruction": "movq %rcx, 136(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 30,
+        "instruction": "movq %rdx, 144(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 31,
+        "instruction": "movq %rsi, 152(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 32,
+        "instruction": "movq %rdi, 160(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 33,
+        "instruction": "movq %r8, 168(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 34,
+        "instruction": "movq %r9, 176(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 35,
+        "instruction": "movq %r12, 184(%rax,%r10)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 36,
+        "instruction": "movq (%r15), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 37,
+        "instruction": "movq %r13, (%rax)",
+        "category": "queue_control"
+      },
+      {
+        "index": 38,
+        "instruction": "movq %rcx, %r12",
+        "category": "harness_loop"
+      },
+      {
+        "index": 39,
+        "instruction": "cmpq (%rsp), %rcx",
+        "category": "harness_loop"
+      },
+      {
+        "index": 40,
+        "instruction": "je .LBB46_25",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "disruptor_reader",
+    "symbol": "_ZN15broadcast_bench7consumeILb0EN16DisruptorAdapter6ReaderEEENS_12ReaderResultERT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 17,
+    "queue_control": 10,
+    "queue_with_payload_access": 14,
+    "counts": {
+      "queue_control": 10,
+      "payload_memory": 4,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "movq (%r12), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 2,
+        "instruction": "andl $16383, %eax",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "shll $7, %eax",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "movaps 128(%rcx,%rax), %xmm0",
+        "category": "payload_memory"
+      },
+      {
+        "index": 5,
+        "instruction": "movaps 144(%rcx,%rax), %xmm1",
+        "category": "payload_memory"
+      },
+      {
+        "index": 6,
+        "instruction": "movaps 160(%rcx,%rax), %xmm2",
+        "category": "payload_memory"
+      },
+      {
+        "index": 7,
+        "instruction": "movaps 176(%rcx,%rax), %xmm3",
+        "category": "payload_memory"
+      },
+      {
+        "index": 8,
+        "instruction": "movq 16(%r12), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 9,
+        "instruction": "cmpq 24(%r12), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 10,
+        "instruction": "jne .LBB51_6",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "incq %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "movq %rax, 16(%r12)",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "incq %r13",
+        "category": "harness_loop"
+      },
+      {
+        "index": 14,
+        "instruction": "cmpq %r14, %r13",
+        "category": "harness_loop"
+      },
+      {
+        "index": 15,
+        "instruction": "je .LBB51_7",
+        "category": "harness_loop"
+      },
+      {
+        "index": 16,
+        "instruction": "cmpq 24(%r12), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 17,
+        "instruction": "jle .LBB51_4",
+        "category": "queue_control"
+      }
+    ]
+  },
+  {
+    "name": "spmc_writer",
+    "symbol": "_ZN15broadcast_bench7produceILb0ENS_11SpmcAdapterIN5bring9SpmcQueueINS_7PayloadELm16384ELm2ELm8ELm64EmEEEEEEmRT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 31,
+    "queue_control": 13,
+    "queue_with_payload_access": 21,
+    "counts": {
+      "queue_control": 13,
+      "payload_prepare": 7,
+      "payload_memory": 8,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "movq 24(%rdi), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 2,
+        "instruction": "cmpq 32(%rdi), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "je .LBB150_3",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "leaq 1(%r14), %rcx",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 5,
+        "instruction": "leaq 2(%r14), %r9",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 6,
+        "instruction": "leaq 3(%r14), %r10",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 7,
+        "instruction": "leaq 4(%r14), %r11",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 8,
+        "instruction": "leaq 5(%r14), %r15",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 9,
+        "instruction": "leaq 6(%r14), %r12",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 10,
+        "instruction": "movq (%rdi), %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "movq 16(%rdi), %r13",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "movl %eax, %ebp",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "andl $16383, %ebp",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "shll $6, %ebp",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "movq %r14, (%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 16,
+        "instruction": "addq $7, %r14",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 17,
+        "instruction": "movq %rcx, 8(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 18,
+        "instruction": "movq %r9, 16(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 19,
+        "instruction": "movq %r10, 24(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 20,
+        "instruction": "movq %r11, 32(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 21,
+        "instruction": "movq %r15, 40(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 22,
+        "instruction": "movq %r12, 48(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 23,
+        "instruction": "movq %r14, 56(%r13,%rbp)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 24,
+        "instruction": "incq %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 25,
+        "instruction": "movq %rax, 24(%rdi)",
+        "category": "queue_control"
+      },
+      {
+        "index": 26,
+        "instruction": "movq %rax, (%r8)",
+        "category": "queue_control"
+      },
+      {
+        "index": 27,
+        "instruction": "testb $7, %al",
+        "category": "queue_control"
+      },
+      {
+        "index": 28,
+        "instruction": "jne .LBB150_7",
+        "category": "queue_control"
+      },
+      {
+        "index": 29,
+        "instruction": "movq %rcx, %r14",
+        "category": "harness_loop"
+      },
+      {
+        "index": 30,
+        "instruction": "cmpq %rsi, %rcx",
+        "category": "harness_loop"
+      },
+      {
+        "index": 31,
+        "instruction": "je .LBB150_8",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "spmc_reader",
+    "symbol": "_ZN15broadcast_bench7consumeILb0EN5bring9SpmcQueueINS_7PayloadELm16384ELm2ELm8ELm64EmE6ReaderEEENS_12ReaderResultERT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 15,
+    "queue_control": 8,
+    "queue_with_payload_access": 12,
+    "counts": {
+      "queue_control": 8,
+      "payload_memory": 4,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "cmpq 40(%rsi), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 2,
+        "instruction": "je .LBB157_3",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "movq 16(%rsi), %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "andl $16383, %eax",
+        "category": "queue_control"
+      },
+      {
+        "index": 5,
+        "instruction": "shll $6, %eax",
+        "category": "queue_control"
+      },
+      {
+        "index": 6,
+        "instruction": "movups (%rdx,%rax), %xmm0",
+        "category": "payload_memory"
+      },
+      {
+        "index": 7,
+        "instruction": "movups 16(%rdx,%rax), %xmm1",
+        "category": "payload_memory"
+      },
+      {
+        "index": 8,
+        "instruction": "movups 32(%rdx,%rax), %xmm2",
+        "category": "payload_memory"
+      },
+      {
+        "index": 9,
+        "instruction": "movups 48(%rdx,%rax), %xmm3",
+        "category": "payload_memory"
+      },
+      {
+        "index": 10,
+        "instruction": "movq 24(%rsi), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "incq %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "movq %rax, 24(%rsi)",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "incq %r15",
+        "category": "harness_loop"
+      },
+      {
+        "index": 14,
+        "instruction": "cmpq %r14, %r15",
+        "category": "harness_loop"
+      },
+      {
+        "index": 15,
+        "instruction": "jne .LBB157_2",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "bbq8_writer",
+    "symbol": "_ZN15broadcast_bench7produceILb0E10BbqAdapterILm8EEEEmRT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 33,
+    "queue_control": 12,
+    "queue_with_payload_access": 20,
+    "counts": {
+      "queue_control": 12,
+      "payload_prepare_spills": 2,
+      "payload_memory": 8,
+      "harness_loop": 4,
+      "payload_prepare": 7
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "leaq 1(%r12), %r15",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 2,
+        "instruction": "leaq 2(%r12), %r13",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 3,
+        "instruction": "leaq 3(%r12), %rbp",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 4,
+        "instruction": "leaq 4(%r12), %r14",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 5,
+        "instruction": "leaq 5(%r12), %r10",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 6,
+        "instruction": "leaq 6(%r12), %r11",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 7,
+        "instruction": "leaq 7(%r12), %rax",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 8,
+        "instruction": "movq %rax, 32(%rsp)",
+        "category": "payload_prepare_spills"
+      },
+      {
+        "index": 9,
+        "instruction": "jmp .LBB65_3",
+        "category": "harness_loop"
+      },
+      {
+        "index": 10,
+        "instruction": "movq (%rdi), %rbx",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "movq (%rbx), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "movq (%rcx), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "movq %rax, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "shrq $47, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "je .LBB65_12",
+        "category": "queue_control"
+      },
+      {
+        "index": 16,
+        "instruction": "movq %rax, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 17,
+        "instruction": "shrq $44, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 18,
+        "instruction": "shll $6, %r8d",
+        "category": "queue_control"
+      },
+      {
+        "index": 19,
+        "instruction": "movq %r12, 128(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 20,
+        "instruction": "movq %r15, 136(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 21,
+        "instruction": "movq %r13, 144(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 22,
+        "instruction": "movq %rbp, 152(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 23,
+        "instruction": "movq %r14, 160(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 24,
+        "instruction": "movq %r10, 168(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 25,
+        "instruction": "movq %r11, 176(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 26,
+        "instruction": "movq 32(%rsp), %r10",
+        "category": "payload_prepare_spills"
+      },
+      {
+        "index": 27,
+        "instruction": "movq %r10, 184(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 28,
+        "instruction": "movq (%rbx), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 29,
+        "instruction": "addq %r9, %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 30,
+        "instruction": "movq %rax, (%rcx)",
+        "category": "queue_control"
+      },
+      {
+        "index": 31,
+        "instruction": "movq %r15, %r12",
+        "category": "harness_loop"
+      },
+      {
+        "index": 32,
+        "instruction": "cmpq %rsi, %r15",
+        "category": "harness_loop"
+      },
+      {
+        "index": 33,
+        "instruction": "je .LBB65_13",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "bbq8_reader",
+    "symbol": "_ZN15broadcast_bench7consumeILb0EN10BbqAdapterILm8EE6ReaderEEENS_12ReaderResultERT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 25,
+    "queue_control": 16,
+    "queue_with_payload_access": 20,
+    "counts": {
+      "watchdog_pointer_preservation": 2,
+      "payload_memory": 4,
+      "queue_control": 16,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "movq %rcx, %rbx",
+        "category": "watchdog_pointer_preservation"
+      },
+      {
+        "index": 2,
+        "instruction": "movq (%r12), %r13",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "movq 64(%r13), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "movq 64(%rcx), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 5,
+        "instruction": "movq %rax, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 6,
+        "instruction": "shrq $47, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 7,
+        "instruction": "je .LBB70_6",
+        "category": "queue_control"
+      },
+      {
+        "index": 8,
+        "instruction": "movq (%rcx), %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 9,
+        "instruction": "shrq $44, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 10,
+        "instruction": "movq %rax, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "shrq $44, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "cmpl %ecx, %edx",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "je .LBB70_8",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "movq 64(%r13), %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "shll $6, %ecx",
+        "category": "queue_control"
+      },
+      {
+        "index": 16,
+        "instruction": "addq %r15, %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 17,
+        "instruction": "movaps 128(%rdx,%rcx), %xmm0",
+        "category": "payload_memory"
+      },
+      {
+        "index": 18,
+        "instruction": "movaps 144(%rdx,%rcx), %xmm1",
+        "category": "payload_memory"
+      },
+      {
+        "index": 19,
+        "instruction": "movaps 160(%rdx,%rcx), %xmm2",
+        "category": "payload_memory"
+      },
+      {
+        "index": 20,
+        "instruction": "movaps 176(%rdx,%rcx), %xmm3",
+        "category": "payload_memory"
+      },
+      {
+        "index": 21,
+        "instruction": "movq %rax, 64(%rdx)",
+        "category": "queue_control"
+      },
+      {
+        "index": 22,
+        "instruction": "incq %rbp",
+        "category": "harness_loop"
+      },
+      {
+        "index": 23,
+        "instruction": "cmpq %r14, %rbp",
+        "category": "harness_loop"
+      },
+      {
+        "index": 24,
+        "instruction": "movq %rbx, %rcx",
+        "category": "watchdog_pointer_preservation"
+      },
+      {
+        "index": 25,
+        "instruction": "jne .LBB70_2",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "bbq64_writer",
+    "symbol": "_ZN15broadcast_bench7produceILb0E10BbqAdapterILm64EEEEmRT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 33,
+    "queue_control": 12,
+    "queue_with_payload_access": 20,
+    "counts": {
+      "queue_control": 12,
+      "payload_prepare_spills": 2,
+      "payload_memory": 8,
+      "harness_loop": 4,
+      "payload_prepare": 7
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "leaq 1(%r12), %r15",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 2,
+        "instruction": "leaq 2(%r12), %r13",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 3,
+        "instruction": "leaq 3(%r12), %rbp",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 4,
+        "instruction": "leaq 4(%r12), %r14",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 5,
+        "instruction": "leaq 5(%r12), %r10",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 6,
+        "instruction": "leaq 6(%r12), %r11",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 7,
+        "instruction": "leaq 7(%r12), %rax",
+        "category": "payload_prepare"
+      },
+      {
+        "index": 8,
+        "instruction": "movq %rax, 32(%rsp)",
+        "category": "payload_prepare_spills"
+      },
+      {
+        "index": 9,
+        "instruction": "jmp .LBB84_3",
+        "category": "harness_loop"
+      },
+      {
+        "index": 10,
+        "instruction": "movq (%rdi), %rbx",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "movq (%rbx), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "movq (%rcx), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "movq %rax, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "shrq $50, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "je .LBB84_12",
+        "category": "queue_control"
+      },
+      {
+        "index": 16,
+        "instruction": "movq %rax, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 17,
+        "instruction": "shrq $44, %r8",
+        "category": "queue_control"
+      },
+      {
+        "index": 18,
+        "instruction": "shll $6, %r8d",
+        "category": "queue_control"
+      },
+      {
+        "index": 19,
+        "instruction": "movq %r12, 128(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 20,
+        "instruction": "movq %r15, 136(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 21,
+        "instruction": "movq %r13, 144(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 22,
+        "instruction": "movq %rbp, 152(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 23,
+        "instruction": "movq %r14, 160(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 24,
+        "instruction": "movq %r10, 168(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 25,
+        "instruction": "movq %r11, 176(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 26,
+        "instruction": "movq 32(%rsp), %r10",
+        "category": "payload_prepare_spills"
+      },
+      {
+        "index": 27,
+        "instruction": "movq %r10, 184(%rcx,%r8)",
+        "category": "payload_memory"
+      },
+      {
+        "index": 28,
+        "instruction": "movq (%rbx), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 29,
+        "instruction": "addq %r9, %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 30,
+        "instruction": "movq %rax, (%rcx)",
+        "category": "queue_control"
+      },
+      {
+        "index": 31,
+        "instruction": "movq %r15, %r12",
+        "category": "harness_loop"
+      },
+      {
+        "index": 32,
+        "instruction": "cmpq %rsi, %r15",
+        "category": "harness_loop"
+      },
+      {
+        "index": 33,
+        "instruction": "je .LBB84_13",
+        "category": "harness_loop"
+      }
+    ]
+  },
+  {
+    "name": "bbq64_reader",
+    "symbol": "_ZN15broadcast_bench7consumeILb0EN10BbqAdapterILm64EE6ReaderEEENS_12ReaderResultERT0_mRNS_13RetryWatchdogE",
+    "full_loop_instructions": 25,
+    "queue_control": 16,
+    "queue_with_payload_access": 20,
+    "counts": {
+      "watchdog_pointer_preservation": 2,
+      "payload_memory": 4,
+      "queue_control": 16,
+      "harness_loop": 3
+    },
+    "instructions": [
+      {
+        "index": 1,
+        "instruction": "movq %rcx, %rbx",
+        "category": "watchdog_pointer_preservation"
+      },
+      {
+        "index": 2,
+        "instruction": "movq (%r12), %r13",
+        "category": "queue_control"
+      },
+      {
+        "index": 3,
+        "instruction": "movq 64(%r13), %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 4,
+        "instruction": "movq 64(%rcx), %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 5,
+        "instruction": "movq %rax, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 6,
+        "instruction": "shrq $50, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 7,
+        "instruction": "je .LBB89_6",
+        "category": "queue_control"
+      },
+      {
+        "index": 8,
+        "instruction": "movq (%rcx), %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 9,
+        "instruction": "shrq $44, %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 10,
+        "instruction": "movq %rax, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 11,
+        "instruction": "shrq $44, %rcx",
+        "category": "queue_control"
+      },
+      {
+        "index": 12,
+        "instruction": "cmpl %ecx, %edx",
+        "category": "queue_control"
+      },
+      {
+        "index": 13,
+        "instruction": "je .LBB89_8",
+        "category": "queue_control"
+      },
+      {
+        "index": 14,
+        "instruction": "movq 64(%r13), %rdx",
+        "category": "queue_control"
+      },
+      {
+        "index": 15,
+        "instruction": "shll $6, %ecx",
+        "category": "queue_control"
+      },
+      {
+        "index": 16,
+        "instruction": "addq %r15, %rax",
+        "category": "queue_control"
+      },
+      {
+        "index": 17,
+        "instruction": "movaps 128(%rdx,%rcx), %xmm0",
+        "category": "payload_memory"
+      },
+      {
+        "index": 18,
+        "instruction": "movaps 144(%rdx,%rcx), %xmm1",
+        "category": "payload_memory"
+      },
+      {
+        "index": 19,
+        "instruction": "movaps 160(%rdx,%rcx), %xmm2",
+        "category": "payload_memory"
+      },
+      {
+        "index": 20,
+        "instruction": "movaps 176(%rdx,%rcx), %xmm3",
+        "category": "payload_memory"
+      },
+      {
+        "index": 21,
+        "instruction": "movq %rax, 64(%rdx)",
+        "category": "queue_control"
+      },
+      {
+        "index": 22,
+        "instruction": "incq %rbp",
+        "category": "harness_loop"
+      },
+      {
+        "index": 23,
+        "instruction": "cmpq %r14, %rbp",
+        "category": "harness_loop"
+      },
+      {
+        "index": 24,
+        "instruction": "movq %rbx, %rcx",
+        "category": "watchdog_pointer_preservation"
+      },
+      {
+        "index": 25,
+        "instruction": "jne .LBB89_2",
+        "category": "harness_loop"
+      }
+    ]
+  }
+]

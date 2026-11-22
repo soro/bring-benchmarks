@@ -1,0 +1,662 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.302650059,
+    "outer_seconds": 0.304532363,
+    "process_cpu_seconds": 0.603695,
+    "publications_per_second": 221737488.576,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.653586989,
+    "outer_seconds": 0.655580724,
+    "process_cpu_seconds": 1.304701,
+    "publications_per_second": 102677784.487,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.18421598,
+    "outer_seconds": 0.185556007,
+    "process_cpu_seconds": 0.368414,
+    "publications_per_second": 364294476.516,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.19648129,
+    "outer_seconds": 0.197740473,
+    "process_cpu_seconds": 0.392586,
+    "publications_per_second": 341553457.838,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.224875974,
+    "outer_seconds": 0.226140238,
+    "process_cpu_seconds": 0.449039,
+    "publications_per_second": 298426118.212,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.602090571,
+    "outer_seconds": 0.603326521,
+    "process_cpu_seconds": 1.200872,
+    "publications_per_second": 111459749.135,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.184499567,
+    "outer_seconds": 0.185696212,
+    "process_cpu_seconds": 0.368813,
+    "publications_per_second": 363734533.859,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196387833,
+    "outer_seconds": 0.199602649,
+    "process_cpu_seconds": 0.392642,
+    "publications_per_second": 341715996.225,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.506994875,
+    "outer_seconds": 0.508707257,
+    "process_cpu_seconds": 1.011758,
+    "publications_per_second": 132365961.293,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.650160864,
+    "outer_seconds": 0.651452779,
+    "process_cpu_seconds": 1.297257,
+    "publications_per_second": 103218861.232,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.212017802,
+    "outer_seconds": 0.21322662,
+    "process_cpu_seconds": 0.423253,
+    "publications_per_second": 316524666.169,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.648898182,
+    "outer_seconds": 0.650172315,
+    "process_cpu_seconds": 1.294556,
+    "publications_per_second": 103419713.387,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.198373562,
+    "outer_seconds": 0.199730971,
+    "process_cpu_seconds": 0.396176,
+    "publications_per_second": 338295402.489,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.184762685,
+    "outer_seconds": 0.186001942,
+    "process_cpu_seconds": 0.369375,
+    "publications_per_second": 363216544.51,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.517924195,
+    "outer_seconds": 0.519925293,
+    "process_cpu_seconds": 1.03369,
+    "publications_per_second": 129572753.403,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.189492249,
+    "outer_seconds": 0.19109373,
+    "process_cpu_seconds": 0.3791,
+    "publications_per_second": 354150971.104,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.182162102,
+    "outer_seconds": 0.183378485,
+    "process_cpu_seconds": 0.364088,
+    "publications_per_second": 368401897.339,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.792963023,
+    "outer_seconds": 0.794240031,
+    "process_cpu_seconds": 1.581061,
+    "publications_per_second": 84630508.6788,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.192477871,
+    "outer_seconds": 0.194598275,
+    "process_cpu_seconds": 0.385563,
+    "publications_per_second": 348657555.548,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196909049,
+    "outer_seconds": 0.198225542,
+    "process_cpu_seconds": 0.393563,
+    "publications_per_second": 340811477.892,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.189198603,
+    "outer_seconds": 0.190709052,
+    "process_cpu_seconds": 0.378426,
+    "publications_per_second": 354700631.695,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.190380159,
+    "outer_seconds": 0.192127778,
+    "process_cpu_seconds": 0.380898,
+    "publications_per_second": 352499253.874,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "private-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196081012,
+    "outer_seconds": 0.19735303,
+    "process_cpu_seconds": 0.39167,
+    "publications_per_second": 342250701.97,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.196210587,
+    "outer_seconds": 0.197679759,
+    "process_cpu_seconds": 0.392421,
+    "publications_per_second": 342024683.918,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "baseline",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.363854404,
+    "outer_seconds": 0.365226602,
+    "process_cpu_seconds": 0.72618,
+    "publications_per_second": 184438784.476,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "ack-each",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.590388157,
+    "outer_seconds": 0.591713416,
+    "process_cpu_seconds": 1.176792,
+    "publications_per_second": 113669055.187,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.726629537,
+    "outer_seconds": 0.72828465,
+    "process_cpu_seconds": 1.448214,
+    "publications_per_second": 92356366.7355,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "0,2"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.620319942,
+    "outer_seconds": 0.621577533,
+    "process_cpu_seconds": 1.237496,
+    "publications_per_second": 108184276.3,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "cursor-load",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.803327614,
+    "outer_seconds": 0.804626874,
+    "process_cpu_seconds": 1.60199,
+    "publications_per_second": 83538599.7325,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "4,6"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.661687624,
+    "outer_seconds": 0.663509904,
+    "process_cpu_seconds": 1.318756,
+    "publications_per_second": 101420763.463,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "label": "simd-sum",
+    "cpus": "0,2"
+  }
+]

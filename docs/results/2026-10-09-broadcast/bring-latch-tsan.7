@@ -1,0 +1,24 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=7)
+  Read of size 4 at 0x7ffcee2a75a4 by thread T1:
+    #0 main::$_0::operator()() const /tmp/bring-latch-tsan-repro.cpp:15:24 (bring-latch-tsan-repro+0x4bcd9d) (BuildId: 2fede046ee45001d208ddaeddfd24c4c34b28e2f)
+    #1 void std::__invoke_impl<void, main::$_0>(std::__invoke_other, main::$_0&&) /usr/bin/../lib/gcc/x86_64-redhat-linux/16/../../../../include/c++/16/bits/invoke.h:63:14 (bring-latch-tsan-repro+0x4bcd9d)
+    #2 std::__invoke_result<main::$_0>::type std::__invoke<main::$_0>(main::$_0&&) /usr/bin/../lib/gcc/x86_64-redhat-linux/16/../../../../include/c++/16/bits/invoke.h:98:14 (bring-latch-tsan-repro+0x4bcd9d)
+    #3 void std::thread::_Invoker<std::tuple<main::$_0>>::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/bin/../lib/gcc/x86_64-redhat-linux/16/../../../../include/c++/16/bits/std_thread.h:303:13 (bring-latch-tsan-repro+0x4bcd9d)
+    #4 std::thread::_Invoker<std::tuple<main::$_0>>::operator()() /usr/bin/../lib/gcc/x86_64-redhat-linux/16/../../../../include/c++/16/bits/std_thread.h:310:11 (bring-latch-tsan-repro+0x4bcd9d)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::$_0>>>::_M_run() /usr/bin/../lib/gcc/x86_64-redhat-linux/16/../../../../include/c++/16/bits/std_thread.h:255:13 (bring-latch-tsan-repro+0x4bcd9d)
+    #6 <null> <null> (libstdc++.so.6+0x51475) (BuildId: 19730e8a5f72329cd19c291b10a0ee4275294ed5)
+
+  Previous write of size 4 at 0x7ffcee2a75a4 by main thread:
+    #0 main /tmp/bring-latch-tsan-repro.cpp:18:19 (bring-latch-tsan-repro+0x4bca63) (BuildId: 2fede046ee45001d208ddaeddfd24c4c34b28e2f)
+
+  Location is stack of main thread.
+
+  Thread T1 (tid=9, running) created by main thread at:
+    #0 pthread_create <null> (bring-latch-tsan-repro+0x435d3e) (BuildId: 2fede046ee45001d208ddaeddfd24c4c34b28e2f)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)()) <null> (libstdc++.so.6+0x51548) (BuildId: 19730e8a5f72329cd19c291b10a0ee4275294ed5)
+    #2 __libc_start_call_main <null> (libc.so.6+0x3680) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+
+SUMMARY: ThreadSanitizer: data race /tmp/bring-latch-tsan-repro.cpp:15:24 in main::$_0::operator()() const
+==================
+ThreadSanitizer: reported 1 warnings

@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-10-09T19:01:17.369281+00:00",
+  "method": "Path-sensitive instruction attribution in the existing Clang 22.1.8 -O3 C++23 load64 benchmark assembly. Each row lists the x86 instructions executed/retired for one successful non-boundary common-path iteration. Static path counts, not hardware-counter averages of a concurrent run.",
+  "source_assembly_sha256": "a7b63e2b46008dc3b63917d375cd8a298475a0e86b90b9723b81df6bc97f3628",
+  "scope": {
+    "included_control": [
+      "capacity or cached-availability checks",
+      "endpoint and payload address calculation",
+      "cursor progression and publication",
+      "adapter accesses needed by the existing queue operation"
+    ],
+    "separate_payload": [
+      "eight scalar stores in producer",
+      "four 128-bit consumer loads"
+    ],
+    "excluded": [
+      "generation of sequence and seven payload words",
+      "benchmark message-loop advancement and termination",
+      "payload-generation spills/reloads",
+      "retry-watchdog pointer preservation",
+      "startup/teardown and instrumentation"
+    ],
+    "not_on_common_path": [
+      "publication refresh",
+      "reader acknowledgement at cached range end",
+      "producer gating refresh",
+      "segment/block transitions",
+      "failed attempts"
+    ]
+  },
+  "table": [
+    {
+      "queue": "Disruptor through existing nonblocking/cached-reader adapter",
+      "writer_control": 22,
+      "reader_control": 10,
+      "writer_with_payload": 30,
+      "reader_with_payload": 14
+    },
+    {
+      "queue": "SpmcQueue<Payload,16384,2,8>",
+      "writer_control": 13,
+      "reader_control": 8,
+      "writer_with_payload": 21,
+      "reader_with_payload": 12
+    },
+    {
+      "queue": "BBQ SPSC, either 8 or 64 entries/block",
+      "writer_control": 12,
+      "reader_control": 16,
+      "writer_with_payload": 20,
+      "reader_with_payload": 20
+    }
+  ],
+  "notes": [
+    "SPMC coarse publication adds 2 instructions every 8 messages: 13.25 control instructions per message when accounting for that event alone, before rare segment paths.",
+    "BBQ common-path counts are identical for 8- and 64-entry blocks; transition overhead is additional and occurs 8 times as often for 8-entry blocks.",
+    "Disruptor writer retains the existing adapter capacity precheck before next(); the reader cursor cache is likewise implemented by the adapter. These are counts of the compared operations, not every possible use of the Disruptor library.",
+    "Producer data values are already generated in registers in this binary. With-payload columns include actual buffer accesses here, not a separately compiled generic memcpy API.",
+    "The BBQ writer jump after payload preparation is classified as benchmark-loop control; the two payload value spill/reload instructions are classified as payload preparation. All attribution is visible in annotated-paths.json.",
+    "Inlining and register allocation can merge responsibilities. These are explicit source/assembly attribution conventions, not universally invariant library instruction counts.",
+    "Previous PMU measurements cannot be decomposed exactly into queue-only aggregate averages from the saved totals. A valid aggregate would also need per-path execution counts or isolated instrumented regions, with their own code-generation effects."
+  ],
+  "source_unchanged": true,
+  "source_sha256": {
+    "cpp/benchmarks/comparisons/CMakeLists.txt": "b87fa1b1afa197f15bcb481572897031e9b7bd5049dd4314de4cb701b24d6c0d",
+    "cpp/benchmarks/comparisons/benchmark_disruptor.cpp": "53dffcf1ba32ff4a5387d0cd68f609bd4f18e49a1f6f16b783b6c6aac897600e",
+    "cpp/benchmarks/comparisons/benchmark_common.hpp": "e4f6751c7a5aff8348914a1b7cd9a98d9e2f360726ac79277e4230629747ffab",
+    "cpp/benchmarks/comparisons/benchmark_folly_spsc_queue.cpp": "3a5490d541822059efd013aeb34f27e0da2d6602825e21d3d3ace8f0676a6d79",
+    "cpp/benchmarks/comparisons/dependencies.cmake": "cba0e68f915a3921d3c6a4f908a91d8c6d47261e36cd57c4faf867be5b17c0ef",
+    "cpp/benchmarks/comparisons/broadcast_benchmark.hpp": "850bfff8c84d36147beecff09fdd0564a49b451476c2a5f38c85232947b4c5eb",
+    "cpp/benchmarks/comparisons/broadcast_adapters.hpp": "b4e9af8f3071ed175efaa8c595b8dc2b3afb35d66f3e07e8192fa6f30c5774a7",
+    "cpp/benchmarks/comparisons/benchmark_spmc_queue.cpp": "b231cc4fa155a93dbfd6f9960bd9d22d858e033ef544ee2898d2bdd2c8155797",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue.cpp": "c2498a4821b09629c9d2d2f85961b1e5b01e0e8da4cce1b2ddf6ff332f4c3f0d",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_queue_2.cpp": "1a6b580ddbb8e54d14776ce7f80aefb56f47cfb3419d161bd38fbfdaf5d703fe",
+    "cpp/benchmarks/comparisons/benchmark_optimized_broadcast_buffer.cpp": "d630a3b1541abcbfc78ede417cbecba0451c783e4621ff01408a794e900ccf10",
+    "cpp/benchmarks/comparisons/broadcast_harness.hpp": "288444b8f4d50a99a203839656ef026efaeccadbf2fa60176c7665be10ec2959",
+    "cpp/implementations/include/bring/spmc_queue.hpp": "fa45ab1dbfa4831677c58f46b33fe4640ec3f794f1b4be6e1dc63803e52b7004"
+  }
+}

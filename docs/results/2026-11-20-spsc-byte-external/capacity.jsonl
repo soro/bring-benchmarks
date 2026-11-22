@@ -1,0 +1,12 @@
+{"policy":"single","trace":"small","capacity_bytes":1048576,"accepted_records":131072,"accepted_payload_bytes":524288}
+{"policy":"single","trace":"mixed","capacity_bytes":1048576,"accepted_records":2631,"accepted_payload_bytes":1033949}
+{"policy":"single","trace":"alias","capacity_bytes":1048576,"accepted_records":2048,"accepted_payload_bytes":1040384}
+{"policy":"record","trace":"small","capacity_bytes":1048576,"accepted_records":131072,"accepted_payload_bytes":524288}
+{"policy":"record","trace":"mixed","capacity_bytes":1048576,"accepted_records":2631,"accepted_payload_bytes":1033949}
+{"policy":"record","trace":"alias","capacity_bytes":1048576,"accepted_records":2048,"accepted_payload_bytes":1040384}
+{"policy":"aeron","trace":"small","capacity_bytes":1048576,"accepted_records":65535,"accepted_payload_bytes":262140}
+{"policy":"aeron","trace":"mixed","capacity_bytes":1048576,"accepted_records":2588,"accepted_payload_bytes":1019741}
+{"policy":"aeron","trace":"alias","capacity_bytes":1048576,"accepted_records":2016,"accepted_payload_bytes":1024128}
+{"policy":"quill","trace":"small","capacity_bytes":1048576,"accepted_records":131072,"accepted_payload_bytes":524288}
+{"policy":"quill","trace":"mixed","capacity_bytes":1048576,"accepted_records":2632,"accepted_payload_bytes":1038041}
+{"policy":"quill","trace":"alias","capacity_bytes":1048576,"accepted_records":2048,"accepted_payload_bytes":1040384}

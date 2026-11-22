@@ -1,76 +1,53 @@
-# bring-benchmarks
+# bring-bench
 
-Comparative benchmarks for `bring`.
+Comparative workloads for Bring's typed queues and variable-length byte buffers.
+Both languages use the Bring commit selected by the `deps/bring` submodule.
+The optional competitor revisions and build flags are listed in the [input versions](docs/VERSIONS.md).
 
-This repository keeps third-party comparison code out of the core library checkout. Benchmark
-subjects are pinned as submodules under `contrib/`, while the `bring` source checkout is supplied
-by path.
-
-## Layout
-
-- `cpp/`: C++ Google Benchmark targets for `bring` and C++ comparison queues.
-- `rust/`: Rust benchmark binaries for the Rust `bring` crate and Rust comparison queues.
-- `contrib/`: pinned third-party source inputs used by the benchmark suite.
-
-## Dependencies
-
-Fetch the pinned benchmark dependencies:
+## C++
 
 ```sh
-git submodule update --init --recursive
-```
-
-The current setup includes:
-
-- `contrib/benchmark`: Google Benchmark
-- `contrib/disruptor4cpp`: disruptor4cpp comparison target
-- `contrib/folly`: Folly source used for `folly::ProducerConsumerQueue`
-- `contrib/bbq`: BBQ SPSC retry-new comparison target
-
-The Rust benchmark uses Cargo dependencies:
-
-- `rtrb`: realtime-safe wait-free SPSC ring buffer comparison target
-
-## C++ Build
-
-From this repository, with a sibling `../bring` checkout:
-
-```sh
-cmake --preset clang-mold-release
+git submodule update --init deps/bring
+cmake --preset clang-mold-release -DBUILD_TESTING=OFF
 cmake --build --preset clang-mold-release --parallel
+build/clang-mold-release/cpp/spsc_probe --items 100000
 ```
 
-Use a different `bring` checkout with:
+Use `-DBRING_SOURCE_DIR=/path/to/bring` to build against a development checkout.
+To build the imported comparisons as well, initialize the `contrib/` submodules
+and set `BRING_BUILD_COMPARISONS=ON`. To run the harness and adapter tests,
+configure with `BUILD_TESTING=ON`, build, then run `ctest --test-dir build/clang-mold-release`.
+
+`cpp/queues/` and `cpp/buffers/` contain drivers and Python runners grouped
+by use case. The `cpp/comparisons/` directory holds external adapters. Keep
+the generated provenance file beside each comparison binary. The runners
+record which benchmark and library sources produced the binary. Generate a
+fresh writer+1 calibration for the compiled executable and its machine before
+requesting matched SPMC reader work.
 
 ```sh
-cmake --preset clang-mold-release -DBRING_SOURCE_DIR=/path/to/bring
+bench=build/clang-mold-release/cpp/spmc_byte_compare
+python3 cpp/buffers/spmc/calibrate_spmc_byte_padding.py --binary "$bench" --cpus 2,4 --output "$bench.calibration.json"
+python3 cpp/buffers/spmc/run_spmc_byte_comparison.py --binary "$bench" --cpus 2,4,6 --output results.jsonl
 ```
 
-The Folly SPSC benchmark first uses an installed CMake Folly package when one is available. If no
-package is found, it falls back to the fetched Folly headers with `FOLLY_NO_CONFIG=1`, which is
-enough for `folly::ProducerConsumerQueue`. The same executable also includes the BBQ SPSC benchmark
-when `contrib/bbq` is available.
+Use CPU numbers from different physical cores on the measurement machine.
 
-## C++ Run
+## Rust
 
 ```sh
-./build/clang-mold-release/cpp/benchmarks/benchmark_optimized_broadcast_queue_2
-./build/clang-mold-release/cpp/benchmarks/benchmark_folly_spsc_queue
-./build/clang-mold-release/cpp/benchmarks/benchmark_disruptor
+cargo run --locked --release -p bring-benchmarks-rust --bin benchmark_spsc -- --items 100000 --repetitions 1 --validate
 ```
 
-## Rust Run
+## Reproducing earlier experiments
 
-The Rust SPSC benchmark pins a writer thread to core 0 and a reader thread to core 2, uses a pause
-instruction in wait loops, and transfers the same 64-byte `TestData` payload shape as the C++
-benchmarks.
+[Measurements](docs/results/) and [the June Rust workload](docs/SPSC_CONSUMER_WORK_RESULTS.md)
+retain their original inputs. Execute archived scripts from the Bring revision
+specified by their report. For the November byte-buffer experiments:
 
 ```sh
-cargo run --release -p bring-benchmarks-rust --bin benchmark_spsc -- --items 50000000 --repetitions 5
+git -C deps/bring worktree add --detach /tmp/bring-byte-experiments 4cd424c
+cd /tmp/bring-byte-experiments
 ```
 
-For a quick correctness-oriented run:
-
-```sh
-cargo run --release -p bring-benchmarks-rust --bin benchmark_spsc -- --items 1000000 --repetitions 1 --validate
-```
+Bring commit `93763ed` preserves the earlier fixed-size queue experiments.

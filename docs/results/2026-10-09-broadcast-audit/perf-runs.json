@@ -1,0 +1,446 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 1.053517923,
+    "outer_seconds": 1.054870206,
+    "process_cpu_seconds": 2.100281,
+    "publications_per_second": 63699783.8716,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-0.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-0.csv"
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.755138632,
+    "outer_seconds": 0.75678582,
+    "process_cpu_seconds": 1.502834,
+    "publications_per_second": 88869594.4773,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-1.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-1.csv"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.186709521,
+    "outer_seconds": 0.187986331,
+    "process_cpu_seconds": 0.373237,
+    "publications_per_second": 359429254.816,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-2.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-2.csv"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.18792772,
+    "outer_seconds": 0.190004721,
+    "process_cpu_seconds": 0.376399,
+    "publications_per_second": 357099335.851,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-3.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-3.csv"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.888166828,
+    "outer_seconds": 0.889314273,
+    "process_cpu_seconds": 1.771865,
+    "publications_per_second": 75558849.8516,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-4.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-4.csv"
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.881682889,
+    "outer_seconds": 0.882158086,
+    "process_cpu_seconds": 1.75791,
+    "publications_per_second": 76114513.3214,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-5.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-5.csv"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.925907514,
+    "outer_seconds": 0.926250081,
+    "process_cpu_seconds": 1.846189,
+    "publications_per_second": 72479014.3565,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-6.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-6.csv"
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.973301222,
+    "outer_seconds": 0.973901264,
+    "process_cpu_seconds": 1.939867,
+    "publications_per_second": 68949737.7411,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-7.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-7.csv"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.943856083,
+    "outer_seconds": 0.944311913,
+    "process_cpu_seconds": 1.881162,
+    "publications_per_second": 71100737.9289,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-8.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-8.csv"
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.942124594,
+    "outer_seconds": 0.943657377,
+    "process_cpu_seconds": 1.875139,
+    "publications_per_second": 71231410.8212,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-9.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-9.csv"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 1.057264545,
+    "outer_seconds": 1.058590518,
+    "process_cpu_seconds": 2.108953,
+    "publications_per_second": 63474051.3312,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-10.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-10.csv"
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 67108864,
+    "readers": 1,
+    "seconds": 0.186574086,
+    "outer_seconds": 0.188577397,
+    "process_cpu_seconds": 0.373687,
+    "publications_per_second": 359690166.19,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 67108864,
+        "checksum": 18014400120094720,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "perf",
+      "stat",
+      "-x,",
+      "-o",
+      "docs/benchmarks/results/2026-10-09-broadcast-audit/perf-11.csv",
+      "-e",
+      "cycles,instructions,branches,branch-misses,cache-misses,context-switches,cpu-migrations",
+      "--",
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "67108864",
+      "0,2",
+      "0"
+    ],
+    "perf": "perf-11.csv"
+  }
+]

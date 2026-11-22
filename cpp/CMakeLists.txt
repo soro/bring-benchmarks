@@ -1,73 +1,126 @@
 find_package(Threads REQUIRED)
 
-option(BRING_BENCHMARKS_ENABLE_WARNINGS "Enable warnings for benchmark targets" ON)
-option(BRING_BENCHMARKS_BUILD_DISRUPTOR "Build the disruptor4cpp comparison benchmark" ON)
-option(BRING_BENCHMARKS_BUILD_FOLLY "Build the Folly ProducerConsumerQueue comparison benchmark" ON)
-option(BRING_BENCHMARKS_BUILD_BBQ "Build the BBQ SPSC comparison benchmark" ON)
-
-set(BRING_BENCHMARKS_ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}/..")
-
-set(BRING_SOURCE_DIR
-    "${BRING_BENCHMARKS_ROOT_DIR}/../bring"
-    CACHE PATH "Path to the bring source checkout")
-
-set(BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR
-    "${BRING_BENCHMARKS_ROOT_DIR}/contrib/benchmark"
-    CACHE PATH "Path to the Google Benchmark source checkout")
-
-set(BRING_BENCHMARKS_DISRUPTOR_SOURCE_DIR
-    "${BRING_BENCHMARKS_ROOT_DIR}/contrib/disruptor4cpp"
-    CACHE PATH "Path to the disruptor4cpp source checkout")
-
-set(BRING_BENCHMARKS_FOLLY_SOURCE_DIR
-    "${BRING_BENCHMARKS_ROOT_DIR}/contrib/folly"
-    CACHE PATH "Path to the Folly source checkout")
-
-set(BRING_BENCHMARKS_BBQ_SOURCE_DIR
-    "${BRING_BENCHMARKS_ROOT_DIR}/contrib/bbq"
-    CACHE PATH "Path to the BBQ source checkout")
-
-if(NOT TARGET bring::bring)
-  if(EXISTS "${BRING_SOURCE_DIR}/CMakeLists.txt")
-    set(BRING_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-    add_subdirectory("${BRING_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/_deps/bring" EXCLUDE_FROM_ALL)
-  else()
-    message(FATAL_ERROR "BRING_SOURCE_DIR does not point to a bring checkout: ${BRING_SOURCE_DIR}")
+if(BUILD_TESTING)
+  find_package(GTest CONFIG QUIET)
+  if(NOT GTest_FOUND)
+    include(FetchContent)
+    FetchContent_Declare(googletest GIT_REPOSITORY https://github.com/google/googletest.git GIT_TAG v1.14.0)
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
   endif()
+  add_executable(test_broadcast_harness tests/test_broadcast_harness.cpp)
+  target_link_libraries(test_broadcast_harness PRIVATE bring::bring GTest::gtest_main Threads::Threads)
+  bring_bench_warnings(test_broadcast_harness)
+  add_test(NAME test_broadcast_harness COMMAND test_broadcast_harness)
+  set_tests_properties(test_broadcast_harness PROPERTIES TIMEOUT 30)
 endif()
 
-find_package(benchmark CONFIG QUIET)
-if(NOT benchmark_FOUND)
-  if(EXISTS "${BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR}/CMakeLists.txt")
-    set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
-    set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
-    set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
-    add_subdirectory(
-      "${BRING_BENCHMARKS_BENCHMARK_SOURCE_DIR}"
-      "${CMAKE_CURRENT_BINARY_DIR}/_deps/benchmark"
-      EXCLUDE_FROM_ALL)
-  else()
-    message(FATAL_ERROR "Google Benchmark was not found and contrib/benchmark is missing")
+add_executable(spsc_probe queues/spsc/spsc_probe.cpp)
+target_link_libraries(spsc_probe PRIVATE bring::bring Threads::Threads)
+bring_bench_warnings(spsc_probe)
+
+add_executable(spsc_byte_compare buffers/spsc/spsc_byte_compare.cpp)
+target_link_libraries(spsc_byte_compare PRIVATE bring::bring Threads::Threads)
+include(comparisons/aeron_byte_ring.cmake)
+include(comparisons/quill_byte_ring.cmake)
+foreach(adapter IN ITEMS bring_aeron_byte_ring bring_quill_byte_ring)
+  if(TARGET ${adapter})
+    target_link_libraries(spsc_byte_compare PRIVATE ${adapter})
   endif()
+endforeach()
+bring_bench_warnings(spsc_byte_compare)
+
+add_executable(spmc_byte_compare buffers/spmc/spmc_byte_compare.cpp)
+target_compile_definitions(spmc_byte_compare PRIVATE BRING_SPMC_BYTE_BENCHMARK=1)
+target_link_libraries(spmc_byte_compare PRIVATE bring::bring Threads::Threads)
+include(comparisons/tango_byte_ring.cmake)
+if(TARGET bring_tango_byte_ring)
+  target_link_libraries(spmc_byte_compare PRIVATE bring_tango_byte_ring)
+endif()
+bring_bench_warnings(spmc_byte_compare)
+
+add_executable(spmc_byte_final_latency buffers/spmc/spmc_byte_final_latency.cpp)
+target_link_libraries(spmc_byte_final_latency PRIVATE bring::bring Threads::Threads)
+bring_bench_warnings(spmc_byte_final_latency)
+
+if(BUILD_TESTING AND TARGET bring_tango_byte_ring)
+  add_executable(test_tango_byte_ring tests/test_tango_byte_ring.cpp)
+  target_link_libraries(test_tango_byte_ring PRIVATE bring::bring bring_tango_byte_ring)
+  bring_bench_warnings(test_tango_byte_ring)
+  add_test(NAME test_tango_byte_ring COMMAND test_tango_byte_ring)
 endif()
 
-function(bring_benchmarks_enable_warnings target)
-  if(NOT BRING_BENCHMARKS_ENABLE_WARNINGS)
-    return()
+# Stable entry points for compiler output inspection; no benchmark framework.
+add_library(spsc_codegen OBJECT queues/spsc/spsc_codegen.cpp)
+target_link_libraries(spsc_codegen PRIVATE bring::bring)
+bring_bench_warnings(spsc_codegen)
+
+add_library(spmc_codegen OBJECT queues/spmc/spmc_codegen.cpp)
+target_link_libraries(spmc_codegen PRIVATE bring::bring)
+bring_bench_warnings(spmc_codegen)
+
+# Select BRING_PAYLOAD_CASE when compiling this source directly to assembly.
+add_library(spsc_payload_codegen OBJECT queues/spsc/spsc_payload_codegen.cpp)
+target_link_libraries(spsc_payload_codegen PRIVATE bring::bring)
+bring_bench_warnings(spsc_payload_codegen)
+
+include(comparisons/block_bounded_queue.cmake)
+
+foreach(target IN ITEMS spsc_compare spsc_compare_diagnostics)
+  add_executable(${target} queues/spsc/spsc_compare.cpp)
+  target_link_libraries(${target} PRIVATE bring::bring Threads::Threads)
+  if(TARGET bring_block_bounded_queue)
+    target_link_libraries(${target} PRIVATE bring_block_bounded_queue)
   endif()
+  bring_bench_warnings(${target})
+endforeach()
+target_compile_definitions(spsc_compare_diagnostics PRIVATE BRING_SPSC_DIAGNOSTICS=1)
 
-  target_compile_options(
-    ${target}
-    PRIVATE
-      $<$<CXX_COMPILER_ID:MSVC>:/W4>
-      $<$<COMPILE_LANG_AND_ID:CXX,AppleClang,Clang,GNU>:-Wall;-Wextra;-Wpedantic>)
-endfunction()
+option(BRING_BUILD_COMPARISONS "Build the imported Google Benchmark comparisons" OFF)
+if(BRING_BUILD_COMPARISONS)
+  include(comparisons/dependencies.cmake)
+  add_subdirectory(comparisons)
+endif()
 
-function(bring_add_benchmark target source)
-  add_executable(${target} ${source})
-  target_compile_features(${target} PRIVATE cxx_std_23)
-  target_link_libraries(${target} PRIVATE bring::bring benchmark::benchmark Threads::Threads)
-  bring_benchmarks_enable_warnings(${target})
-endfunction()
+include(comparisons/disruptor_worker_pool.cmake)
 
-add_subdirectory(benchmarks)
+if(BUILD_TESTING AND TARGET bring_disruptor_worker_pool)
+  add_executable(test_disruptor_work_sharing tests/test_disruptor_work_sharing.cpp)
+  target_link_libraries(test_disruptor_work_sharing PRIVATE bring::bring bring_disruptor_worker_pool)
+  bring_bench_warnings(test_disruptor_work_sharing)
+  add_test(NAME test_disruptor_work_sharing COMMAND test_disruptor_work_sharing)
+  set_tests_properties(test_disruptor_work_sharing PROPERTIES TIMEOUT 15)
+endif()
+
+foreach(target IN ITEMS mpmc_compare mpmc_compare_diagnostics)
+  add_executable(${target} queues/mpmc/mpmc_compare.cpp)
+  target_link_libraries(${target} PRIVATE bring::bring Threads::Threads)
+  if(TARGET bring_block_bounded_queue)
+    target_link_libraries(${target} PRIVATE bring_block_bounded_queue)
+  endif()
+  if(TARGET bring_disruptor_worker_pool)
+    target_link_libraries(${target} PRIVATE bring_disruptor_worker_pool)
+  endif()
+  bring_bench_warnings(${target})
+endforeach()
+target_compile_definitions(mpmc_compare_diagnostics PRIVATE BRING_MPMC_DIAGNOSTICS=1)
+
+if(TARGET bring_block_bounded_queue)
+  # INVALID concurrency baseline. Build explicitly to measure the two repairs on the pinned upstream header.
+  foreach(target IN ITEMS mpmc_compare_unrepaired_invalid mpmc_compare_unrepaired_invalid_diagnostics)
+    add_executable(${target} EXCLUDE_FROM_ALL queues/mpmc/mpmc_compare.cpp)
+    target_link_libraries(${target} PRIVATE bring::bring Threads::Threads)
+    target_include_directories(${target} SYSTEM PRIVATE "${BRING_BLOCK_BOUNDED_QUEUE_SOURCE_DIR}/src/queue/include")
+    target_compile_definitions(${target} PRIVATE BRING_HAS_BLOCK_BOUNDED_QUEUE=1 BRING_BBQ_UNREPAIRED_INVALID=1)
+    bring_bench_warnings(${target})
+  endforeach()
+  target_compile_definitions(mpmc_compare_unrepaired_invalid_diagnostics PRIVATE BRING_MPMC_DIAGNOSTICS=1)
+endif()
+
+foreach(target IN ITEMS spsc_probe spsc_byte_compare spmc_byte_compare spmc_byte_final_latency
+                        spsc_compare spsc_compare_diagnostics mpmc_compare mpmc_compare_diagnostics
+                        mpmc_compare_unrepaired_invalid mpmc_compare_unrepaired_invalid_diagnostics)
+  if(TARGET ${target})
+    bring_record_provenance(${target})
+  endif()
+endforeach()

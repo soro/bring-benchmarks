@@ -1,0 +1,242 @@
+[
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.171,
+    "mps": 392.45,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.118736,
+    "mps": 565.195,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.163718,
+    "mps": 409.905,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.162989,
+    "mps": 411.739,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.172276,
+    "mps": 389.544,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.171477,
+    "mps": 391.358,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.16494,
+    "mps": 406.868,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.169109,
+    "mps": 396.837,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.118501,
+    "mps": 566.315,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.167246,
+    "mps": 401.259,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.120242,
+    "mps": 558.114,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.165597,
+    "mps": 405.253,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.166673,
+    "mps": 402.637,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.169607,
+    "mps": 395.673,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.170206,
+    "mps": 394.281,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.16419,
+    "mps": 408.727,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.166995,
+    "mps": 401.861,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.16502,
+    "mps": 406.67,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.117341,
+    "mps": 571.913,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.166453,
+    "mps": 403.171,
+    "checksum": 4399657123840,
+    "label": "baseline"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.117745,
+    "mps": 569.95,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.118651,
+    "mps": 565.597,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.168486,
+    "mps": 398.306,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.169915,
+    "mps": 394.955,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.118971,
+    "mps": 564.08,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.120005,
+    "mps": 559.215,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.170059,
+    "mps": 394.621,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.118024,
+    "mps": 568.602,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 2,
+    "messages": 67108864,
+    "seconds": 0.116642,
+    "mps": 575.34,
+    "checksum": 4399657123840,
+    "label": "simd-sum"
+  },
+  {
+    "cpu": 6,
+    "messages": 67108864,
+    "seconds": 0.172635,
+    "mps": 388.732,
+    "checksum": 4399657123840,
+    "label": "split-sum"
+  }
+]

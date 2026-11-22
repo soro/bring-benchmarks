@@ -9,6 +9,6 @@ name = "benchmark_spsc"
 path = "src/bin/benchmark_spsc.rs"
 
 [dependencies]
-bring = { path = "../../bring/rust/bring" }
+bring = { path = "../deps/bring/rust/implementations/bring" }
 libc = "0.2"
 rtrb = "0.3.4"

@@ -1,0 +1,726 @@
+{
+  "started_utc": "2026-10-08T22:00:43.054937+00:00",
+  "arguments": {
+    "binary": "build/clang-mold-release/cpp/benchmarks/spsc_compare",
+    "compiler": "clang++",
+    "suite": "work",
+    "items": 20000000,
+    "repetitions": 5,
+    "seed": 20261008,
+    "writer_cpu": 2,
+    "reader_cpu": 4,
+    "blocks": [
+      4,
+      8,
+      16,
+      64
+    ],
+    "timeout": 90,
+    "output": "/tmp/bring-candidate-evaluation/work-final"
+  },
+  "platform": "Linux-7.2.9-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "topology": {
+    "0": {
+      "siblings": "0-1",
+      "core": "0",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "1": {
+      "siblings": "0-1",
+      "core": "0",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-1"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "2": {
+      "siblings": "2-3",
+      "core": "1",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "3": {
+      "siblings": "2-3",
+      "core": "1",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "2-3"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "4": {
+      "siblings": "4-5",
+      "core": "2",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "5": {
+      "siblings": "4-5",
+      "core": "2",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "4-5"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "6": {
+      "siblings": "6-7",
+      "core": "3",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "7": {
+      "siblings": "6-7",
+      "core": "3",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "6-7"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "8": {
+      "siblings": "8-9",
+      "core": "4",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "9": {
+      "siblings": "8-9",
+      "core": "4",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "8-9"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "10": {
+      "siblings": "10-11",
+      "core": "5",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "11": {
+      "siblings": "10-11",
+      "core": "5",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "10-11"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "12": {
+      "siblings": "12-13",
+      "core": "6",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "13": {
+      "siblings": "12-13",
+      "core": "6",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "12-13"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "14": {
+      "siblings": "14-15",
+      "core": "7",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    },
+    "15": {
+      "siblings": "14-15",
+      "core": "7",
+      "package": "0",
+      "governor": "powersave",
+      "driver": "amd-pstate-epp",
+      "min_khz": "1091894",
+      "max_khz": "4769852",
+      "caches": [
+        {
+          "level": "1",
+          "type": "Data",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "1",
+          "type": "Instruction",
+          "size": "32K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "2",
+          "type": "Unified",
+          "size": "512K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "14-15"
+        },
+        {
+          "level": "3",
+          "type": "Unified",
+          "size": "16384K",
+          "coherency_line_size": "64",
+          "shared_cpu_list": "0-15"
+        }
+      ]
+    }
+  },
+  "binary": "/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/spsc_compare",
+  "binary_sha256": "eba28f3501e50b4c4b76c80ffcf3565335a5d828279456e379124f972cc39fe3",
+  "sources": {
+    "cpp/benchmarks/run_spsc_comparison.py": "707e8158344c46060ca5a8ed660a8428fa38d3e677b12e39004277bd898f6032",
+    "cpp/benchmarks/spsc_compare.cpp": "8f840e972c611a7675ad9e4f40e40f8a1e4f55f2295da2c60980b0ae8bf34c03",
+    "cpp/implementations/include/bring/spsc_queue.hpp": "464437d6efa0e64c2a78c1b3bdcd5baba48e0b304cecef0ae22ca01cfc40fd1c",
+    "cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp": "fbc0d3fc9303363ce2b1f8c67db8eb0970d3978d1709749272f4c0ec3066609d"
+  },
+  "git_revision": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "2ed31c770e871859611cd2e93e12575612f75deb\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": " M README.md\n M cpp/benchmarks/CMakeLists.txt\n M cpp/benchmarks/spsc_codegen.cpp\n M cpp/tests/test_spsc_queue.cpp\n?? cpp/benchmarks/run_spsc_comparison.py\n?? cpp/benchmarks/spsc_compare.cpp\n?? cpp/implementations/include/bring/experimental/dual_cursor_spsc_queue.hpp\n?? docs/benchmarks/SPSC_PUBLICATION_COMPARISON.md\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "clang++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)\nTarget: x86_64-redhat-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\nConfiguration file: /etc/clang/x86_64-redhat-linux-gnu-clang++.cfg\n",
+    "stderr": ""
+  },
+  "lscpu": {
+    "command": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 7 6800H with Radeon Graphics\nCPU family:                              25\nModel:                                   68\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                1\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      47%\nCPU max MHz:                             4769.8521\nCPU min MHz:                             402.2770\nBogoMIPS:                                5390.13\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nModel name:                              AMD Ryzen 7 6800U with Radeon Graphics\nCPU family:                              25\nModel:                                   68\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      47%\nCPU max MHz:                             4769.8521\nCPU min MHz:                             402.2770\nBogoMIPS:                                5390.13\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nVirtualization:                          AMD-V\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                4 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "stderr": ""
+  },
+  "cmake_cache": "# This is the CMakeCache file.\n# For build in directory: /home/soro/code/cpp/bring/build/clang-mold-release\n# It was generated by CMake: /usr/bin/cmake\n# You can edit this file to change values found and used by cmake.\n# If you do not want to change any of the values, simply exit the editor.\n# If you do want to change a value, simply edit, save, and exit the editor.\n# The syntax for the file is as follows:\n# KEY:TYPE=VALUE\n# KEY is the name of a variable in the cache.\n# TYPE is a hint to GUIs for the type of VALUE, DO NOT EDIT TYPE!.\n# VALUE is the current value for the KEY.\n\n########################\n# EXTERNAL cache entries\n########################\n\n//Build a 32 bit version of the library.\nBENCHMARK_BUILD_32_BITS:BOOL=OFF\n\n//Flags used by the C++ compiler during coverage builds.\nBENCHMARK_CXX_FLAGS_COVERAGE:STRING=-g\n\n//Allow the downloading and in-tree building of unmet dependencies\nBENCHMARK_DOWNLOAD_DEPENDENCIES:BOOL=OFF\n\n//Enable building and running the assembly tests\nBENCHMARK_ENABLE_ASSEMBLY_TESTS:BOOL=ON\n\n//Build documentation with Doxygen.\nBENCHMARK_ENABLE_DOXYGEN:BOOL=OFF\n\n//Enable the use of exceptions in the benchmark library.\nBENCHMARK_ENABLE_EXCEPTIONS:BOOL=ON\n\n//Enable building the unit tests which depend on gtest\nBENCHMARK_ENABLE_GTEST_TESTS:BOOL=OFF\n\n//Enable installation of benchmark. (Projects embedding benchmark\n// may want to turn this OFF.)\nBENCHMARK_ENABLE_INSTALL:BOOL=OFF\n\n//Enable performance counters provided by libpfm\nBENCHMARK_ENABLE_LIBPFM:BOOL=OFF\n\n//Enable link time optimisation of the benchmark library.\nBENCHMARK_ENABLE_LTO:BOOL=OFF\n\n//Enable testing of the benchmark library.\nBENCHMARK_ENABLE_TESTING:BOOL=OFF\n\n//Build Release candidates with -Werror.\nBENCHMARK_ENABLE_WERROR:BOOL=ON\n\n//Flags used for linking binaries during coverage builds.\nBENCHMARK_EXE_LINKER_FLAGS_COVERAGE:STRING=\n\n//Build Release candidates with -Werror regardless of compiler\n// issues.\nBENCHMARK_FORCE_WERROR:BOOL=OFF\n\n//Enable installation of documentation.\nBENCHMARK_INSTALL_DOCS:BOOL=ON\n\n//Enable installation of tools.\nBENCHMARK_INSTALL_TOOLS:BOOL=ON\n\n//Flags used by the shared libraries linker during coverage builds.\nBENCHMARK_SHARED_LINKER_FLAGS_COVERAGE:STRING=\n\n//Use bundled GoogleTest. If disabled, the find_package(GTest)\n// will be used.\nBENCHMARK_USE_BUNDLED_GTEST:BOOL=ON\n\n//Build and test using libc++ as the standard library.\nBENCHMARK_USE_LIBCXX:BOOL=OFF\n\n//BBQ checkout\nBRING_BENCHMARKS_BBQ_SOURCE_DIR:PATH=/home/soro/code/cpp/bring-benchmarks/contrib/bbq\n\n//Google Benchmark checkout\nBRING_BENCHMARKS_BENCHMARK_SOURCE_DIR:PATH=/home/soro/code/cpp/bring-benchmarks/contrib/benchmark\n\n//Build the BBQ comparison\nBRING_BENCHMARKS_BUILD_BBQ:BOOL=ON\n\n//Build the disruptor4cpp comparison\nBRING_BENCHMARKS_BUILD_DISRUPTOR:BOOL=ON\n\n//Build the Folly comparison\nBRING_BENCHMARKS_BUILD_FOLLY:BOOL=ON\n\n//disruptor4cpp checkout\nBRING_BENCHMARKS_DISRUPTOR_SOURCE_DIR:PATH=/home/soro/code/cpp/bring-benchmarks/contrib/disruptor4cpp\n\n//Folly checkout\nBRING_BENCHMARKS_FOLLY_SOURCE_DIR:PATH=/home/soro/code/cpp/bring-benchmarks/contrib/folly\n\n//Build standalone SPSC probes\nBRING_BUILD_BENCHMARKS:BOOL=ON\n\n//Build the imported Google Benchmark comparisons\nBRING_BUILD_COMPARISONS:BOOL=OFF\n\n//Build bring unit tests\nBRING_BUILD_TESTS:BOOL=ON\n\n//Root of optional comparison dependency checkouts\nBRING_COMPARISON_DEPS_DIR:PATH=/home/soro/code/cpp/bring-benchmarks/contrib\n\n//Enable warnings for bring development targets\nBRING_ENABLE_WARNINGS:BOOL=ON\n\n//Builds the googlemock subproject\nBUILD_GMOCK:BOOL=ON\n\n//Build the testing tree.\nBUILD_TESTING:BOOL=ON\n\n//Path to a program.\nCMAKE_ADDR2LINE:FILEPATH=/usr/bin/llvm-addr2line\n\n//Path to a program.\nCMAKE_AR:FILEPATH=/usr/bin/llvm-ar\n\n//Choose the type of build, options are: None Debug Release RelWithDebInfo\n// MinSizeRel ...\nCMAKE_BUILD_TYPE:STRING=Release\n\n//Enable/Disable color output during build.\nCMAKE_COLOR_MAKEFILE:BOOL=ON\n\n//No help, variable specified on the command line.\nCMAKE_CXX_COMPILER:UNINITIALIZED=clang++\n\n//LLVM archiver\nCMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/llvm-ar-22\n\n//`clang-scan-deps` dependency scanner\nCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS:FILEPATH=/usr/bin/clang-scan-deps-22\n\n//Generate index for LLVM archive\nCMAKE_CXX_COMPILER_RANLIB:FILEPATH=/usr/bin/llvm-ranlib-22\n\n//Flags used by the CXX compiler during all build types.\nCMAKE_CXX_FLAGS:STRING=\n\n//Flags used by the CXX compiler during DEBUG builds.\nCMAKE_CXX_FLAGS_DEBUG:STRING=-g\n\n//Flags used by the CXX compiler during MINSIZEREL builds.\nCMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG\n\n//Flags used by the CXX compiler during RELEASE builds.\nCMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\n\n//Flags used by the CXX compiler during RELWITHDEBINFO builds.\nCMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG\n\n//No help, variable specified on the command line.\nCMAKE_C_COMPILER:UNINITIALIZED=clang\n\n//LLVM archiver\nCMAKE_C_COMPILER_AR:FILEPATH=/usr/bin/llvm-ar-22\n\n//`clang-scan-deps` dependency scanner\nCMAKE_C_COMPILER_CLANG_SCAN_DEPS:FILEPATH=/usr/bin/clang-scan-deps-22\n\n//Generate index for LLVM archive\nCMAKE_C_COMPILER_RANLIB:FILEPATH=/usr/bin/llvm-ranlib-22\n\n//Flags used by the C compiler during all build types.\nCMAKE_C_FLAGS:STRING=\n\n//Flags used by the C compiler during DEBUG builds.\nCMAKE_C_FLAGS_DEBUG:STRING=-g\n\n//Flags used by the C compiler during MINSIZEREL builds.\nCMAKE_C_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG\n\n//Flags used by the C compiler during RELEASE builds.\nCMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\n\n//Flags used by the C compiler during RELWITHDEBINFO builds.\nCMAKE_C_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG\n\n//Path to a program.\nCMAKE_DLLTOOL:FILEPATH=/usr/bin/llvm-dlltool\n\n//Flags used by the linker during all build types.\nCMAKE_EXE_LINKER_FLAGS:STRING=-fuse-ld=mold\n\n//Flags used by the linker during DEBUG builds.\nCMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=\n\n//Flags used by the linker during MINSIZEREL builds.\nCMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING=\n\n//Flags used by the linker during RELEASE builds.\nCMAKE_EXE_LINKER_FLAGS_RELEASE:STRING=\n\n//Flags used by the linker during RELWITHDEBINFO builds.\nCMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=\n\n//Enable/Disable output of compile commands during generation.\nCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=\n\n//Value Computed by CMake.\nCMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release/CMakeFiles/pkgRedirects\n\n//User executables (bin)\nCMAKE_INSTALL_BINDIR:PATH=bin\n\n//Read-only architecture-independent data (DATAROOTDIR)\nCMAKE_INSTALL_DATADIR:PATH=\n\n//Read-only architecture-independent data root (share)\nCMAKE_INSTALL_DATAROOTDIR:PATH=share\n\n//Documentation root (DATAROOTDIR/doc/PROJECT_NAME)\nCMAKE_INSTALL_DOCDIR:PATH=\n\n//C header files (include)\nCMAKE_INSTALL_INCLUDEDIR:PATH=include\n\n//Info documentation (DATAROOTDIR/info)\nCMAKE_INSTALL_INFODIR:PATH=\n\n//Object code libraries (lib64)\nCMAKE_INSTALL_LIBDIR:PATH=lib64\n\n//Program executables (libexec)\nCMAKE_INSTALL_LIBEXECDIR:PATH=libexec\n\n//Locale-dependent data (DATAROOTDIR/locale)\nCMAKE_INSTALL_LOCALEDIR:PATH=\n\n//Modifiable single-machine data (var)\nCMAKE_INSTALL_LOCALSTATEDIR:PATH=var\n\n//Man documentation (DATAROOTDIR/man)\nCMAKE_INSTALL_MANDIR:PATH=\n\n//C header files for non-gcc (/usr/include)\nCMAKE_INSTALL_OLDINCLUDEDIR:PATH=/usr/include\n\n//Install path prefix, prepended onto install directories.\nCMAKE_INSTALL_PREFIX:PATH=/usr/local\n\nCMAKE_INSTALL_PYTOOLSDIR:PATH=share/googlebenchmark/tools\n\n//Run-time variable data (LOCALSTATEDIR/run)\nCMAKE_INSTALL_RUNSTATEDIR:PATH=\n\n//System admin executables (sbin)\nCMAKE_INSTALL_SBINDIR:PATH=sbin\n\n//Modifiable architecture-independent data (com)\nCMAKE_INSTALL_SHAREDSTATEDIR:PATH=com\n\n//Read-only single-machine data (etc)\nCMAKE_INSTALL_SYSCONFDIR:PATH=etc\n\n//Path to a program.\nCMAKE_LINKER:FILEPATH=/usr/bin/ld\n\n//Path to a program.\nCMAKE_MAKE_PROGRAM:FILEPATH=/usr/bin/gmake\n\n//Flags used by the linker during the creation of modules during\n// all build types.\nCMAKE_MODULE_LINKER_FLAGS:STRING=\n\n//Flags used by the linker during the creation of modules during\n// DEBUG builds.\nCMAKE_MODULE_LINKER_FLAGS_DEBUG:STRING=\n\n//Flags used by the linker during the creation of modules during\n// MINSIZEREL builds.\nCMAKE_MODULE_LINKER_FLAGS_MINSIZEREL:STRING=\n\n//Flags used by the linker during the creation of modules during\n// RELEASE builds.\nCMAKE_MODULE_LINKER_FLAGS_RELEASE:STRING=\n\n//Flags used by the linker during the creation of modules during\n// RELWITHDEBINFO builds.\nCMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=\n\n//Path to a program.\nCMAKE_NM:FILEPATH=/usr/bin/llvm-nm\n\n//Path to a program.\nCMAKE_OBJCOPY:FILEPATH=/usr/bin/llvm-objcopy\n\n//Path to a program.\nCMAKE_OBJDUMP:FILEPATH=/usr/bin/llvm-objdump\n\n//Value Computed by CMake\nCMAKE_PROJECT_COMPAT_VERSION:STATIC=\n\n//Value Computed by CMake\nCMAKE_PROJECT_DESCRIPTION:STATIC=Low-latency queue experiments\n\n//Value Computed by CMake\nCMAKE_PROJECT_HOMEPAGE_URL:STATIC=\n\n//Value Computed by CMake\nCMAKE_PROJECT_NAME:STATIC=bring\n\n//Value Computed by CMake\nCMAKE_PROJECT_SPDX_LICENSE:STATIC=\n\n//Value Computed by CMake\nCMAKE_PROJECT_VERSION:STATIC=0.1.0\n\n//Value Computed by CMake\nCMAKE_PROJECT_VERSION_MAJOR:STATIC=0\n\n//Value Computed by CMake\nCMAKE_PROJECT_VERSION_MINOR:STATIC=1\n\n//Value Computed by CMake\nCMAKE_PROJECT_VERSION_PATCH:STATIC=0\n\n//Value Computed by CMake\nCMAKE_PROJECT_VERSION_TWEAK:STATIC=\n\n//Path to a program.\nCMAKE_RANLIB:FILEPATH=/usr/bin/llvm-ranlib\n\n//Path to a program.\nCMAKE_READELF:FILEPATH=/usr/bin/llvm-readelf\n\n//Flags used by the linker during the creation of shared libraries\n// during all build types.\nCMAKE_SHARED_LINKER_FLAGS:STRING=\n\n//Flags used by the linker during the creation of shared libraries\n// during DEBUG builds.\nCMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING=\n\n//Flags used by the linker during the creation of shared libraries\n// during MINSIZEREL builds.\nCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING=\n\n//Flags used by the linker during the creation of shared libraries\n// during RELEASE builds.\nCMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING=\n\n//Flags used by the linker during the creation of shared libraries\n// during RELWITHDEBINFO builds.\nCMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING=\n\n//If set, runtime paths are not added when installing shared libraries,\n// but are added when building.\nCMAKE_SKIP_INSTALL_RPATH:BOOL=NO\n\n//If set, runtime paths are not added when using shared libraries.\nCMAKE_SKIP_RPATH:BOOL=NO\n\n//Flags used by the archiver during the creation of static libraries\n// during all build types.\nCMAKE_STATIC_LINKER_FLAGS:STRING=\n\n//Flags used by the archiver during the creation of static libraries\n// during DEBUG builds.\nCMAKE_STATIC_LINKER_FLAGS_DEBUG:STRING=\n\n//Flags used by the archiver during the creation of static libraries\n// during MINSIZEREL builds.\nCMAKE_STATIC_LINKER_FLAGS_MINSIZEREL:STRING=\n\n//Flags used by the archiver during the creation of static libraries\n// during RELEASE builds.\nCMAKE_STATIC_LINKER_FLAGS_RELEASE:STRING=\n\n//Flags used by the archiver during the creation of static libraries\n// during RELWITHDEBINFO builds.\nCMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=\n\n//Path to a program.\nCMAKE_STRIP:FILEPATH=/usr/bin/llvm-strip\n\n//Path to a program.\nCMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND\n\n//If this value is on, makefiles will be generated without the\n// .SILENT directive, and all commands will be echoed to the console\n// during the make.  This is useful for debugging only. With Visual\n// Studio IDE projects all commands are done without /nologo.\nCMAKE_VERBOSE_MAKEFILE:BOOL=FALSE\n\n//Path to the coverage program that CTest uses for performing coverage\n// inspection\nCOVERAGE_COMMAND:FILEPATH=/usr/bin/gcov\n\n//Extra command line flags to pass to the coverage tool\nCOVERAGE_EXTRA_FLAGS:STRING=-l\n\n//How many times to retry timed-out CTest submissions.\nCTEST_SUBMIT_RETRY_COUNT:STRING=3\n\n//How long to wait between timed-out CTest submissions.\nCTEST_SUBMIT_RETRY_DELAY:STRING=5\n\n//OFF\nCXXFEATURECHECK_DEBUG:BOOL=OFF\n\n//Maximum time allowed before CTest will kill the test.\nDART_TESTING_TIMEOUT:STRING=1500\n\n//Directory under which to collect all populated content\nFETCHCONTENT_BASE_DIR:PATH=/home/soro/code/cpp/bring/build/clang-mold-release/_deps\n\n//Disables all attempts to download or update content and assumes\n// source dirs already exist\nFETCHCONTENT_FULLY_DISCONNECTED:BOOL=OFF\n\n//Enables QUIET option for all content population\nFETCHCONTENT_QUIET:BOOL=ON\n\n//When not empty, overrides where to find pre-populated content\n// for googletest\nFETCHCONTENT_SOURCE_DIR_GOOGLETEST:PATH=/home/soro/code/cpp/bring/build/clang-mold-debug/_deps/googletest-src\n\n//Enables UPDATE_DISCONNECTED behavior for all content population\nFETCHCONTENT_UPDATES_DISCONNECTED:BOOL=OFF\n\n//The directory containing a CMake configuration file for Folly.\nFolly_DIR:PATH=Folly_DIR-NOTFOUND\n\n//Path to a program.\nGITCOMMAND:FILEPATH=/usr/bin/git\n\n//Git command line client\nGIT_EXECUTABLE:FILEPATH=/usr/bin/git\n\n//Use Abseil and RE2. Requires Abseil and RE2 to be separately\n// added to the build.\nGTEST_HAS_ABSL:BOOL=OFF\n\n//The directory containing a CMake configuration file for GTest.\nGTest_DIR:PATH=GTest_DIR-NOTFOUND\n\n//Enable installation of googletest. (Projects embedding googletest\n// may want to turn this OFF.)\nINSTALL_GTEST:BOOL=ON\n\n//llvm filecheck\nLLVM_FILECHECK_EXE:PATH=/usr/bin/FileCheck\n\n//Command to build the project\nMAKECOMMAND:STRING=/usr/bin/cmake --build . --config \"${CTEST_CONFIGURATION_TYPE}\"\n\n//Path to the memory checking command, used for memory error detection.\nMEMORYCHECK_COMMAND:FILEPATH=MEMORYCHECK_COMMAND-NOTFOUND\n\n//File that contains suppressions for the memory checker\nMEMORYCHECK_SUPPRESSIONS_FILE:FILEPATH=\n\n//Name of the computer/site where compile is being run\nSITE:STRING=fedora\n\n//Value Computed by CMake\nbenchmark_BINARY_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release/cpp/benchmarks/_deps/benchmark\n\n//The directory containing a CMake configuration file for benchmark.\nbenchmark_DIR:PATH=benchmark_DIR-NOTFOUND\n\n//Value Computed by CMake\nbenchmark_IS_TOP_LEVEL:STATIC=OFF\n\n//Value Computed by CMake\nbenchmark_SOURCE_DIR:STATIC=/home/soro/code/cpp/bring-benchmarks/contrib/benchmark\n\n//Value Computed by CMake\nbring_BINARY_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release\n\n//Value Computed by CMake\nbring_IS_TOP_LEVEL:STATIC=ON\n\n//Value Computed by CMake\nbring_SOURCE_DIR:STATIC=/home/soro/code/cpp/bring\n\n//The directory containing a CMake configuration file for folly.\nfolly_DIR:PATH=folly_DIR-NOTFOUND\n\n//Value Computed by CMake\ngmock_BINARY_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release/_deps/googletest-build/googlemock\n\n//Value Computed by CMake\ngmock_IS_TOP_LEVEL:STATIC=OFF\n\n//Value Computed by CMake\ngmock_SOURCE_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-debug/_deps/googletest-src/googlemock\n\n//Build all of Google Mock's own tests.\ngmock_build_tests:BOOL=OFF\n\n//Value Computed by CMake\ngoogletest-distribution_BINARY_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release/_deps/googletest-build\n\n//Value Computed by CMake\ngoogletest-distribution_IS_TOP_LEVEL:STATIC=OFF\n\n//Value Computed by CMake\ngoogletest-distribution_SOURCE_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-debug/_deps/googletest-src\n\n//Value Computed by CMake\ngtest_BINARY_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-release/_deps/googletest-build/googletest\n\n//Value Computed by CMake\ngtest_IS_TOP_LEVEL:STATIC=OFF\n\n//Value Computed by CMake\ngtest_SOURCE_DIR:STATIC=/home/soro/code/cpp/bring/build/clang-mold-debug/_deps/googletest-src/googletest\n\n//Build gtest's sample programs.\ngtest_build_samples:BOOL=OFF\n\n//Build all of gtest's own tests.\ngtest_build_tests:BOOL=OFF\n\n//Disable uses of pthreads in gtest.\ngtest_disable_pthreads:BOOL=OFF\n\n//Use shared (DLL) run-time lib even when Google Test is built\n// as static lib.\ngtest_force_shared_crt:BOOL=ON\n\n//Build gtest with internal symbols hidden in shared libraries.\ngtest_hide_internal_symbols:BOOL=OFF\n\n\n########################\n# INTERNAL cache entries\n########################\n\n//ADVANCED property for variable: BENCHMARK_CXX_FLAGS_COVERAGE\nBENCHMARK_CXX_FLAGS_COVERAGE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: BENCHMARK_EXE_LINKER_FLAGS_COVERAGE\nBENCHMARK_EXE_LINKER_FLAGS_COVERAGE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: BENCHMARK_SHARED_LINKER_FLAGS_COVERAGE\nBENCHMARK_SHARED_LINKER_FLAGS_COVERAGE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_ADDR2LINE\nCMAKE_ADDR2LINE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_AR\nCMAKE_AR-ADVANCED:INTERNAL=1\n//This is the directory where this CMakeCache.txt was created\nCMAKE_CACHEFILE_DIR:INTERNAL=/home/soro/code/cpp/bring/build/clang-mold-release\n//Major version of cmake used to create the current loaded cache\nCMAKE_CACHE_MAJOR_VERSION:INTERNAL=4\n//Minor version of cmake used to create the current loaded cache\nCMAKE_CACHE_MINOR_VERSION:INTERNAL=3\n//Patch version of cmake used to create the current loaded cache\nCMAKE_CACHE_PATCH_VERSION:INTERNAL=0\n//ADVANCED property for variable: CMAKE_COLOR_MAKEFILE\nCMAKE_COLOR_MAKEFILE-ADVANCED:INTERNAL=1\n//Path to CMake executable.\nCMAKE_COMMAND:INTERNAL=/usr/bin/cmake\n//Path to cpack program executable.\nCMAKE_CPACK_COMMAND:INTERNAL=/usr/bin/cpack\n//ADVANCED property for variable: CMAKE_CTEST_COMMAND\nCMAKE_CTEST_COMMAND-ADVANCED:INTERNAL=1\n//Path to ctest program executable.\nCMAKE_CTEST_COMMAND:INTERNAL=/usr/bin/ctest\n//ADVANCED property for variable: CMAKE_CXX_COMPILER\nCMAKE_CXX_COMPILER-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_COMPILER_AR\nCMAKE_CXX_COMPILER_AR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS\nCMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_COMPILER_RANLIB\nCMAKE_CXX_COMPILER_RANLIB-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_FLAGS\nCMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_FLAGS_DEBUG\nCMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_FLAGS_MINSIZEREL\nCMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_FLAGS_RELEASE\nCMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_CXX_FLAGS_RELWITHDEBINFO\nCMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_COMPILER\nCMAKE_C_COMPILER-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_COMPILER_AR\nCMAKE_C_COMPILER_AR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_COMPILER_CLANG_SCAN_DEPS\nCMAKE_C_COMPILER_CLANG_SCAN_DEPS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_COMPILER_RANLIB\nCMAKE_C_COMPILER_RANLIB-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_FLAGS\nCMAKE_C_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_FLAGS_DEBUG\nCMAKE_C_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_FLAGS_MINSIZEREL\nCMAKE_C_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_FLAGS_RELEASE\nCMAKE_C_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_C_FLAGS_RELWITHDEBINFO\nCMAKE_C_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_DLLTOOL\nCMAKE_DLLTOOL-ADVANCED:INTERNAL=1\n//Path to cache edit program executable.\nCMAKE_EDIT_COMMAND:INTERNAL=/usr/bin/ccmake\n//Executable file format\nCMAKE_EXECUTABLE_FORMAT:INTERNAL=ELF\n//ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS\nCMAKE_EXE_LINKER_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS_DEBUG\nCMAKE_EXE_LINKER_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS_MINSIZEREL\nCMAKE_EXE_LINKER_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS_RELEASE\nCMAKE_EXE_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO\nCMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_EXPORT_COMPILE_COMMANDS\nCMAKE_EXPORT_COMPILE_COMMANDS-ADVANCED:INTERNAL=1\n//Name of external makefile project generator.\nCMAKE_EXTRA_GENERATOR:INTERNAL=\n//Name of generator.\nCMAKE_GENERATOR:INTERNAL=Unix Makefiles\n//Generator instance identifier.\nCMAKE_GENERATOR_INSTANCE:INTERNAL=\n//Name of generator platform.\nCMAKE_GENERATOR_PLATFORM:INTERNAL=\n//Name of generator toolset.\nCMAKE_GENERATOR_TOOLSET:INTERNAL=\n//Test CMAKE_HAVE_LIBC_PTHREAD\nCMAKE_HAVE_LIBC_PTHREAD:INTERNAL=1\n//Source directory with the top level CMakeLists.txt file for this\n// project\nCMAKE_HOME_DIRECTORY:INTERNAL=/home/soro/code/cpp/bring\n//ADVANCED property for variable: CMAKE_INSTALL_BINDIR\nCMAKE_INSTALL_BINDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_DATADIR\nCMAKE_INSTALL_DATADIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_DATAROOTDIR\nCMAKE_INSTALL_DATAROOTDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_DOCDIR\nCMAKE_INSTALL_DOCDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_INCLUDEDIR\nCMAKE_INSTALL_INCLUDEDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_INFODIR\nCMAKE_INSTALL_INFODIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_LIBDIR\nCMAKE_INSTALL_LIBDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_LIBEXECDIR\nCMAKE_INSTALL_LIBEXECDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_LOCALEDIR\nCMAKE_INSTALL_LOCALEDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_LOCALSTATEDIR\nCMAKE_INSTALL_LOCALSTATEDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_MANDIR\nCMAKE_INSTALL_MANDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_OLDINCLUDEDIR\nCMAKE_INSTALL_OLDINCLUDEDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_RUNSTATEDIR\nCMAKE_INSTALL_RUNSTATEDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_SBINDIR\nCMAKE_INSTALL_SBINDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_INSTALL_SHAREDSTATEDIR\nCMAKE_INSTALL_SHAREDSTATEDIR-ADVANCED:INTERNAL=1\n//Install .so files without execute permission.\nCMAKE_INSTALL_SO_NO_EXE:INTERNAL=0\n//ADVANCED property for variable: CMAKE_INSTALL_SYSCONFDIR\nCMAKE_INSTALL_SYSCONFDIR-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_LINKER\nCMAKE_LINKER-ADVANCED:INTERNAL=1\n//Name of CMakeLists files to read\nCMAKE_LIST_FILE_NAME:INTERNAL=CMakeLists.txt\n//ADVANCED property for variable: CMAKE_MAKE_PROGRAM\nCMAKE_MAKE_PROGRAM-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS\nCMAKE_MODULE_LINKER_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_DEBUG\nCMAKE_MODULE_LINKER_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL\nCMAKE_MODULE_LINKER_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_RELEASE\nCMAKE_MODULE_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO\nCMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_NM\nCMAKE_NM-ADVANCED:INTERNAL=1\n//number of local generators\nCMAKE_NUMBER_OF_MAKEFILES:INTERNAL=7\n//ADVANCED property for variable: CMAKE_OBJCOPY\nCMAKE_OBJCOPY-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_OBJDUMP\nCMAKE_OBJDUMP-ADVANCED:INTERNAL=1\n//Platform information initialized\nCMAKE_PLATFORM_INFO_INITIALIZED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_RANLIB\nCMAKE_RANLIB-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_READELF\nCMAKE_READELF-ADVANCED:INTERNAL=1\n//Path to CMake installation.\nCMAKE_ROOT:INTERNAL=/usr/share/cmake\n//ADVANCED property for variable: CMAKE_SHARED_LINKER_FLAGS\nCMAKE_SHARED_LINKER_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SHARED_LINKER_FLAGS_DEBUG\nCMAKE_SHARED_LINKER_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL\nCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SHARED_LINKER_FLAGS_RELEASE\nCMAKE_SHARED_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO\nCMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SKIP_INSTALL_RPATH\nCMAKE_SKIP_INSTALL_RPATH-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_SKIP_RPATH\nCMAKE_SKIP_RPATH-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STATIC_LINKER_FLAGS\nCMAKE_STATIC_LINKER_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STATIC_LINKER_FLAGS_DEBUG\nCMAKE_STATIC_LINKER_FLAGS_DEBUG-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL\nCMAKE_STATIC_LINKER_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STATIC_LINKER_FLAGS_RELEASE\nCMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO\nCMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_STRIP\nCMAKE_STRIP-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CMAKE_TAPI\nCMAKE_TAPI-ADVANCED:INTERNAL=1\n//uname command\nCMAKE_UNAME:INTERNAL=/usr/bin/uname\n//ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE\nCMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1\n//Result of TRY_COMPILE\nCOMPILE_HAVE_GNU_POSIX_REGEX:INTERNAL=FALSE\n//Result of TRY_COMPILE\nCOMPILE_HAVE_POSIX_REGEX:INTERNAL=TRUE\n//Result of TRY_COMPILE\nCOMPILE_HAVE_PTHREAD_AFFINITY:INTERNAL=TRUE\n//Result of TRY_COMPILE\nCOMPILE_HAVE_STD_REGEX:INTERNAL=TRUE\n//Result of TRY_COMPILE\nCOMPILE_HAVE_STEADY_CLOCK:INTERNAL=TRUE\n//Result of TRY_COMPILE\nCOMPILE_HAVE_THREAD_SAFETY_ATTRIBUTES:INTERNAL=TRUE\n//ADVANCED property for variable: COVERAGE_COMMAND\nCOVERAGE_COMMAND-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: COVERAGE_EXTRA_FLAGS\nCOVERAGE_EXTRA_FLAGS-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CTEST_SUBMIT_RETRY_COUNT\nCTEST_SUBMIT_RETRY_COUNT-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: CTEST_SUBMIT_RETRY_DELAY\nCTEST_SUBMIT_RETRY_DELAY-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: DART_TESTING_TIMEOUT\nDART_TESTING_TIMEOUT-ADVANCED:INTERNAL=1\n//Details about finding Git\nFIND_PACKAGE_MESSAGE_DETAILS_Git:INTERNAL=[/usr/bin/git][v2.56.0()]\n//Details about finding Python3\nFIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[/usr/bin/python3.14][found components: Interpreter ][v3.14.8()]\n//Details about finding Threads\nFIND_PACKAGE_MESSAGE_DETAILS_Threads:INTERNAL=[TRUE][v()]\n//ADVANCED property for variable: GITCOMMAND\nGITCOMMAND-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: GIT_EXECUTABLE\nGIT_EXECUTABLE-ADVANCED:INTERNAL=1\n//Test HAVE_CXX_FLAG_COVERAGE\nHAVE_CXX_FLAG_COVERAGE:INTERNAL=1\n//Test HAVE_CXX_FLAG_FSTRICT_ALIASING\nHAVE_CXX_FLAG_FSTRICT_ALIASING:INTERNAL=1\n//Test HAVE_CXX_FLAG_PEDANTIC\nHAVE_CXX_FLAG_PEDANTIC:INTERNAL=1\n//Test HAVE_CXX_FLAG_PEDANTIC_ERRORS\nHAVE_CXX_FLAG_PEDANTIC_ERRORS:INTERNAL=1\n//Test HAVE_CXX_FLAG_WALL\nHAVE_CXX_FLAG_WALL:INTERNAL=1\n//Test HAVE_CXX_FLAG_WCONVERSION\nHAVE_CXX_FLAG_WCONVERSION:INTERNAL=1\n//Test HAVE_CXX_FLAG_WERROR\nHAVE_CXX_FLAG_WERROR:INTERNAL=1\n//Test HAVE_CXX_FLAG_WEXTRA\nHAVE_CXX_FLAG_WEXTRA:INTERNAL=1\n//Test HAVE_CXX_FLAG_WFLOAT_EQUAL\nHAVE_CXX_FLAG_WFLOAT_EQUAL:INTERNAL=1\n//Test HAVE_CXX_FLAG_WFORMAT_2\nHAVE_CXX_FLAG_WFORMAT_2:INTERNAL=1\n//Test HAVE_CXX_FLAG_WNO_DEPRECATED\nHAVE_CXX_FLAG_WNO_DEPRECATED:INTERNAL=1\n//Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS\nHAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS:INTERNAL=1\n//Test HAVE_CXX_FLAG_WOLD_STYLE_CAST\nHAVE_CXX_FLAG_WOLD_STYLE_CAST:INTERNAL=1\n//Test HAVE_CXX_FLAG_WSHADOW\nHAVE_CXX_FLAG_WSHADOW:INTERNAL=1\n//Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32\nHAVE_CXX_FLAG_WSHORTEN_64_TO_32:INTERNAL=1\n//Test HAVE_CXX_FLAG_WSTRICT_ALIASING\nHAVE_CXX_FLAG_WSTRICT_ALIASING:INTERNAL=1\n//Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE\nHAVE_CXX_FLAG_WSUGGEST_OVERRIDE:INTERNAL=1\n//Test HAVE_CXX_FLAG_WTHREAD_SAFETY\nHAVE_CXX_FLAG_WTHREAD_SAFETY:INTERNAL=1\nHAVE_GNU_POSIX_REGEX:INTERNAL=0\n//Have library rt\nHAVE_LIB_RT:INTERNAL=1\nHAVE_POSIX_REGEX:INTERNAL=1\nHAVE_PTHREAD_AFFINITY:INTERNAL=1\nHAVE_STD_REGEX:INTERNAL=1\nHAVE_STEADY_CLOCK:INTERNAL=1\nHAVE_THREAD_SAFETY_ATTRIBUTES:INTERNAL=1\n//ADVANCED property for variable: MAKECOMMAND\nMAKECOMMAND-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: MEMORYCHECK_COMMAND\nMEMORYCHECK_COMMAND-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: MEMORYCHECK_SUPPRESSIONS_FILE\nMEMORYCHECK_SUPPRESSIONS_FILE-ADVANCED:INTERNAL=1\n//Result of try_run()\nRUN_HAVE_POSIX_REGEX:INTERNAL=0\n//Result of try_run()\nRUN_HAVE_PTHREAD_AFFINITY:INTERNAL=0\n//Result of try_run()\nRUN_HAVE_STD_REGEX:INTERNAL=0\n//Result of try_run()\nRUN_HAVE_STEADY_CLOCK:INTERNAL=0\n//Result of try_run()\nRUN_HAVE_THREAD_SAFETY_ATTRIBUTES:INTERNAL=0\n//ADVANCED property for variable: SITE\nSITE-ADVANCED:INTERNAL=1\n//CMAKE_INSTALL_PREFIX during last run\n_GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=/usr/local\n//Compiler reason failure\n_Python3_Compiler_REASON_FAILURE:INTERNAL=\n//Development reason failure\n_Python3_Development_REASON_FAILURE:INTERNAL=\n//Path to a program.\n_Python3_EXECUTABLE:INTERNAL=/usr/bin/python3.14\n//Python3 Properties\n_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;14;8;64;32;<none>;cpython-314-x86_64-linux-gnu;abi3;/usr/lib64/python3.14;/usr/local/lib64/python3.14;/usr/local/lib/python3.14/site-packages;/usr/local/lib64/python3.14/site-packages\n_Python3_INTERPRETER_SIGNATURE:INTERNAL=5da1bc9426cdb93bc62bc48997978eb2\n//NumPy reason failure\n_Python3_NumPy_REASON_FAILURE:INTERNAL=\ncmake_package_name:INTERNAL=GTest\ngenerated_dir:INTERNAL=/home/soro/code/cpp/bring/build/clang-mold-release/_deps/googletest-build/googletest/generated\n//ADVANCED property for variable: gmock_build_tests\ngmock_build_tests-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: gtest_build_samples\ngtest_build_samples-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: gtest_build_tests\ngtest_build_tests-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: gtest_disable_pthreads\ngtest_disable_pthreads-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: gtest_force_shared_crt\ngtest_force_shared_crt-ADVANCED:INTERNAL=1\n//ADVANCED property for variable: gtest_hide_internal_symbols\ngtest_hide_internal_symbols-ADVANCED:INTERNAL=1\ntargets_export_name:INTERNAL=GTestTargets",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800H with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4487.233\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2258.216\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 4477.088\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2288.847\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2248.238\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2250.405\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2047.943\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 12\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2124.907\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 13\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 14\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 2233.030\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 15\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 68\nmodel name\t: AMD Ryzen 7 6800U with Radeon Graphics\nstepping\t: 1\nmicrocode\t: 0xa404108\ncpu MHz\t\t: 1091.894\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 5390.13\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]",
+  "load_before": [
+    1.5107421875,
+    1.34716796875,
+    1.10888671875
+  ],
+  "finished_utc": "2026-10-08T22:02:49.451079+00:00",
+  "load_after": [
+    6.515625,
+    2.7119140625,
+    1.61083984375
+  ],
+  "interpretation_status": "Contended exploratory runs: do not use timings to rank designs.",
+  "known_background_work": "User subsequently reported concurrent OpenROAD circuit layout work. Further timed runs were stopped."
+}

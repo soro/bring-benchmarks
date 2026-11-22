@@ -1,0 +1,249 @@
+[
+  {
+    "compiler": "g++",
+    "case": 0,
+    "stack_memory_instructions": [
+      "lea\trcx, [rsp-72]",
+      "mov\tQWORD PTR [rsp-72], rsi",
+      "mov\tQWORD PTR [rsp-56], rax",
+      "mov\tQWORD PTR [rsp-48], rax",
+      "mov\tQWORD PTR [rsp-40], rax",
+      "mov\tQWORD PTR [rsp-32], rax",
+      "mov\tQWORD PTR [rsp-64], r8",
+      "mov\tQWORD PTR [rsp-16], rsi",
+      "mov\tQWORD PTR [rsp-24], rax"
+    ],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=0",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case0.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "g++",
+    "case": 1,
+    "stack_memory_instructions": [
+      "lea\trcx, [rsp-72]",
+      "mov\tQWORD PTR [rsp-72], rsi",
+      "mov\tQWORD PTR [rsp-56], rax",
+      "mov\tQWORD PTR [rsp-48], rax",
+      "mov\tQWORD PTR [rsp-40], rax",
+      "mov\tQWORD PTR [rsp-32], rax",
+      "mov\tQWORD PTR [rsp-64], r8",
+      "mov\tQWORD PTR [rsp-16], rsi",
+      "mov\tQWORD PTR [rsp-24], rax"
+    ],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=1",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case1.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "g++",
+    "case": 2,
+    "stack_memory_instructions": [],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=2",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case2.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "g++",
+    "case": 3,
+    "stack_memory_instructions": [],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=3",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case3.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "g++",
+    "case": 4,
+    "stack_memory_instructions": [],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=4",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case4.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "g++",
+    "case": 5,
+    "stack_memory_instructions": [
+      "mov\tQWORD PTR [rsp], rbx",
+      "mov\tQWORD PTR [rsp+8], rbp",
+      "mov\trbp, QWORD PTR [rsp+8]",
+      "mov\trbx, QWORD PTR [rsp]"
+    ],
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=5",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/g++-case5.s",
+      "-fdump-tree-sra-details"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 0,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=0",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case0.s"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 1,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=1",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case1.s"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 2,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=2",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case2.s"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 3,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=3",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case3.s"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 4,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=4",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case4.s"
+    ]
+  },
+  {
+    "compiler": "clang++",
+    "case": 5,
+    "stack_memory_instructions": [],
+    "command": [
+      "clang++",
+      "-std=c++23",
+      "-O3",
+      "-DNDEBUG",
+      "-DBRING_PAYLOAD_CASE=5",
+      "-Icpp/implementations/include",
+      "-S",
+      "-masm=intel",
+      "cpp/benchmarks/spsc_payload_codegen.cpp",
+      "-o",
+      "/tmp/bring-candidate-evaluation/api/isolated/clang++-case5.s"
+    ]
+  }
+]

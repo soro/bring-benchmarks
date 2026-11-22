@@ -1,0 +1,632 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.300281861,
+    "outer_seconds": 0.301252334,
+    "process_cpu_seconds": 0.598629,
+    "publications_per_second": 55871559.9541,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "publications_per_second": 103855560.01475365,
+    "seconds": 0.16154374400000002,
+    "checksum_checked_by_harness": true,
+    "driver": "google",
+    "kind": "spmc2",
+    "command": [
+      "build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:1/capacity:16384/segments:2/",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast-audit/google-1.json",
+      "--benchmark_out_format=json"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.157399271,
+    "outer_seconds": 0.157641278,
+    "process_cpu_seconds": 0.313846,
+    "publications_per_second": 106590176.012,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.159433962,
+    "outer_seconds": 0.161444628,
+    "process_cpu_seconds": 0.317524,
+    "publications_per_second": 105229875.677,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.046455748,
+    "outer_seconds": 0.048067621,
+    "process_cpu_seconds": 0.094064,
+    "publications_per_second": 361144028.937,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "publications_per_second": 120563368.97820061,
+    "seconds": 0.139156828,
+    "checksum_checked_by_harness": true,
+    "driver": "google",
+    "kind": "spmc2",
+    "command": [
+      "build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:1/capacity:16384/segments:2/",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast-audit/google-5.json",
+      "--benchmark_out_format=json"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.136979908,
+    "outer_seconds": 0.137269345,
+    "process_cpu_seconds": 0.273087,
+    "publications_per_second": 122479393.109,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.162045341,
+    "outer_seconds": 0.162305382,
+    "process_cpu_seconds": 0.323133,
+    "publications_per_second": 103534084.328,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.160604972,
+    "outer_seconds": 0.161454636,
+    "process_cpu_seconds": 0.320706,
+    "publications_per_second": 104462619.003,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.185582459,
+    "outer_seconds": 0.186354387,
+    "process_cpu_seconds": 0.370592,
+    "publications_per_second": 90403026.7214,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "publications_per_second": 94467056.83005174,
+    "seconds": 0.177598589,
+    "checksum_checked_by_harness": true,
+    "driver": "google",
+    "kind": "spmc2",
+    "command": [
+      "build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:1/capacity:16384/segments:2/",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast-audit/google-10.json",
+      "--benchmark_out_format=json"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.20270566,
+    "outer_seconds": 0.203062483,
+    "process_cpu_seconds": 0.403127,
+    "publications_per_second": 82766391.4269,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.0459374,
+    "outer_seconds": 0.047144829,
+    "process_cpu_seconds": 0.092665,
+    "publications_per_second": 365219102.518,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.048061399,
+    "outer_seconds": 0.0492381,
+    "process_cpu_seconds": 0.096867,
+    "publications_per_second": 349078810.627,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.24185652,
+    "outer_seconds": 0.242336566,
+    "process_cpu_seconds": 0.482312,
+    "publications_per_second": 69368466.891,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.239677747,
+    "outer_seconds": 0.240088283,
+    "process_cpu_seconds": 0.478214,
+    "publications_per_second": 69999055.8573,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.215221054,
+    "outer_seconds": 0.215524527,
+    "process_cpu_seconds": 0.429334,
+    "publications_per_second": 77953414.3532,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "publications_per_second": 75141864.77805886,
+    "seconds": 0.223273884,
+    "checksum_checked_by_harness": true,
+    "driver": "google",
+    "kind": "spmc2",
+    "command": [
+      "build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:1/capacity:16384/segments:2/",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast-audit/google-17.json",
+      "--benchmark_out_format=json"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.225740079,
+    "outer_seconds": 0.226212641,
+    "process_cpu_seconds": 0.450394,
+    "publications_per_second": 74320945.0192,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spaced2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.047468169,
+    "outer_seconds": 0.048619853,
+    "process_cpu_seconds": 0.095663,
+    "publications_per_second": 353441397.75,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.235582648,
+    "outer_seconds": 0.236306524,
+    "process_cpu_seconds": 0.470404,
+    "publications_per_second": 71215839.2922,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.250128294,
+    "outer_seconds": 0.250904368,
+    "process_cpu_seconds": 0.499466,
+    "publications_per_second": 67074443.0056,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/compact",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.237012105,
+    "outer_seconds": 0.237423963,
+    "process_cpu_seconds": 0.472916,
+    "publications_per_second": 70786325.4495,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "spmc2",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "publications_per_second": 71660746.90398015,
+    "seconds": 0.234120027,
+    "checksum_checked_by_harness": true,
+    "driver": "google",
+    "kind": "spmc2",
+    "command": [
+      "build/clang-mold-release/cpp/benchmarks/comparisons/benchmark_spmc_queue",
+      "--benchmark_filter=MultiReader/readers:1/capacity:16384/segments:2/",
+      "--benchmark_min_time=1x",
+      "--benchmark_out=docs/benchmarks/results/2026-10-09-broadcast-audit/google-23.json",
+      "--benchmark_out_format=json"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 16777216,
+    "readers": 1,
+    "seconds": 0.046096741,
+    "outer_seconds": 0.047287679,
+    "process_cpu_seconds": 0.093004,
+    "publications_per_second": 363956662.359,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 16777216,
+        "checksum": 1125900309495808,
+        "retries": 0
+      }
+    ],
+    "driver": "native",
+    "command": [
+      "/tmp/bring-broadcast-audit/native",
+      "disruptor",
+      "16777216",
+      "0,2",
+      "0"
+    ]
+  }
+]

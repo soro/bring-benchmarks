@@ -1,0 +1,63 @@
+Running main() from /home/soro/code/cpp/bring/build/clang-mold-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+
+Repeating all tests (iteration 1) . . .
+
+Note: Google Test filter = BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BroadcastHarness
+[ RUN      ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[       OK ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure (521 ms)
+[----------] 1 test from BroadcastHarness (521 ms total)
+
+[==========] 1 test from 1 test suite ran. (521 ms total)
+[  PASSED  ] 1 test.
+
+Repeating all tests (iteration 2) . . .
+
+Note: Google Test filter = BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[==========] Running 1 test from 1 test suite.
+[----------] 1 test from BroadcastHarness
+[ RUN      ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[       OK ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure (1 ms)
+[----------] 1 test from BroadcastHarness (1 ms total)
+
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+
+Repeating all tests (iteration 3) . . .
+
+Note: Google Test filter = BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[==========] Running 1 test from 1 test suite.
+[----------] 1 test from BroadcastHarness
+[ RUN      ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[       OK ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure (1 ms)
+[----------] 1 test from BroadcastHarness (1 ms total)
+
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+
+Repeating all tests (iteration 4) . . .
+
+Note: Google Test filter = BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[==========] Running 1 test from 1 test suite.
+[----------] 1 test from BroadcastHarness
+[ RUN      ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[       OK ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure (1 ms)
+[----------] 1 test from BroadcastHarness (1 ms total)
+
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+
+Repeating all tests (iteration 5) . . .
+
+Note: Google Test filter = BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[==========] Running 1 test from 1 test suite.
+[----------] 1 test from BroadcastHarness
+[ RUN      ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure
+[       OK ] BroadcastHarness.RestoresAffinityOnSuccessAndFailure (0 ms)
+[----------] 1 test from BroadcastHarness (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.

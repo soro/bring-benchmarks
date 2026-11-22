@@ -1,0 +1,578 @@
+[
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.692320951,
+    "outer_seconds": 0.693358881,
+    "process_cpu_seconds": 1.37951,
+    "publications_per_second": 48466584.6838,
+    "writer_retries": 13161,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 18398362,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 13628169,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 4770193,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-compact",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.494615865,
+    "outer_seconds": 0.495318182,
+    "process_cpu_seconds": 0.986973,
+    "publications_per_second": 67839376.7252,
+    "writer_retries": 622,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 17589597,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 13592974,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 3996623,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-compact",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.438861737,
+    "outer_seconds": 0.440115033,
+    "process_cpu_seconds": 0.875429,
+    "publications_per_second": 76457866.2733,
+    "writer_retries": 34556,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 14201803,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 11760465,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 2441338,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.493747396,
+    "outer_seconds": 0.49414696,
+    "process_cpu_seconds": 0.984087,
+    "publications_per_second": 67958701.7002,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 16611860,
+          "coarse_hits": 2327803,
+          "fine_loads": 14284057,
+          "fine_hits": 10113215,
+          "windows": 12441018,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 4170842,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spaced2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.441711356,
+    "outer_seconds": 0.443288543,
+    "process_cpu_seconds": 0.88128,
+    "publications_per_second": 75964612.5104,
+    "writer_retries": 222409,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 14108886,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 11911462,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 2197424,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.452678377,
+    "outer_seconds": 0.453864336,
+    "process_cpu_seconds": 0.903016,
+    "publications_per_second": 74124220.8704,
+    "writer_retries": 194094,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 14499884,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 12245801,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 2254083,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.489573237,
+    "outer_seconds": 0.489980887,
+    "process_cpu_seconds": 0.976557,
+    "publications_per_second": 68538125.5839,
+    "writer_retries": 90289,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 17877593,
+          "coarse_hits": 2396876,
+          "fine_loads": 15480717,
+          "fine_hits": 10026084,
+          "windows": 12422960,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 5454633,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spmc2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "disruptor",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.500266502,
+    "outer_seconds": 0.501007119,
+    "process_cpu_seconds": 0.997936,
+    "publications_per_second": 67073113.7621,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 64,
+    "disruptor_ring_bytes": 1048704,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 17500344,
+          "coarse_hits": 0,
+          "fine_loads": 0,
+          "fine_hits": 0,
+          "windows": 13640648,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 0,
+          "retries": 3859696,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-compact",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-compact",
+      "disruptor",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.487518519,
+    "outer_seconds": 0.487846077,
+    "process_cpu_seconds": 0.971768,
+    "publications_per_second": 68826989.5241,
+    "writer_retries": 280209,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 17798535,
+          "coarse_hits": 2333925,
+          "fine_loads": 15464610,
+          "fine_hits": 9969976,
+          "windows": 12303901,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 5494634,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spmc2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spmc2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.490900051,
+    "outer_seconds": 0.491235214,
+    "process_cpu_seconds": 0.978937,
+    "publications_per_second": 68352879.4337,
+    "writer_retries": 194888,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 18155686,
+          "coarse_hits": 2388451,
+          "fine_loads": 15767235,
+          "fine_hits": 10074198,
+          "windows": 12462649,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 5693037,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spmc2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.472450116,
+    "outer_seconds": 0.47292343,
+    "process_cpu_seconds": 0.942169,
+    "publications_per_second": 71022169.0368,
+    "writer_retries": 235620,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 15848163,
+          "coarse_hits": 2242687,
+          "fine_loads": 13605476,
+          "fine_hits": 9746817,
+          "windows": 11989504,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 3858659,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spaced2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  },
+  {
+    "kind": "spaced2",
+    "validate": false,
+    "messages": 33554432,
+    "readers": 1,
+    "seconds": 0.32903729,
+    "outer_seconds": 0.329426024,
+    "process_cpu_seconds": 0.656118,
+    "publications_per_second": 101977596.521,
+    "writer_retries": 0,
+    "disruptor_slot_bytes": 128,
+    "disruptor_ring_bytes": 2097280,
+    "reader_results": [
+      {
+        "count": 33554432,
+        "checksum": 4503600432676864,
+        "retries": 0,
+        "metrics": {
+          "refreshes": 10275723,
+          "coarse_hits": 1479025,
+          "fine_loads": 8796698,
+          "fine_hits": 6127843,
+          "windows": 7606868,
+          "items": 0,
+          "max_window": 0,
+          "transfers": 4095,
+          "retries": 2668855,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "driver": "light-native",
+    "command": [
+      "/tmp/bring-broadcast-audit/light-native",
+      "spaced2",
+      "33554432",
+      "0,2",
+      "0"
+    ]
+  }
+]
