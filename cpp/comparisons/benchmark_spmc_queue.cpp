@@ -1,4 +1,4 @@
-#include "bring/queues/spmc/spmc_queue.hpp"
+#include "../queues/spmc/spmc_broadcast_queue.hpp"
 #include "broadcast_adapters.hpp"
 #include "broadcast_benchmark.hpp"
 
@@ -7,7 +7,7 @@ using namespace broadcast_bench;
 template <std::size_t Capacity, std::size_t Segments> static void measure_spmc(benchmark::State &state, std::size_t readers)
 {
     constexpr bring::QueueOptions options{.reclamation_segments = Segments, .publication_block = 8};
-    measure<SpmcAdapter<bring::SpmcQueue<Payload, Capacity, options>>>(state, readers);
+    measure<SpmcAdapter<SpmcBroadcastQueue<Payload, Capacity, options>>>(state, readers);
 }
 
 static void BM_Spmc_MultiReader(benchmark::State &state)

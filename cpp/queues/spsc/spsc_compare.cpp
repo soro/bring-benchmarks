@@ -1,6 +1,6 @@
 #include "bring/queues/spsc/banked_spsc_queue.hpp"
 #include "bring/queues/spsc/two_tier_spsc_queue.hpp"
-#include "bring/queues/spmc/spmc_queue.hpp"
+#include "../spmc/spmc_broadcast_queue.hpp"
 #include "../../reader_padding.hpp"
 
 #ifdef BRING_HAS_BLOCK_BOUNDED_QUEUE
@@ -404,7 +404,7 @@ template <std::size_t Words, std::size_t Capacity, std::size_t Block> int public
     if (c.implementation == "dual")
         return run<bring::TwoTierSpscQueue<Payload<Words>, Capacity, options>, Words>(c);
     if (c.implementation == "spmc-one-reader")
-        return run<bring::SpmcQueue<Payload<Words>, Capacity, options>, Words, true>(c);
+        return run<broadcast_bench::SpmcBroadcastQueue<Payload<Words>, Capacity, options>, Words, true>(c);
     using Banked = bring::BankedSpscQueue<Payload<Words>, Capacity, options>;
     static_assert(Banked::publication_metadata_bytes == 8 * Banked::cache_line_size);
     return run<Banked, Words>(c);
