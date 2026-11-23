@@ -33,14 +33,12 @@ python3 cpp/buffers/spmc/run_spmc_byte_comparison.py --binary "$bench" --cpus 2,
 
 Use CPU numbers from different physical cores on the measurement machine.
 
-The SPSC comparisons include controls for two specific questions. The
-[`single` queue](cpp/queues/spsc/spsc_compare.cpp) fixes the bank count at one
-to measure the cost and benefit of rotating publication. The
-[`byte` and `byte-wide` buffers](cpp/buffers/spsc/spsc_byte_compare.cpp)
-select banks by byte offset to compare that policy with record-based banking.
-These cases instantiate implementation details from the pinned Bring headers.
-If those details change, the recorded pair of commits still builds the original
-experiment. Applications can use the public queue and buffer types independently.
+The SPSC queue driver compares banked and two-tier publication. The byte-buffer
+driver compares computed and cached segment addresses, with optional Aeron and
+Quill baselines. The broadcast byte-buffer driver compares size-weighted and
+inline publication with optional Tango. The MPMC driver compares both masked
+queues with the repaired block-bounded queue and the Disruptor worker pool.
+[Workloads and dependency versions](docs/VERSIONS.md)
 
 ## Rust
 
@@ -61,17 +59,9 @@ python3 rust/run_spsc.py --output /tmp/bring-rust-spsc.json -- \
 The runner records every trial, the two Git revisions and dirty flags, source
 and binary hashes, compiler version and workload settings in the output JSON.
 Use `--bring-source /path/to/bring` before `--` for a local library override.
-Benchmark commit `ec319ee` retains the retired Rust controls and their library pin.
 
-## Reproducing earlier experiments
+## Measurements
 
-[Measurements](docs/results/) and [the June Rust workload](docs/SPSC_CONSUMER_WORK_RESULTS.md)
-retain their original inputs. Execute archived scripts from the Bring revision
-specified by their report. For the November byte-buffer experiments:
-
-```sh
-git -C deps/bring worktree add --detach /tmp/bring-byte-experiments 4cd424c
-cd /tmp/bring-byte-experiments
-```
-
-Bring commit `93763ed` preserves the earlier fixed-size queue experiments.
+The [measurement reports](docs/results/README.md) record the workloads and revisions
+used for the published numbers. Generate new measurements against the pinned
+library or an explicitly selected development checkout.

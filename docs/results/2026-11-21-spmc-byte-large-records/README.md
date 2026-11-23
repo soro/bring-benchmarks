@@ -1,11 +1,14 @@
 # How reader work changes byte broadcast throughput
 
+This November 2026 run used an experimental harness. Adaptive (`adapt128`)
+is the size-weighted policy in the current comparison. The record-banked and two-tier broadcast byte buffers in this report are historical controls.
+
 The earlier comparison found a large Tango lead over Bring's record-banked
 publisher on the mixed trace with four readers. Its large-record trials
 gave every reader either zero or sixteen NOPs. Matching each reader to its own
 writer reverses that result on this host. Tango retains a smaller lead over
-the current record-banked implementation on fixed 508-byte records.
-[Earlier measurements](../2026-11-21-spmc-byte-tango/README.md)
+the eight-record banked control on fixed 508-byte records.
+[Earlier measurements](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/benchmarks/results/2026-11-21-spmc-byte-tango/README.md)
 
 ## Current implementations
 
@@ -118,7 +121,7 @@ control runs **the same extra-store writer** and checks the appropriate bank
 when it exhausts its cached prefix. It then reads the existing descriptor for
 the payload location and length. Both controls preserve individual publication,
 layout, and credit return. Their padding schedules are calibrated separately.
-[Probe sources and build instructions](probes.tar.gz)
+[Probe sources and build instructions](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/benchmarks/results/2026-11-21-spmc-byte-large-records/probes.tar.gz)
 
 The Bring prototype advances a local bank phase by one for encoded frames
 smaller than 128 bytes and by four for larger frames. It selects one of eight
@@ -156,7 +159,7 @@ Both visit exactly the same sequence of banks at this size. Their different
 instruction streams and endpoint pacing therefore account for part of the
 gain. Fixed two-record groups did particularly well on matched mixed sizes and
 particularly poorly on four-byte records. For one matched reader on placement A
-the 508-byte rates were 47.5 / 54.6 / 53.5 M/s for current banking / adaptive /
+the 508-byte rates were 47.5 / 54.6 / 53.5 M/s for eight-record banking / adaptive /
 Tango. For two readers they were 30.8 / 45.8 / 32.1 M/s. An application replay that
 does useful payload processing would be a better basis for choosing a public
 default.
@@ -212,7 +215,7 @@ With the pinned Tango configuration, descriptors occupy 32 bytes and
 `fd_mcache_line_idx` puts consecutive descriptors next to each other. The
 writer moves to a new 64-byte publication line every two records. Each
 descriptor supplies the sequence, payload location and length. Bring's
-default writer updates one bank line eight times, while a reader at the tail
+eight-record writer updates one bank line eight times, while a reader at the tail
 checks that bank for a new byte end. On 508-byte records the respective
 publication-line intervals cover 1 KiB and 4 KiB of frame traffic. In the
 unpadded diagnostic each successful Bring refresh authorized just 1.32
@@ -235,34 +238,4 @@ amortized over all published records. Reader threads are excluded. Throughput
 uses the timed phase through the last delivery as above. Every event ran for
 100% of its enabled time. [Raw writer counters and throughput](508-writer-counters.jsonl.gz)
 
-## Reproduce
-
-Commit `4cd424c` preserves the source layout used by these commands. [Worktree instructions](../../../README.md#reproducing-earlier-experiments)
-
-Build the optional Tango benchmark using the [native build instructions](../2026-11-21-spmc-byte-tango/README.md#reproduce).
-From the repository root, select the executable built with those flags and
-cores available on your system. The runner checks the executable hash, libc,
-resolved copy implementation, publication mode, geometry and observed phase
-counts. The shipped native calibration applies to the recorded binary. To
-calibrate another build with user-mode PMU and child tracing enabled on Linux
-x86-64, and run the same set of workloads:
-
-```sh
-bench=/tmp/bring-byte-bench/cpp/benchmarks/spmc_byte_compare
-python3 cpp/benchmarks/calibrate_spmc_byte_padding.py --binary "$bench" \
-    --cpus 12,14 --output "$bench.calibration.json"
-python3 cpp/benchmarks/run_spmc_byte_comparison.py --binary "$bench" \
-    --cpus 2,4,6,8,10 --policies record two-tier tango --output placement-a.jsonl
-python3 cpp/benchmarks/run_spmc_byte_comparison.py --binary "$bench" \
-    --cpus 0,10,12,14,2 --policies record two-tier tango --output placement-b.jsonl
-```
-
-The [probe archive](probes.tar.gz) contains the measured harness and byte-ring
-sources. Its `native` target reconstructs the original three-policy benchmark
-and its `combined` target reconstructs the experimental comparison. On the
-measurement host both reproduced the executable hashes in their calibration
-files. Calibrate each policy if building with a different toolchain.
-The experimental four-reader runs used `--readers 4 --policies record fixed2
-adapt128 tango tango-extra-store tango-bank --rounds 6` on both placements.
-The additional one- and two-reader probe used `--readers 1 2 --policies record
-adapt128 tango --reader-padding writer+1` on placement A.
+Bring commit `4cd424c` preserves the harness and controls for this run. [Recorded reproduction commands](https://github.com/soro/bring/blob/4cd424cb8edde897078d531b8302aa9bd0529c55/docs/benchmarks/results/2026-11-21-spmc-byte-large-records/README.md) · [Current benchmark inputs](../../VERSIONS.md)

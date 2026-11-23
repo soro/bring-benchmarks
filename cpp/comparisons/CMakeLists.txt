@@ -7,7 +7,6 @@ function(bring_add_broadcast_benchmark target source)
 endfunction()
 
 bring_add_broadcast_benchmark(benchmark_spmc_queue benchmark_spmc_queue.cpp)
-bring_add_broadcast_benchmark(benchmark_optimized_broadcast_buffer benchmark_optimized_broadcast_buffer.cpp)
 
 set(BRING_DISRUPTOR_INCLUDE "${BRING_BENCHMARKS_DISRUPTOR_SOURCE_DIR}/include")
 if(BRING_BENCHMARKS_BUILD_DISRUPTOR AND EXISTS "${BRING_DISRUPTOR_INCLUDE}/disruptor4cpp/disruptor4cpp.h")

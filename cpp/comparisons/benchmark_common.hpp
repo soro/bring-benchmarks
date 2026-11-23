@@ -1,6 +1,6 @@
 #pragma once
 
-// Legacy SPSC comparison utilities. Broadcasts use broadcast_benchmark.hpp.
+// Utilities for the Folly SPSC comparison.
 #include "broadcast_harness.hpp"
 
 #include <atomic>

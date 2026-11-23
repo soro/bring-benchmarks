@@ -1,6 +1,9 @@
 # Publication strategies for byte broadcast
 
-The comparison measures three changes to Bring's SPMC byte ring. **Sealed** puts the segment seal in a publication bank. **Folded** chooses a bank using the next frame's starting byte offset. **Inline** uses the aligned frame header to publish its payload. The controls are the current eight-record bank (**Record**), size-weighted record banking (**Adaptive**, `adapt128`), and Firedancer's native AVX Tango publisher with reliable reader credits. Every implementation makes each completed record individually visible. [Ring design](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/buffers/spmc/README.md)
+This November 2026 run used an experimental harness. Adaptive (`adapt128`)
+is the size-weighted policy in the current comparison. The inline-header policy is also available today.
+
+The comparison measures three changes to Bring's SPMC byte ring. **Sealed** puts the segment seal in a publication bank. **Folded** chooses a bank using the next frame's starting byte offset. **Inline** uses the aligned frame header to publish its payload. The controls were the eight-record bank (**Record**), size-weighted record banking (**Adaptive**, `adapt128`), and Firedancer's native AVX Tango publisher with reliable reader credits. Every implementation makes each completed record individually visible. [Ring design](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/buffers/spmc/README.md)
 
 **Inline is the strongest candidate for tiny records and for four light readers. Folded is the strongest new option when frames must stay packed.** For 508-byte records with one or two readers, Folded beat Inline on both placements and in both padding modes. Adaptive had the highest four-reader median on the mixed trace with writer+1 padding. Application work and subscriber count both matter when choosing a default.
 
@@ -80,18 +83,8 @@ Without arena prefaulting, the 508-byte singleton last-reader p95 for Inline was
 
 Each idle reader checks every length and sequence number. The raw records include first-reader and last-reader percentiles for one and four readers, across 256 processes and 262,144 measured bursts. [Raw latency trials](final-idle.jsonl.gz)
 
-## Reproduce
+## Measurement configuration
 
-Commit `4cd424c` preserves the source layout used by these commands. [Worktree instructions](../../../README.md#reproducing-earlier-experiments)
+One Ryzen 7 6800H ran with the powersave governor. Placement A pins writer/reader threads to `2,4,6,8,10`. B uses `0,10,12,14,2`. Each CPU belongs to a distinct physical core within its placement. Smaller fan-outs use the corresponding prefix. The 1 MiB logical arena is split into four segments for Bring. Tango uses a 1 MiB payload arena plus descriptors, with depths 4,096 / 1,024 / 128 for tiny / 508-byte / mixed workloads. This gives the queues different backlog capacities. Inline aligns each header to four bytes, costing zero to three padding bytes per frame. Its extra sentinel word increases the cache-line-aligned storage stride by 64 bytes per segment in this geometry. [Tango source revision, build flags and memory geometry](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/benchmarks/results/2026-11-21-spmc-byte-tango/README.md)
 
-One Ryzen 7 6800H ran with the powersave governor. Placement A pins writer/reader threads to `2,4,6,8,10`. B uses `0,10,12,14,2`. Each CPU belongs to a distinct physical core within its placement. Smaller fan-outs use the corresponding prefix. The 1 MiB logical arena is split into four segments for Bring. Tango uses a 1 MiB payload arena plus descriptors, with depths 4,096 / 1,024 / 128 for tiny / 508-byte / mixed workloads. This gives the queues different backlog capacities. Inline aligns each header to four bytes, costing zero to three padding bytes per frame. Its extra sentinel word increases the cache-line-aligned storage stride by 64 bytes per segment in this geometry. [Tango source revision, build flags and memory geometry](../2026-11-21-spmc-byte-tango/README.md)
-
-Configure the native Tango AVX build as linked above (Clang 22.1.8, ThinLTO, mold, `-O3 -march=znver3` here). From the repository root, build both experiment targets and regenerate the successful-path instruction calibration for your binary and libc. This step requires Linux x86-64 user-mode PMU and child tracing. The runner checks the calibration and all measured executable hashes. Use new output files for each run.
-
-```sh
-cmake --build /tmp/bring-byte-bench --parallel --target spmc_byte_experiments spmc_byte_final_latency
-report=docs/benchmarks/results/2026-11-21-spmc-byte-publication
-sh "$report/reproduce.sh" /tmp/bring-byte-bench /tmp/bring-publication-results
-```
-
-The [reproduction script](reproduce.sh) specifies the CPU lists, seeds, calibration windows, sweep lengths and commands for each workload. The [latency driver](run-final-idle.py) reproduces the order of the four process replicates. To reproduce the cold control, run `spmc_byte_final_latency` with `--prefault 0 --bytes 508 --burst 1 --rounds 1024 --warmup 128 --idle-us 50`, once per policy and placement in forward and reverse policy order.
+Bring commit `4cd424c` preserves the harness and controls for this run. [Recorded reproduction commands](https://github.com/soro/bring/blob/4cd424cb8edde897078d531b8302aa9bd0529c55/docs/benchmarks/results/2026-11-21-spmc-byte-publication/README.md) · [Current benchmark inputs](../../VERSIONS.md)

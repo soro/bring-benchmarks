@@ -28,9 +28,8 @@ two changes. First, it moves the payload out before releasing the consumed slot.
 The upstream instruction order permits a writer to reuse a slot while a consumer
 is still reading it. Second, the allocation RMW acquires the generation it
 actually claims. A producer can be descheduled after its preliminary acquire
-load and resume when the same physical block belongs to a later lap. The ordinary
-benchmarks use that repaired revision. The historical `likewise/BBQ` benchmark
-uses a different implementation. [Upstream allocation](https://github.com/martin-r-georgiev/block-bounded-queue/blob/38a90ca258df3e924d803f284b4c0d6e944a201d/src/queue/include/queue/bbq.h#L528-L541)
+load and resume when the same physical block belongs to a later lap. The comparison uses both repairs. The Folly comparison uses
+a different implementation from `likewise/BBQ`. [Upstream allocation](https://github.com/martin-r-georgiev/block-bounded-queue/blob/38a90ca258df3e924d803f284b4c0d6e944a201d/src/queue/include/queue/bbq.h#L528-L541)
 and [slot release](https://github.com/martin-r-georgiev/block-bounded-queue/blob/38a90ca258df3e924d803f284b4c0d6e944a201d/src/queue/include/queue/bbq.h#L618-L628).
 
 ## Workload
@@ -147,24 +146,3 @@ With `--disruptor`, eight rounds balance the four queue configurations at
 both padding levels. Adding `--short-rotation` brings the full cycle to ten
 rounds. The [worker-pool results](results/2026-11-20-disruptor-mpmc/README.md)
 include both CPU placements and a separate link-time optimization comparison.
-
-## Measuring the cost of the repairs
-
-The opt-in `block-bounded-queue-unrepaired-invalid` case builds the pinned
-upstream header directly. **This is an invalid concurrency baseline.** It
-always emits `valid: false`. The separate `workload_checks_passed` field records the observed
-checksum or diagnostic result. The runner pairs consecutive repaired and
-unrepaired runs at each padding level, alternates which runs first, and
-includes the masked queue on the same cores.
-
-```sh
-cmake --build --preset clang-mold-release --parallel --target \
-  mpmc_compare mpmc_compare_diagnostics \
-  mpmc_compare_unrepaired_invalid mpmc_compare_unrepaired_invalid_diagnostics
-python3 cpp/queues/mpmc/run_mpmc_comparison.py --compare-unrepaired \
-  --cpus 2,4,6,8 --items 16777216 --repetitions 8 --seed 20261122 \
-  --output /tmp/bring-bbq-repair-cost.jsonl
-```
-
-The [paired results](results/2026-11-20-bbq-repair-cost/README.md) include both
-CPU placements and the instruction-order difference in the timed binary.

@@ -1,13 +1,13 @@
 #include "bring/queues/spsc/banked_spsc_queue.hpp"
 #include "bring/queues/spsc/two_tier_spsc_queue.hpp"
-#include "../spmc/spmc_broadcast_queue.hpp"
+#include "bring/queues/spmc/spmc_broadcast_queue.hpp"
 #include "../../reader_padding.hpp"
 
 #ifdef BRING_HAS_BLOCK_BOUNDED_QUEUE
 #include "../../comparisons/block_bounded_endpoints.hpp"
 #endif
 
-#include <array>
+#include <algorithm>
 #include <barrier>
 #include <bit>
 #include <charconv>
@@ -19,6 +19,7 @@
 #include <string>
 #include <string_view>
 #include <thread>
+#include <utility>
 
 #if defined(__linux__)
 #include <pthread.h>
@@ -100,7 +101,7 @@ Config parse(int argc, char **argv)
         else
             throw std::invalid_argument("unknown option: " + std::string(option));
     }
-    if (c.implementation != "single" && c.implementation != "banked" && c.implementation != "dual" &&
+    if (c.implementation != "banked" && c.implementation != "dual" &&
         c.implementation != "spmc-one-reader" && c.implementation != "block-bounded-queue")
         throw std::invalid_argument("unknown implementation");
 #ifndef BRING_HAS_BLOCK_BOUNDED_QUEUE
@@ -127,8 +128,6 @@ Config parse(int argc, char **argv)
         throw std::invalid_argument("explicit writer CPU and distinct reader CPU required for threaded mode");
     if (c.mode == "serial" && (c.writer_work || c.reader_work))
         throw std::invalid_argument("serial mode is for queue instruction profiling; use zero work");
-    if (c.implementation == "single" && c.block != 4)
-        throw std::invalid_argument("single uses block=4 as a canonical label (one bank has no block-dependent store address)");
     return c;
 }
 
@@ -404,7 +403,7 @@ template <std::size_t Words, std::size_t Capacity, std::size_t Block> int public
     if (c.implementation == "dual")
         return run<bring::TwoTierSpscQueue<Payload<Words>, Capacity, options>, Words>(c);
     if (c.implementation == "spmc-one-reader")
-        return run<broadcast_bench::SpmcBroadcastQueue<Payload<Words>, Capacity, options>, Words, true>(c);
+        return run<bring::SpmcBroadcastQueue<Payload<Words>, Capacity, options>, Words, true>(c);
     using Banked = bring::BankedSpscQueue<Payload<Words>, Capacity, options>;
     static_assert(Banked::publication_metadata_bytes == 8 * Banked::cache_line_size);
     return run<Banked, Words>(c);
@@ -412,11 +411,6 @@ template <std::size_t Words, std::size_t Capacity, std::size_t Block> int public
 
 template <std::size_t Words, std::size_t Capacity> int geometry(const Config &c)
 {
-    if (c.implementation == "single")
-    {
-        constexpr bring::QueueOptions options{.reclamation_segments = 4, .publication_block = 4};
-        return run<bring::detail::BasicSpscQueue<Payload<Words>, Capacity, options, 1>, Words>(c);
-    }
     switch (c.block)
     {
     case 4:
@@ -453,7 +447,7 @@ int main(int argc, char **argv)
     }
     catch (const std::exception &e)
     {
-        std::cerr << e.what() << "\nOptions: --implementation single|banked|dual|spmc-one-reader|block-bounded-queue --mode serial|threaded"
+        std::cerr << e.what() << "\nOptions: --implementation banked|dual|spmc-one-reader|block-bounded-queue --mode serial|threaded"
                   << " --items N --warmup N --capacity 1024|16384 --block 4|8|16|64"
                   << " --payload 8|64|256 --batch 1|64 --writer-work N --reader-work N --reader-padding 0|16"
                   << " --burst N --writer-cpu N --reader-cpu N\n";

@@ -15,7 +15,6 @@ struct Payload
 constexpr bring::QueueOptions geometry{.reclamation_segments = 4, .publication_block = BRING_SPSC_BLOCK_SIZE};
 using Queue = bring::BankedSpscQueue<Payload, 16384, geometry>;
 using Dual = bring::TwoTierSpscQueue<Payload, 16384, geometry>;
-using Single = bring::detail::BasicSpscQueue<Payload, 16384, geometry, 1>;
 
 extern "C"
 {
@@ -53,5 +52,4 @@ extern "C"
 
 BRING_COMPARISON_PROBES(banked, Queue)
 BRING_COMPARISON_PROBES(dual, Dual)
-BRING_COMPARISON_PROBES(single, Single)
 #undef BRING_COMPARISON_PROBES

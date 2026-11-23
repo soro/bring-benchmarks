@@ -51,13 +51,9 @@ and the [SPMC runner](../cpp/buffers/spmc/run_spmc_byte_comparison.py) for a
 writer+1 comparison. The [benchmark README](../README.md) shows the commands
 for generating a calibration file for the executable being measured.
 
-## Archived workloads
+## Recorded experiments
 
-The November reports give the flags, paths and policy names used in the
-combined Bring repository. Run their reproduction commands in a Bring
-worktree at `4cd424c`, which retains the byte-buffer experiments. The
-earlier fixed-entry broadcast controls are at `93763ed`. For the June Rust
-sweep, `2ed31c7` contains the original benchmark case names and Rust queue
-ports. The [worktree instructions](../README.md#reproducing-earlier-experiments)
-show how to open a historical Bring revision alongside this checkout.
-[Aeron and Quill measurements](results/2026-11-20-spsc-byte-external/README.md) · [Tango measurements](results/2026-11-21-spmc-byte-tango/README.md)
+The [measurement index](results/README.md) identifies the implementations and
+workloads covered by each report. Reproducing a historical run requires the
+library, harness and configuration recorded with it. Regenerate instruction
+padding for a new binary on the measurement machine.

@@ -36,13 +36,7 @@ using broadcast_bench::Payload;
 constexpr std::size_t capacity = 16384;
 constexpr std::size_t block = 32;
 constexpr std::string_view disruptor_name = "disruptor-worker-pool";
-#ifdef BRING_BBQ_UNREPAIRED_INVALID
-// INVALID concurrency benchmark: upstream may recycle a slot while a reader still accesses it.
-// A passing workload checksum cannot establish correctness.
-constexpr std::string_view bbq_name = "block-bounded-queue-unrepaired-invalid";
-#else
 constexpr std::string_view bbq_name = "block-bounded-queue";
-#endif
 #ifdef BRING_MPMC_DIAGNOSTICS
 constexpr bool diagnose = true;
 #else
@@ -320,13 +314,6 @@ template <typename Queue, std::size_t Padding> int run(const Config &c)
         else
             std::cout << ",\"writer_retries\":" << writer_retries[0] + writer_retries[1] << ",\"reader_retries\":" << consumers[0].retries + consumers[1].retries;
     }
-#ifdef BRING_BBQ_UNREPAIRED_INVALID
-    if (c.implementation == bbq_name)
-    {
-        std::cout << ",\"valid\":false,\"workload_checks_passed\":" << (valid ? "true" : "false") << "}\n";
-        return valid ? 0 : 1;
-    }
-#endif
     std::cout << ",\"valid\":" << (valid ? "true" : "false") << "}\n";
     return valid ? 0 : 1;
 }

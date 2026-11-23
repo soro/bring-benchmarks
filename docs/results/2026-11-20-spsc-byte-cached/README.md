@@ -5,6 +5,8 @@ a gain with a padded reader. The matched reader beat the original by **3.9%**
 on both placements. Neither the mixed-size trace nor the 508-byte trace showed
 a repeatable throughput gain across placements and padding modes.
 
+The live comparison includes both record-banked variants, Aeron C and Quill. The single-cursor and byte-indexed rows below preserve the original six-way run.
+
 ## Throughput
 
 Median millions of records per second over 12 rounds. The byte-indexed control
@@ -99,8 +101,6 @@ transfers. [Writer counter runs](writer-counters-2-4.jsonl)
 
 ## Method and reproduction
 
-Commit `4cd424c` preserves the source layout used by these commands. [Worktree instructions](../../../README.md#reproducing-earlier-experiments)
-
 All six queues ran in one Clang 22.1.8 release binary with ThinLTO on an
 x86-64 AMD Ryzen 7 6800-series host with shared 16 MiB L3 and the powersave
 governor. The two record-banked layouts each used a 1 MiB byte arena, four
@@ -112,7 +112,7 @@ The writer filled each payload in place and published one record per call.
 The timed reader summed the sequence field, then executed its configured NOPs.
 Each process drained 524,288 warmup records. The four-byte trace timed
 50,331,648 records. The mixed and 508-byte traces each timed 8,388,608. The
-mixed trace and sequence checks match the [original byte-ring harness](../2026-11-20-spsc-byte-ring/README.md).
+mixed trace and sequence checks match the [original byte-ring harness](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/benchmarks/results/2026-11-20-spsc-byte-ring/README.md).
 Each placement used 12 rounds. In each six-round cycle every policy occupied
 every trial position once and immediately followed each other policy once per
 workload. The two placements ran sequentially.
@@ -121,23 +121,4 @@ All 1,008 timed trials passed their checksum checks. All 84 validation runs
 checked lengths, sequences, and full payloads across the warmup and 262,147
 additional records.
 
-From the repository root, point the CMake arguments below at checkouts of
-the upstream releases. The runner creates new output files.
-
-```sh
-cmake --preset clang-mold-release -B /tmp/bring-cached-byte-lto \
-  -DBRING_BUILD_TESTS=OFF -DBRING_BUILD_BENCHMARKS=ON -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
-  -DBRING_AERON_SOURCE_DIR=/path/to/aeron-1.53.3 -DBRING_QUILL_SOURCE_DIR=/path/to/quill-13.1.0
-cmake --build /tmp/bring-cached-byte-lto --parallel --target spsc_byte_compare
-binary=/tmp/bring-cached-byte-lto/cpp/benchmarks/spsc_byte_compare
-runner=cpp/benchmarks/run_spsc_byte_comparison.py
-python3 "$runner" --binary "$binary" --policies single byte record cached aeron quill \
-  --reader-padding 0 16 writer+1 --rounds 12 --writer-cpu 2 --reader-cpu 4 \
-  --seed 20261124 --output /tmp/cached-byte-2-4.jsonl
-python3 "$runner" --binary "$binary" --policies single byte record cached aeron quill \
-  --reader-padding 0 16 writer+1 --rounds 12 --writer-cpu 0 --reader-cpu 10 \
-  --seed 20261125 --output /tmp/cached-byte-0-10.jsonl
-perf stat --no-inherit -e '{instructions:u,cycles:u}' -- "$binary" \
-  --policy cached --trace small --reader-padding writer+1 --writer-cpu 2 --reader-cpu 4 \
-  --warmup 524288 --items 50331648
-```
+Bring commit `4cd424c` preserves the harness and controls for this run. [Recorded reproduction commands](https://github.com/soro/bring/blob/4cd424cb8edde897078d531b8302aa9bd0529c55/docs/benchmarks/results/2026-11-20-spsc-byte-cached/README.md) · [Current benchmark inputs](../../VERSIONS.md)

@@ -118,8 +118,9 @@ for every case.
 
 ## Publication-only wrapper comparison
 
-For a successful 64-byte copy with writer capacity already cached, B=4, including
-return setup and `ret`, excluding caller instructions:
+The October wrappers measured a successful 64-byte copy with writer capacity
+already cached at B=4. The counts include return setup and `ret` and exclude
+caller instructions. The one-bank row is a historical control.
 
 | Publication | Clang instructions | GCC instructions | Publication stores |
 |---|---:|---:|---:|
@@ -173,6 +174,3 @@ reader-policy experiment.
   rollover and both publication designs.
 - All 351 standalone diagnostic matrix transfers passed full payload validation.
 - All six payload assembly cases compiled with both GCC and Clang.
-
-The experimental header, benchmark harness, assembly probes, and reproducible
-runner are ready for review. The timing-based design choice is deliberately open.

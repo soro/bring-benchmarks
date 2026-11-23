@@ -37,10 +37,6 @@ constexpr std::size_t capacity = 1 << 20;
 constexpr std::size_t segments = 4;
 using Record = bring::RecordBankedSpscByteRing<capacity, segments, 8, 8>;
 using Cached = bring::CachedRecordBankedSpscByteRing<capacity, segments, 8, 8>;
-using bring::detail::BankIndex;
-using Byte = bring::detail::BasicSpscByteRing<capacity, segments, 64, 8, BankIndex::byte>;
-using WideByte = bring::detail::BasicSpscByteRing<capacity, segments, 4096, 8, BankIndex::byte>;
-using Single = bring::RecordBankedSpscByteRing<capacity, segments, 8, 1>;
 
 struct Config
 {
@@ -185,8 +181,10 @@ int run(const Config &c, const Trace &sizes)
     const auto payload_bytes = byte_workload::payload_bytes(sizes, c.warmup, c.items);
     std::cout << std::setprecision(10) << std::boolalpha
               << "{\"policy\":\"" << c.policy << "\",\"trace\":\"" << c.trace << "\",\"reader_padding\":" << Padding
-              << ",\"reader_padding_mode\":\"" << (c.writer_plus_one ? "writer+1" : "fixed") << '"'
-              << ",\"items\":" << c.items << ",\"warmup\":" << c.warmup << ",\"payload_bytes\":" << payload_bytes
+              << ",\"reader_padding_mode\":\"" << (c.writer_plus_one ? "writer+1" : "fixed") << '"';
+    if (c.writer_plus_one)
+        std::cout << ",\"reader_padding_source\":\"reference-clang-22.1.8-x86_64-thinlto\"";
+    std::cout << ",\"items\":" << c.items << ",\"warmup\":" << c.warmup << ",\"payload_bytes\":" << payload_bytes
               << ",\"capacity_bytes\":" << capacity;
     if constexpr (requires { Queue::segment_size; })
         std::cout << ",\"segments\":" << capacity / Queue::segment_size;
@@ -216,6 +214,15 @@ template <class Queue, unsigned MatchedNops> int compare(const Config &c, const 
 
 int main(int argc, char **argv)
 {
+    if (argc == 2 && std::string_view(argv[1]) == "--help")
+    {
+        std::cout << "Options: --policy record|cached|aeron|quill --trace small|mixed|alias"
+                     " --reader-padding 0|16|writer+1 --items N --warmup N"
+                     " --writer-cpu ID --reader-cpu ID --validate --capacity-probe\n"
+                     "writer+1 reuses per-policy NOP counts from the reference Clang 22.1.8 x86-64"
+                     " ThinLTO build for four-byte records. Audit this executable to verify its counts.\n";
+        return 0;
+    }
     try
     {
         const auto c = parse(argc, argv);
@@ -224,12 +231,6 @@ int main(int argc, char **argv)
             return compare<Record, 11>(c, sizes);
         if (c.policy == "cached")
             return compare<Cached, 9>(c, sizes);
-        if (c.policy == "byte")
-            return compare<Byte, 8>(c, sizes);
-        if (c.policy == "byte-wide")
-            return compare<WideByte, 8>(c, sizes);
-        if (c.policy == "single")
-            return compare<Single, 4>(c, sizes);
 #ifdef BRING_HAS_AERON_BYTE_RING
         if (c.policy == "aeron")
             return compare<byte_bench::AeronByteRing<capacity>, 49>(c, sizes);

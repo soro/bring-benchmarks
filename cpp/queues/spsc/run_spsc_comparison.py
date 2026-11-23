@@ -106,8 +106,6 @@ def summarize(rows, output):
     # Ratios pair the same workload/block/round, not unrelated best samples.
     pairs = {}
     for row in rows:
-        if row["implementation"] == "single":
-            continue
         key = tuple(row[k] for k in KEYS + ("block", "repetition"))
         pairs.setdefault(key, {})[row["implementation"]] = row["ns_per_item"]
     ratios = {}
@@ -177,11 +175,10 @@ def main():
         for repetition in range(1, args.repetitions + 1):
             rng.shuffle(groups)
             for group in groups:
+                implementations = ["banked", "dual"]
                 if args.suite == "block-bounded-queue":
-                    implementations = ["banked", "dual", "spmc-one-reader", "block-bounded-queue"]
-                    candidates = list(itertools.product(implementations, args.blocks))
-                else:
-                    candidates = list(itertools.product(["banked", "dual"], args.blocks)) + [("single", 4)]
+                    implementations.extend(["spmc-one-reader", "block-bounded-queue"])
+                candidates = list(itertools.product(implementations, args.blocks))
                 rng.shuffle(candidates)
                 for name, block in candidates:
                     case = group | dict(implementation=name, block=block, items=args.items,

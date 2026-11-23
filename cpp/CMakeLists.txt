@@ -105,22 +105,7 @@ foreach(target IN ITEMS mpmc_compare mpmc_compare_diagnostics)
 endforeach()
 target_compile_definitions(mpmc_compare_diagnostics PRIVATE BRING_MPMC_DIAGNOSTICS=1)
 
-if(TARGET bring_block_bounded_queue)
-  # INVALID concurrency baseline. Build explicitly to measure the two repairs on the pinned upstream header.
-  foreach(target IN ITEMS mpmc_compare_unrepaired_invalid mpmc_compare_unrepaired_invalid_diagnostics)
-    add_executable(${target} EXCLUDE_FROM_ALL queues/mpmc/mpmc_compare.cpp)
-    target_link_libraries(${target} PRIVATE bring::bring Threads::Threads)
-    target_include_directories(${target} SYSTEM PRIVATE "${BRING_BLOCK_BOUNDED_QUEUE_SOURCE_DIR}/src/queue/include")
-    target_compile_definitions(${target} PRIVATE BRING_HAS_BLOCK_BOUNDED_QUEUE=1 BRING_BBQ_UNREPAIRED_INVALID=1)
-    bring_bench_warnings(${target})
-  endforeach()
-  target_compile_definitions(mpmc_compare_unrepaired_invalid_diagnostics PRIVATE BRING_MPMC_DIAGNOSTICS=1)
-endif()
-
 foreach(target IN ITEMS spsc_probe spsc_byte_compare spmc_byte_compare spmc_byte_final_latency
-                        spsc_compare spsc_compare_diagnostics mpmc_compare mpmc_compare_diagnostics
-                        mpmc_compare_unrepaired_invalid mpmc_compare_unrepaired_invalid_diagnostics)
-  if(TARGET ${target})
-    bring_record_provenance(${target})
-  endif()
+                        spsc_compare spsc_compare_diagnostics mpmc_compare mpmc_compare_diagnostics)
+  bring_record_provenance(${target})
 endforeach()

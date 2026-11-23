@@ -34,7 +34,7 @@ reader/writer distance, and coherence traffic. [CPUs 2 and 4](thinlto-cpus-2-4.j
 
 ### Mixed-size follow-up
 
-The [earlier publication comparison](../2026-11-20-spsc-byte-ring/README.md)
+The [earlier publication comparison](https://github.com/soro/bring/blob/2965b5064063703e2e312ee8b3b671676fc28750/docs/benchmarks/results/2026-11-20-spsc-byte-ring/README.md)
 favored a 64-byte stride on this trace. These are fresh, matched runs with
 that variant added in place of the single-bank control, using the same ThinLTO
 binary. Both Bring variants have eight banks per segment. One derives the bank
@@ -114,8 +114,6 @@ capacity. [Measured capacities](capacity.jsonl)
 
 ## Method and reproduction
 
-Commit `4cd424c` preserves the source layout used by these commands. [Worktree instructions](../../../README.md#reproducing-earlier-experiments)
-
 The writer initialized every payload byte in place. The timed reader summed
 the four-byte sequence number and executed zero or sixteen inline NOPs inside
 the callback. Each delivery made one record available to the client. Neither
@@ -132,29 +130,4 @@ checked sequence, record length, and full payload over the warmup and an
 additional 262,147 records. JSONL rows include the binary hash, placement,
 padding, round, ns/record and useful payload bytes/s.
 
-Run the following from the repository root using fresh paths for the dependency
-checkouts and output files.
-
-```sh
-git clone --depth 1 --branch 1.53.3 https://github.com/aeron-io/aeron.git /tmp/bring-aeron
-git clone --depth 1 --branch v13.1.0 https://github.com/odygrd/quill.git /tmp/bring-quill
-cmake --preset clang-mold-release -B /tmp/bring-byte-lto -DBRING_BUILD_TESTS=OFF \
-  -DBRING_BUILD_BENCHMARKS=ON -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
-  -DBRING_AERON_SOURCE_DIR=/tmp/bring-aeron -DBRING_QUILL_SOURCE_DIR=/tmp/bring-quill
-cmake --build /tmp/bring-byte-lto --parallel --target spsc_byte_compare
-binary=/tmp/bring-byte-lto/cpp/benchmarks/spsc_byte_compare
-runner=cpp/benchmarks/run_spsc_byte_comparison.py
-python3 "$runner" --binary "$binary" --policies single record aeron quill \
-  --writer-cpu 2 --reader-cpu 4 --output /tmp/byte-external-2-4.jsonl
-python3 "$runner" --binary "$binary" --policies single record aeron quill \
-  --writer-cpu 0 --reader-cpu 10 --seed 20261121 --output /tmp/byte-external-0-10.jsonl
-python3 "$runner" --binary "$binary" --policies byte record aeron quill --trace mixed \
-  --writer-cpu 2 --reader-cpu 4 --seed 20261122 --output /tmp/byte-mixed-2-4.jsonl
-python3 "$runner" --binary "$binary" --policies byte record aeron quill --trace mixed \
-  --writer-cpu 0 --reader-cpu 10 --seed 20261123 --output /tmp/byte-mixed-0-10.jsonl
-"$binary" --policy aeron --trace small --capacity-probe
-```
-
-For the ordinary release repeat, configure a separate build with
-`CMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF` and run the first four-policy
-comparison on CPUs 2 and 4. Both external dependencies are optional.
+Bring commit `4cd424c` preserves the harness and controls for this run. [Recorded reproduction commands](https://github.com/soro/bring/blob/4cd424cb8edde897078d531b8302aa9bd0529c55/docs/benchmarks/results/2026-11-20-spsc-byte-external/README.md) · [Current benchmark inputs](../../VERSIONS.md)

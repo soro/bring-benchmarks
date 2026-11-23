@@ -22,8 +22,6 @@ def checkout(root):
 
 def stamp(binary, bring_root):
     include = bring_root / "cpp/include"
-    if not include.is_dir():  # Checkpoints preceding the source-layout migration
-        include = bring_root / "cpp/implementations/include"
     if not (include / "bring").is_dir():
         raise ValueError(f"could not locate public Bring headers in {bring_root}")
 

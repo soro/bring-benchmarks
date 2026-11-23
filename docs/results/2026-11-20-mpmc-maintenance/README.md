@@ -50,10 +50,12 @@ diagnostic binary ran separately. The BBQ comparison used the pinned C++
 with both local ordering repairs. See the [comparison build instructions and
 repair rationale](../../BLOCK_BOUNDED_COMPARISON.md).
 
+The current runner accepts the same workload parameters.
+
 ```sh
-python3 cpp/benchmarks/run_mpmc_comparison.py --short-rotation --cpus 2,4,6,8 \
+python3 cpp/queues/mpmc/run_mpmc_comparison.py --short-rotation --cpus 2,4,6,8 \
   --items 16777216 --repetitions 8 --seed 20261124 --output /tmp/bring-maintenance-2468.jsonl
-python3 cpp/benchmarks/run_mpmc_comparison.py --short-rotation --cpus 0,10,12,14 \
+python3 cpp/queues/mpmc/run_mpmc_comparison.py --short-rotation --cpus 0,10,12,14 \
   --items 16777216 --repetitions 8 --seed 20261125 --output /tmp/bring-maintenance-0-10-12-14.jsonl
 ```
 

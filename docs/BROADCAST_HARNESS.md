@@ -2,9 +2,8 @@
 
 The broadcast executables use one runner in
 `cpp/comparisons/broadcast_harness.hpp`. The SPMC queue and optional
-Disruptor comparison run the workload described below. Bring commit `93763ed`
-also contains the historical fixed-entry broadcast queue adapters used for
-earlier measurements. The Folly/BBQ/SPSC executable uses a different workload.
+Disruptor comparison run the workload described below. The Folly/BBQ/SPSC
+executable uses a different workload.
 
 ## Workload and timing
 
@@ -45,8 +44,7 @@ attempts, an endpoint checks cancellation and a deadline (30 seconds from releas
 by default); this watchdog adds work to unsuccessful calls only. An exception or
 timeout cancels peers and joins the threads before reporting an error. The deadline
 is checked on retries, not successful operations, so it is not a hard execution
-limit. It also cannot interrupt a queue operation that loops internally: use an
-external process timeout for historical implementations with known defects.
+limit. An external process timeout also covers queue operations that retry internally.
 
 ## Placement
 
@@ -124,17 +122,9 @@ The current SPMC cases hold publication blocks at eight entries and cover:
 The 32K/two-segment case has 16K conservative backlog capacity versus 12K for
 16K/four segments; it is a larger-headroom comparison, not an exact match.
 
-At Bring commit `93763ed`, both historical fixed-entry queues used 16K entries,
-four reader segments, and eight-entry publication blocks. To build those targets,
-run `git -C deps/bring worktree add --detach /tmp/bring-archive 93763ed` from
-the benchmark root and follow the build instructions in the new worktree.
-Earlier runs used different block sizes and an older workload.
-
-The legacy `benchmark_optimized_broadcast_buffer` uses a 2 MiB allocation and four segments. Record headers
-and padding make its capacity different from the fixed-entry rings. Its reader
-adapter checks record size and copies bytes into a properly aligned payload
-before consumption. This prototype has known segment-reuse defects. The selected
-SPMC byte buffers have their own [comparison driver](../cpp/buffers/spmc/spmc_byte_compare.cpp).
+The [byte-buffer comparison](../cpp/buffers/spmc/spmc_byte_compare.cpp)
+covers variable-length broadcast records with both Bring publication policies
+and optional Firedancer Tango.
 
 The Disruptor adapter retains cached-availability batching: it publishes each
 reader's position after consuming the acquired available range. Readers poll its

@@ -6,9 +6,8 @@ set(BRING_SOURCE_DIR "${PROJECT_SOURCE_DIR}/deps/bring" CACHE PATH "Bring librar
 if(NOT EXISTS "${BRING_SOURCE_DIR}/cpp/CMakeLists.txt")
   message(FATAL_ERROR "Initialize deps/bring with git submodule update --init deps/bring or set BRING_SOURCE_DIR.")
 endif()
-# The benchmark suite owns its tests and targets. This also supports older Bring revisions.
+# The benchmark suite owns its test targets.
 set(BRING_BUILD_TESTS OFF)
-set(BRING_BUILD_BENCHMARKS OFF)
 add_subdirectory("${BRING_SOURCE_DIR}/cpp" _deps/bring EXCLUDE_FROM_ALL)
 
 option(BRING_BENCHMARKS_ENABLE_WARNINGS "Enable warnings for benchmark targets" ON)

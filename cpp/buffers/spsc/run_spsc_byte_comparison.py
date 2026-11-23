@@ -27,11 +27,12 @@ def main():
     parser.add_argument("--rounds", type=int,
                         help="timed rounds (default: complete order cycles covering at least eight rounds)")
     parser.add_argument("--seed", type=int, default=20261120)
-    parser.add_argument("--policies", nargs="+", choices=("single", "byte", "byte-wide", "record", "cached", "aeron", "quill"),
+    parser.add_argument("--policies", nargs="+", choices=("record", "cached", "aeron", "quill"),
                         default=["record", "cached"],
                         help="distinct policies to compare in balanced order")
     parser.add_argument("--reader-padding", nargs="+", choices=("0", "16", "writer+1"), default=["0", "16"],
-                        help="reader padding modes (writer+1 uses the documented x86-64 ThinLTO calibration for small records)")
+                        help="writer+1 reuses per-policy NOP counts from the reference Clang 22.1.8 x86-64 "
+                             "ThinLTO build for four-byte records. Audit your binary to verify its counts.")
     parser.add_argument("--trace", choices=("small", "mixed", "alias"), help="limit the comparison to one payload trace")
     args = parser.parse_args()
     if len(set(args.policies)) != len(args.policies):
@@ -76,6 +77,7 @@ def main():
                                 "writer_cpu": args.writer_cpu, "reader_cpu": args.reader_cpu}
                     if padding == "writer+1":
                         expected["reader_padding_mode"] = padding
+                        expected["reader_padding_source"] = "reference-clang-22.1.8-x86_64-thinlto"
                     else:
                         expected["reader_padding"] = int(padding)
                     if not isinstance(row.get("reader_padding"), int) or any(row.get(k) != v for k, v in expected.items()):

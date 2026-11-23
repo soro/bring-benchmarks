@@ -7,12 +7,10 @@ against the Bring revision pinned by this benchmark checkout.
 [October measurements](results/2026-10-08-publication/README.md) · [Assembly findings](SPSC_PUBLICATION_ASSEMBLY.md)
 
 The comparison uses `bring::TwoTierSpscQueue` and the eight-bank
-`bring::BankedSpscQueue`. The runner calls them `dual` and `banked`. Older
-assembly and measurement records refer to `bring::experimental::DualCursorSpscQueue`,
-the former name for the two-tier design. Both queues use the same contiguous
-payload layout, endpoint API, and reclamation scheme.
+`bring::BankedSpscQueue`. The runner calls them `dual` and `banked`. Both queues use the
+same contiguous payload layout, endpoint API, and reclamation scheme.
 
-The candidate release-stores the exact position on every commit. If the commit
+The two-tier writer release-stores the exact position on every commit. If the commit
 crosses one or more logical block boundaries, it release-stores the last completed
 boundary once on a separate cache line. The reader tries the completed position
 whenever its cached prefix is exhausted, including mid-block after an exact
@@ -24,24 +22,16 @@ immediately readable. Both fields are 64-byte aligned and occupy separate lines.
 
 | Workload | Useful evidence | Limitation for this decision |
 |---|---|---|
-| C++ `spsc_codegen.cpp` | Stable entry points for individual queue paths | Standalone wrappers miss loop-level optimization and do not measure coherence. New matched banked/dual/single wrappers read one payload word. |
+| C++ `spsc_codegen.cpp` | Stable entry points for individual queue paths | Standalone wrappers miss loop-level optimization and do not measure coherence. The banked and two-tier wrappers read one payload word. |
 | C++ `spsc_probe.cpp` | Complete transfers, all-word validation, optional checked affinity, same-thread instruction profiling | All-word validation and checksumming are timed; single/batch selection is inside the operation loop. Only one publication geometry and no independent client-work controls. |
-| Historical Rust `benchmark_spsc.rs` | Several implementations, same-thread controls, complete draining, dependent reader work | Varies only reader work; retries use pause/compiler barriers; validation and black boxes change endpoint costs; fixed CPUs, nonfatal affinity errors, fixed ordering, and best-run summaries. Different storage/reclamation/API implementations prevent attributing differences to publication alone. |
-| Historical C++ Google Benchmark comparisons | External queue/API comparisons | Per-iteration shared stop polling, pause-based retries, ignored affinity errors, fixed CPUs, and termination without guaranteed draining. Timed writer counts need not equal consumed items. Not a suitable publication-policy experiment. |
-
-Historical results are preserved. The new comparison is a separate executable;
-changes in these harness semantics invalidate direct numeric comparisons with
-those historical tables.
 
 ## Questions and staged series
 
 The `banked` implementation has eight banks and `dual` has two positions.
-The benchmark's `single` control instantiates the pinned Bring implementation
-with one bank to isolate the cost of selecting a bank. It uses a private C++
-type whose name and template arguments may change between Bring revisions.
-Compare banked and dual at each of B=4,8,16,64 before comparing each design's best
-choice. Metadata is respectively 64,512,128 bytes, excluding the common
-reclamation line and endpoint-private state. Storage is always N*sizeof(T).
+Compare both at B=4,8,16,64 before comparing each design's best choice.
+With 64-byte cache lines and eight active banks, the banked queue uses 512
+bytes of publication metadata and the two-tier queue uses 128 bytes.
+Both have a separate reclamation line and a contiguous N-element payload array.
 
 | Suite | Controlled changes | What it can establish |
 |---|---|---|
