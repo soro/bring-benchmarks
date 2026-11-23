@@ -12,6 +12,8 @@ template <typename Queue> class SpmcAdapter
     typename Queue::Endpoints instance_ = Queue::create();
 
   public:
+    static constexpr std::size_t ring_slots = Queue::capacity;
+
     explicit SpmcAdapter(std::size_t) {}
     auto subscribe(std::size_t)
     {

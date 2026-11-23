@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../reader_padding.hpp"
+
 #include <algorithm>
 #include <atomic>
 #include <charconv>
@@ -7,6 +9,7 @@
 #include <cstdint>
 #include <exception>
 #include <latch>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -112,11 +115,23 @@ class AffinityScope
     }
 };
 
+enum class ReaderWork { checksum, sequence };
+
+inline std::uint64_t expected_reader_sum(ReaderWork work, std::uint64_t messages) noexcept
+{
+    return work == ReaderWork::checksum ? expected_checksum(messages) : messages * (messages - 1) / 2;
+}
+
+// An engaged zero executes the same padding dispatch as a positive count.
+using ReaderPadding = std::optional<unsigned>;
+
 struct Config
 {
     std::uint64_t messages = 1 << 20;
     std::vector<int> cpus; // Writer first; one subsequent CPU per reader.
     std::chrono::milliseconds timeout{30000};
+    ReaderWork reader_work = ReaderWork::checksum;
+    std::vector<ReaderPadding> padding{}; // Empty selects the ordinary unpadded loop for every reader.
 };
 
 struct alignas(64) ReaderResult
@@ -152,6 +167,8 @@ class RetryWatchdog
 
   public:
     RetryWatchdog(std::atomic<bool> &cancelled, Clock::time_point deadline) : cancelled_(cancelled), deadline_(deadline) {}
+    bool retried() const noexcept { return attempts_ != 0; }
+
     void failed()
     {
         if (++attempts_ % 1024 != 0)
@@ -164,7 +181,8 @@ class RetryWatchdog
 };
 
 // Keep the measured loops independent of thread startup and error reporting.
-template <bool Validate, typename Reader> ReaderResult consume(Reader &reader, std::uint64_t messages, RetryWatchdog &watchdog)
+template <bool Validate, ReaderWork Work, bool Padded, typename Reader>
+[[gnu::noinline]] ReaderResult consume(Reader &reader, std::uint64_t messages, RetryWatchdog &watchdog, unsigned nops)
 {
     ReaderResult result;
     for (std::uint64_t sequence = 0; sequence < messages; ++sequence)
@@ -173,8 +191,9 @@ template <bool Validate, typename Reader> ReaderResult consume(Reader &reader, s
             [&](const Payload &value) noexcept
             {
                 result.checksum += value.sequence_number;
-                for (const auto word : value.payload)
-                    result.checksum += word;
+                if constexpr (Work == ReaderWork::checksum)
+                    for (const auto word : value.payload)
+                        result.checksum += word;
                 if constexpr (Validate)
                 {
                     result.valid &= value.sequence_number == sequence;
@@ -187,13 +206,22 @@ template <bool Validate, typename Reader> ReaderResult consume(Reader &reader, s
                 ++result.retries;
             watchdog.failed();
         }
+        if constexpr (Padded)
+            runtime_reader_padding::pad(nops);
     }
     result.finished = Clock::now();
     result.count = messages;
     return result;
 }
 
-template <bool Validate, typename Writer> std::uint64_t produce(Writer &writer, std::uint64_t messages, RetryWatchdog &watchdog)
+template <bool Validate, typename Reader> auto reader_loop(ReaderWork work, ReaderPadding padding)
+{
+    if (work == ReaderWork::sequence)
+        return padding ? &consume<Validate, ReaderWork::sequence, true, Reader> : &consume<Validate, ReaderWork::sequence, false, Reader>;
+    return padding ? &consume<Validate, ReaderWork::checksum, true, Reader> : &consume<Validate, ReaderWork::checksum, false, Reader>;
+}
+
+template <bool Validate, typename Writer> [[gnu::noinline]] std::uint64_t produce(Writer &writer, std::uint64_t messages, RetryWatchdog &watchdog)
 {
     std::uint64_t retries = 0;
     for (std::uint64_t sequence = 0; sequence < messages; ++sequence)
@@ -224,6 +252,11 @@ template <bool Validate, typename Factory> Sample run(Factory make_queue, const 
         throw std::invalid_argument("messages must be in 1..1000000000 and timeout must be positive");
     AffinityScope affinity(config.cpus);
     const auto reader_count = config.cpus.size() - 1;
+    if (!config.padding.empty() && config.padding.size() != reader_count)
+        throw std::invalid_argument("padding needs one setting per reader");
+    for (const auto nops : config.padding)
+        if (nops && (!runtime_reader_padding::supported || *nops > runtime_reader_padding::max_nops))
+            throw std::invalid_argument("unsupported reader padding");
     auto queue = make_queue(reader_count);
     using Reader = decltype(queue.subscribe(std::size_t{}));
     // Some adapters have small, mutable cursors. Isolate those as well as results.
@@ -265,7 +298,9 @@ template <bool Validate, typename Factory> Sample run(Factory make_queue, const 
         try
         {
             RetryWatchdog watchdog(cancelled, deadline);
-            result = consume<Validate>(endpoints[id].reader, config.messages, watchdog);
+            const auto padding = config.padding.empty() ? ReaderPadding{} : config.padding[id];
+            const auto loop = reader_loop<Validate, Reader>(config.reader_work, padding);
+            result = loop(endpoints[id].reader, config.messages, watchdog, padding.value_or(0));
         }
         catch (const Cancelled &)
         {
@@ -326,7 +361,7 @@ template <bool Validate, typename Factory> Sample run(Factory make_queue, const 
     for (std::size_t id = 0; id < reader_count; ++id)
     {
         const auto &reader = sample.readers[id];
-        if (reader.count != config.messages || !reader.valid || reader.checksum != expected_checksum(config.messages))
+        if (reader.count != config.messages || !reader.valid || reader.checksum != expected_reader_sum(config.reader_work, config.messages))
             throw std::runtime_error("reader " + std::to_string(id) + ": payload/order/count validation failed");
         finished = std::max(finished, reader.finished);
     }

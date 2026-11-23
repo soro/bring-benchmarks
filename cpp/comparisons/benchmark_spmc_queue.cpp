@@ -31,7 +31,7 @@ static void BM_Spmc_WriteOnly(benchmark::State &state)
 BENCHMARK(BM_Spmc_WriteOnly)->UseManualTime();
 BENCHMARK(BM_Spmc_MultiReader)
     ->Apply(
-        [](benchmark::internal::Benchmark *benchmark)
+        [](auto *benchmark)
         {
             for (const int readers : {1, 2, 4, 7, 8})
             {

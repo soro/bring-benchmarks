@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from provenance import BENCH_ROOT as ROOT, build_info, run_identity
+from provenance import BENCH_ROOT as ROOT, snapshot_binary
 
 KEYS = ("mode", "capacity", "payload", "batch", "writer_work", "reader_work", "reader_padding", "burst")
 
@@ -79,11 +79,11 @@ def metadata(args, binary):
                                    for index in sorted((base / "cache").glob("index*"))]
     return dict(started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 arguments=vars(args), platform=platform.platform(), affinity=cpus, topology=topology,
-                binary=str(binary), **run_identity(binary),
-                sources=build_info(binary)["sources"],
+                binary=str(binary.source), **binary.identity,
+                sources=binary.manifest["sources"],
                 git_revision=capture(["git", "rev-parse", "HEAD"]), git_status=capture(["git", "status", "--short"]),
                 compiler=capture([args.compiler, "--version"]), lscpu=capture(["lscpu"]),
-                cmake_cache=text_file(binary.parents[1] / "CMakeCache.txt"),
+                cmake_cache=text_file(binary.source.parents[1] / "CMakeCache.txt"),
                 cpuinfo=text_file("/proc/cpuinfo"), load_before=os.getloadavg())
 
 
@@ -163,7 +163,11 @@ def main():
             groups.append(workload(writer_work=w, reader_work=r))
         if len({tuple(c.items()) for c in groups}) != len(groups):
             parser.error("work pairs must be distinct")
-    binary = (ROOT / args.binary).resolve()
+    with snapshot_binary(ROOT / args.binary) as binary:
+        run(args, binary, groups)
+
+
+def run(args, binary, groups):
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     info = metadata(args, binary)
@@ -183,11 +187,12 @@ def main():
                 for name, block in candidates:
                     case = group | dict(implementation=name, block=block, items=args.items,
                                         warmup=max(65536, 4 * group["capacity"]), writer_cpu=args.writer_cpu, reader_cpu=args.reader_cpu)
-                    command = [str(binary)]
+                    command = [str(binary.source)]
                     for key, value in case.items():
                         command.extend(["--" + key.replace("_", "-"), str(value)])
                     try:
-                        process = subprocess.run(command, text=True, capture_output=True, timeout=args.timeout)
+                        process = subprocess.run(command, executable=binary.path, text=True,
+                                                 capture_output=True, timeout=args.timeout)
                     except subprocess.TimeoutExpired:
                         (output / "failure.json").write_text(json.dumps(dict(command=command, timeout_seconds=args.timeout), indent=2))
                         raise RuntimeError(f"trial timed out; see {output / 'failure.json'}") from None
@@ -201,7 +206,7 @@ def main():
                     order += 1
                     row |= dict(repetition=repetition, order=order, command=command)
                     rows.append(row)
-                    row.update(run_identity(binary))
+                    row.update(binary.identity)
                     raw.write(json.dumps(row) + "\n")
                     raw.flush()
             print(f"round {repetition}/{args.repetitions}: {order} trials", flush=True)

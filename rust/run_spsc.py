@@ -89,6 +89,7 @@ def main():
     rows = []
     for row in csv.DictReader(lines[1:]):
         row["run"] = int(row["run"])
+        row["round_position"] = int(row["round_position"])
         row["elapsed_ns"] = int(row["elapsed_ns"])
         row["checksum"] = int(row["checksum"])
         row["million_items_per_second"] = float(row["million_items_per_second"])

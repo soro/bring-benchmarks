@@ -1,13 +1,16 @@
 #include "bring/queues/spsc/banked_spsc_queue.hpp"
 
+#include <algorithm>
 #include <barrier>
+#include <cerrno>
 #include <charconv>
 #include <chrono>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
-#include <string>
 #include <string_view>
+#include <system_error>
 #include <thread>
 
 #if defined(__linux__)
@@ -70,22 +73,64 @@ Config parse(int argc, char **argv)
         throw std::invalid_argument("use positive items/batch");
     if (!c.threaded && c.reader_cpu != -1)
         throw std::invalid_argument("--reader-cpu requires --threaded");
+    if (c.threaded && (c.writer_cpu == -1) != (c.reader_cpu == -1))
+        throw std::invalid_argument("explicit threaded placement requires both --writer-cpu and --reader-cpu");
+    if (c.threaded && c.writer_cpu >= 0 && c.writer_cpu == c.reader_cpu)
+        throw std::invalid_argument("writer and reader require distinct logical CPUs");
     return c;
 }
 
-int pin(int cpu)
+struct Placement
 {
-    if (cpu < 0)
-        return 0;
+    int error = 0;
 #if defined(__linux__)
-    if (cpu >= CPU_SETSIZE)
-        return EINVAL;
-    cpu_set_t set;
-    CPU_ZERO(&set);
-    CPU_SET(cpu, &set);
-    return pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
+    cpu_set_t mask{};
+#endif
+};
+
+Placement place(int cpu) noexcept
+{
+    Placement placement;
+#if defined(__linux__)
+    const auto self = pthread_self();
+    placement.error = pthread_getaffinity_np(self, sizeof(placement.mask), &placement.mask);
+    if (placement.error || cpu < 0)
+        return placement;
+    if (cpu >= CPU_SETSIZE || !CPU_ISSET(cpu, &placement.mask))
+    {
+        placement.error = EINVAL;
+        return placement;
+    }
+    cpu_set_t requested{};
+    CPU_SET(cpu, &requested);
+    placement.error = pthread_setaffinity_np(self, sizeof(requested), &requested);
+    if (!placement.error)
+    {
+        placement.error = pthread_getaffinity_np(self, sizeof(placement.mask), &placement.mask);
+        if (!placement.error && !CPU_EQUAL(&requested, &placement.mask))
+            placement.error = EINVAL;
+    }
 #else
-    return 1;
+    if (cpu >= 0)
+        placement.error = static_cast<int>(std::errc::operation_not_supported);
+#endif
+    return placement;
+}
+
+std::ostream &operator<<(std::ostream &out, const Placement &placement)
+{
+#if defined(__linux__)
+    bool first = true;
+    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu)
+        if (CPU_ISSET(cpu, &placement.mask))
+        {
+            out << (first ? "" : ",") << cpu;
+            first = false;
+        }
+    return out;
+#else
+    (void)placement;
+    return out << "unknown";
 #endif
 }
 
@@ -142,34 +187,40 @@ int run(const Config &config)
                                        });
     };
 
-    const int writer_error = pin(config.writer_cpu);
-    if (writer_error)
-        throw std::runtime_error("writer affinity failed: " + std::to_string(writer_error));
-    auto start = std::chrono::steady_clock::now();
+    Placement writer_placement, reader_placement;
+    std::chrono::steady_clock::time_point start;
     if (config.threaded)
     {
-        int reader_error = 0;
         std::barrier ready(2, [&]() noexcept { start = std::chrono::steady_clock::now(); });
         std::thread consumer(
             [&]
             {
-                reader_error = pin(config.reader_cpu);
+                reader_placement = place(config.reader_cpu);
                 ready.arrive_and_wait();
-                if (reader_error)
+                if (writer_placement.error || reader_placement.error)
                     return;
                 while (consumed != config.items)
                     consume();
             });
+        // Both threads inherit the caller's mask before either narrows its own.
+        writer_placement = place(config.writer_cpu);
         ready.arrive_and_wait();
-        if (!reader_error)
+        if (!writer_placement.error && !reader_placement.error)
             while (produced != config.items)
                 produce();
         consumer.join();
-        if (reader_error)
-            throw std::runtime_error("reader affinity failed: " + std::to_string(reader_error));
+        if (reader_placement.error)
+            throw std::system_error(reader_placement.error, std::generic_category(), "reader affinity");
+        if (writer_placement.error)
+            throw std::system_error(writer_placement.error, std::generic_category(), "writer affinity");
     }
     else
     {
+        writer_placement = place(config.writer_cpu);
+        if (writer_placement.error)
+            throw std::system_error(writer_placement.error, std::generic_category(), "writer affinity");
+        reader_placement = writer_placement;
+        start = std::chrono::steady_clock::now();
         // Deterministic same-thread work for instruction profiling. No retries,
         // pacing, or inter-core transfers are included in this mode.
         while (produced != config.items)
@@ -180,7 +231,9 @@ int run(const Config &config)
         }
     }
     const auto elapsed = std::chrono::steady_clock::now() - start;
-    std::cout << "threaded=" << config.threaded << " items=" << consumed << " batch=" << config.batch << " metadata_bytes=" << Q::publication_metadata_bytes
+    std::cout << "threaded=" << config.threaded << " affinity=" << (config.writer_cpu < 0 ? "inherited" : "explicit")
+              << " writer_mask=" << writer_placement << " reader_mask=" << reader_placement
+              << " items=" << consumed << " batch=" << config.batch << " metadata_bytes=" << Q::publication_metadata_bytes
               << " ns/item=" << std::chrono::duration<double, std::nano>(elapsed).count() / static_cast<double>(config.items) << " checksum=" << checksum << " valid=" << valid << '\n';
     return valid && produced == consumed ? 0 : 1;
 }

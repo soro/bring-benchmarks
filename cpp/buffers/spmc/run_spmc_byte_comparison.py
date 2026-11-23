@@ -2,20 +2,19 @@
 """Compare reliable byte broadcasts with prejoined, pinned readers."""
 
 import argparse
-import ctypes
-import hashlib
 import itertools
 import json
 import math
 from pathlib import Path
 import random
-import re
 import shlex
 import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from provenance import run_identity
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from byte_calibration import read_calibration, record_calibration, validate_phase_evidence
+from provenance import snapshot_binary
 
 
 def cpu_list(value):
@@ -32,101 +31,24 @@ def trial_orders(policies):
     return list(itertools.permutations(policies))
 
 
-def loaded_libc_digest(binary):
-    result = subprocess.run(["ldd", str(binary)], check=True, capture_output=True, text=True)
-    match = re.search(r"^\s*libc\.so\.6\s*=>\s*(/[^\n]+?)\s*\(0x[0-9a-f]+\)", result.stdout, re.MULTILINE)
-    if not match:
-        raise ValueError(f"could not resolve the benchmark's libc with ldd: {binary}")
-    return hashlib.sha256(Path(match[1]).read_bytes()).hexdigest()
-
-
-def runtime_memcpy(libc_digest):
-    # An IFUNC can select different code on hosts using the same libc file.
-    class DlInfo(ctypes.Structure):
-        _fields_ = [("filename", ctypes.c_char_p), ("base", ctypes.c_void_p),
-                    ("symbol", ctypes.c_char_p), ("symbol_address", ctypes.c_void_p)]
-
-    process = ctypes.CDLL(None)
-    memcpy = ctypes.cast(process.memcpy, ctypes.c_void_p).value
-    dladdr = process.dladdr
-    dladdr.argtypes = [ctypes.c_void_p, ctypes.POINTER(DlInfo)]
-    dladdr.restype = ctypes.c_int
-    info = DlInfo()
-    if not dladdr(memcpy, ctypes.byref(info)) or not info.filename or not info.base:
-        raise ValueError("could not locate the runtime memcpy implementation")
-    actual_digest = hashlib.sha256(Path(info.filename.decode()).read_bytes()).hexdigest()
-    if actual_digest != libc_digest:
-        raise ValueError("the runtime memcpy provider differs from the benchmark's libc")
-    return memcpy - info.base
-
-
-def validate_phase_evidence(entry, path):
-    case = f"{entry['policy']}/{entry['trace']} in {path}"
-    reference = entry["reference_path"]
-    if entry["basis"] != "closed-success-trace" or not isinstance(reference, str) or not reference.strip():
-        raise ValueError(f"missing calibrated path for {case}")
-    fields = ("reader_padding_by_phase", "writer_instructions_by_phase", "reader_unpadded_schedule_instructions_by_phase",
-              "reader_matched_instructions_by_phase", "matches_by_phase")
-    for field in fields:
-        values = entry[field]
-        if not isinstance(values, list) or len(values) != 16 or any(type(n) is not int or n < 0 for n in values):
-            raise ValueError(f"invalid {field} for {case}")
-    windows = entry["verification_windows_per_phase"]
-    if (type(windows) is not int or windows < 1 or len(entry["verification_samples_by_phase"]) != 16
-            or len(entry["zero_samples_by_phase"]) != 16):
-        raise ValueError(f"invalid calibration windows for {case}")
-    correct_copy = entry["copy_class_correction"]
-    if type(correct_copy) is not bool or max(entry["reader_padding_by_phase"]) > 1024 - 2 * correct_copy:
-        raise ValueError(f"invalid copy path correction or NOP count for {case}")
-    padding_basis = entry.get("reader_padding_basis", "explicit-phase-schedule")
-    if padding_basis not in ("explicit-phase-schedule", "explicit-uniform-schedule"):
-        raise ValueError(f"unknown padding kernel for {case}")
-    if padding_basis == "explicit-uniform-schedule":
-        counts = entry["reader_padding_by_phase"]
-        if (len(set(counts)) != 1 or counts[0] > 12 or correct_copy
-                or type(entry.get("matched_reader_function_ip")) is not int
-                or type(entry.get("zero_reader_function_ip")) is not int):
-            raise ValueError(f"invalid uniform padding for {case}")
-    for i, samples in enumerate(entry["verification_samples_by_phase"]):
-        writer = entry["writer_instructions_by_phase"][i]
-        unpadded = entry["reader_unpadded_schedule_instructions_by_phase"][i]
-        matched = entry["reader_matched_instructions_by_phase"][i]
-        matches = sum(reader_count == writer_count + 1 for writer_count, reader_count in samples)
-        # Preserve the observed pair and how often other paths occurred in held-out windows.
-        if (len(samples) != windows or 2 * matches <= windows or matches != entry["matches_by_phase"][i]
-                or writer < 1 or matched != writer + 1 or matched != unpadded + entry["reader_padding_by_phase"][i]
-                or [writer, matched] not in samples or [writer, unpadded] not in entry["zero_samples_by_phase"][i]):
-            raise ValueError(f"inconsistent instruction evidence at phase {i} for {case}")
-
-
-def load_calibration(args, binary_digest):
-    path = args.calibration or Path(str(args.binary) + ".calibration.json")
+def load_calibration(args, binary):
+    binary_digest = binary.identity["binary_sha256"]
+    path = args.calibration or Path(str(binary.source) + ".calibration.json")
     output = path.with_name(path.name + ".new") if path.exists() else path
     command = ["python3", str(Path(__file__).with_name("calibrate_spmc_byte_padding.py")),
-               "--binary", str(args.binary), "--cpus", f"{args.cpus[0]},{args.cpus[1]}",
+               "--binary", str(binary.source), "--cpus", f"{args.cpus[0]},{args.cpus[1]}",
                "--policies", *args.policies, "--traces", *args.traces, "--segments", str(args.segments),
                "--tango-depth", str(args.tango_depth), "--output", str(output)]
     regenerate = shlex.join(command)
     if output != path:
         regenerate += f" and pass --calibration {shlex.quote(str(output))} to this runner"
     if not path.is_file():
-        raise ValueError(f"no calibration for {args.binary} (SHA-256 {binary_digest}). "
+        raise ValueError(f"no calibration for {binary.source} (SHA-256 {binary_digest}). "
                          f"Run {regenerate} or select fixed --reader-padding 0 16")
-    content = path.read_bytes()
-    manifest = json.loads(content)
-    if manifest["binary_sha256"] != binary_digest:
-        raise ValueError(f"binary SHA-256 differs from {path}. Run {regenerate}")
-
-    libc_digest = loaded_libc_digest(args.binary)
-    if manifest["libc_sha256"] != libc_digest:
-        raise ValueError(f"libc SHA-256 differs from {path}. Run {regenerate}")
-    provenance = {"calibration_sha256": hashlib.sha256(content).hexdigest(), "libc_sha256": libc_digest}
-    if "memcpy_offset" in manifest:
-        offset = manifest["memcpy_offset"]
-        expected_offset = int(offset, 0) if isinstance(offset, str) else offset
-        if type(expected_offset) is not int or runtime_memcpy(libc_digest) != expected_offset:
-            raise ValueError(f"runtime memcpy differs from {path}. Run {regenerate}")
-        provenance["calibration_memcpy_offset"] = expected_offset
+    try:
+        manifest, provenance = read_calibration(binary, path, "spmc")
+    except ValueError as error:
+        raise ValueError(f"{error}. Run {regenerate}") from error
     entries = {}
     for policy, trace in itertools.product(args.policies, args.traces):
         tango = policy == "tango"
@@ -148,12 +70,12 @@ def load_calibration(args, binary_digest):
     return entries, provenance
 
 
-def run_trial(args, policy, workload, validation, calibrations):
+def run_trial(args, binary, policy, workload, validation, calibrations):
     readers, trace, padding, scope = workload
     cpus = args.cpus[:readers + 1]
     tango = policy == "tango"
     items = args.validation_items if validation else (args.small_items if trace == "small" else args.large_items)
-    command = [str(args.binary), "--policy", policy, "--trace", trace,
+    command = [str(binary.path), "--policy", policy, "--trace", trace,
                "--cpus", ",".join(map(str, cpus)), "--reader-padding", str(padding),
                "--pad-scope", scope, "--items", str(items), "--warmup", str(args.warmup),
                "--segments", str(args.segments)]
@@ -174,7 +96,10 @@ def run_trial(args, policy, workload, validation, calibrations):
                 "pad_scope": scope, "items": items, "warmup": args.warmup,
                 "validation": validation, "valid": True}
     if padding == "writer+1":
-        expected["reader_padding_mode"] = padding
+        # Earlier native binaries echoed the requested name. Both raw formats
+        # still have to report the exact schedule, copy mode and libc offset.
+        if row.get("reader_padding_mode") not in ("schedule", "writer+1"):
+            raise RuntimeError(f"expected scheduled padding for {command}: {row}")
         expected["reader_padding"] = None
         expected["reader_padding_basis"] = entry.get("reader_padding_basis", "explicit-phase-schedule")
         expected["reader_padding_by_phase"] = entry["reader_padding_by_phase"]
@@ -195,10 +120,7 @@ def run_trial(args, policy, workload, validation, calibrations):
     if (not 0 < publications < math.inf or not math.isclose(deliveries, publications * readers, rel_tol=1e-5)):
         raise RuntimeError(f"inconsistent publication or delivery rate for {command}: {row}")
     if padding == "writer+1":
-        row["calibration_basis"] = entry["basis"]
-        for field in ("reference_path", "writer_instructions_by_phase", "reader_unpadded_schedule_instructions_by_phase",
-                      "reader_matched_instructions_by_phase", "matches_by_phase", "verification_windows_per_phase"):
-            row[field] = entry[field]
+        record_calibration(row, entry, validation)
     return row
 
 
@@ -255,16 +177,18 @@ def main():
                  for n in readers for trace in args.traces
                  for padding in padding_modes for scope in ("all", "one")
                  if scope == "all" or (padding != "0" and n > 1 and args.one_padded)]
+    with snapshot_binary(args.binary) as binary:
+        calibrations, provenance = {}, {}
+        if "writer+1" in padding_modes:
+            try:
+                calibrations, provenance = load_calibration(args, binary)
+            except (OSError, KeyError, TypeError, AttributeError, ValueError, subprocess.CalledProcessError) as error:
+                parser.error(str(error))
+        run(args, binary, workloads, orders_per_cycle, calibrations, provenance)
+
+
+def run(args, binary, workloads, orders_per_cycle, calibrations, provenance):
     rng = random.Random(args.seed)
-    args.binary = args.binary.resolve(strict=True)
-    identity = run_identity(args.binary)
-    digest = identity["binary_sha256"]
-    calibrations, provenance = {}, {}
-    if "writer+1" in padding_modes:
-        try:
-            calibrations, provenance = load_calibration(args, digest)
-        except (OSError, KeyError, TypeError, AttributeError, ValueError, subprocess.CalledProcessError) as error:
-            parser.error(str(error))
     with args.output.open("x") as output:
         for round_id in range(args.rounds + 1):
             validation = round_id == 0
@@ -274,13 +198,15 @@ def main():
             for case in rng.sample(workloads, len(workloads)):
                 order = rng.choice(orders_per_cycle) if validation else orders[case][slot]
                 for policy in order:
-                    row = run_trial(args, policy, case, validation, calibrations)
+                    row = run_trial(args, binary, policy, case, validation, calibrations)
                     if case[2] == "writer+1":
                         if ("calibration_memcpy_offset" in provenance
                                 and row.get("libc_memcpy_offset") != provenance["calibration_memcpy_offset"]):
                             raise RuntimeError("the benchmark resolved a different memcpy implementation than its calibration")
                         row.update(provenance)
-                    row.update(round=round_id, **identity)
+                    if provenance:
+                        row["sweep_calibration_sha256"] = provenance["calibration_sha256"]
+                    row.update(round=round_id, **binary.identity)
                     print(json.dumps(row), file=output, flush=True)
             print("validation passed" if validation else f"round {round_id}/{args.rounds}", flush=True)
 

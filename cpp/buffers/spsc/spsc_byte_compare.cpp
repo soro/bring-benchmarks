@@ -1,7 +1,7 @@
 // Apply a process timeout when checking a new implementation. Timed retry loops contain no instrumentation.
 #include "bring/buffers/spsc/record_banked_spsc_byte_ring.hpp"
 #include "../../comparisons/broadcast_harness.hpp"
-#include "../byte_workload.hpp"
+#include "../byte_calibration.hpp"
 #ifdef BRING_HAS_AERON_BYTE_RING
 #include "../../comparisons/aeron_byte_ring.hpp"
 #endif
@@ -20,6 +20,8 @@
 #include <iomanip>
 #include <iostream>
 #include <latch>
+#include <optional>
+#include <utility>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -35,8 +37,9 @@ using byte_workload::produce;
 using byte_workload::Trace;
 constexpr std::size_t capacity = 1 << 20;
 constexpr std::size_t segments = 4;
-using Record = bring::RecordBankedSpscByteRing<capacity, segments, 8, 8>;
-using Cached = bring::CachedRecordBankedSpscByteRing<capacity, segments, 8, 8>;
+// Compare the address policies with the library's default record banking.
+using Record = bring::RecordBankedSpscByteRing<capacity, segments>;
+using Cached = bring::CachedRecordBankedSpscByteRing<capacity, segments>;
 
 struct Config
 {
@@ -49,7 +52,12 @@ struct Config
     int reader_cpu = -1;
     bool validate = false;
     bool capacity_probe = false;
-    bool writer_plus_one = false;
+    bool scheduled = false;
+    bool uniform_padding = false;
+    bool copy_correction = false;
+    bool calibration_probe = false;
+    unsigned probe_first = 16;
+    std::optional<byte_calibration::Schedule> schedule;
 };
 
 unsigned number(std::string_view value)
@@ -76,6 +84,21 @@ Config parse(int argc, char **argv)
     for (int i = 1; i < argc; ++i)
     {
         const std::string_view option = argv[i];
+        if (option == "--calibration-probe")
+        {
+            c.calibration_probe = true;
+            continue;
+        }
+        if (option == "--uniform-padding")
+        {
+            c.uniform_padding = true;
+            continue;
+        }
+        if (option == "--copy-class-correction")
+        {
+            c.copy_correction = true;
+            continue;
+        }
         if (option == "--capacity-probe")
         {
             c.capacity_probe = true;
@@ -95,9 +118,15 @@ Config parse(int argc, char **argv)
             c.trace = value;
         else if (option == "--reader-padding")
         {
-            c.writer_plus_one = value == "writer+1";
-            c.padding = c.writer_plus_one ? 0 : number(value);
+            if (value == "writer+1")
+                throw std::invalid_argument("writer+1 requires a verified calibration; use run_spsc_byte_comparison.py");
+            c.scheduled = value == "schedule";
+            c.padding = c.scheduled ? 0 : number(value);
         }
+        else if (option == "--padding-schedule")
+            c.schedule = byte_calibration::parse_schedule(value);
+        else if (option == "--probe-first")
+            c.probe_first = number(value);
         else if (option == "--writer-cpu")
             c.writer_cpu = static_cast<int>(number(value));
         else if (option == "--reader-cpu")
@@ -110,9 +139,16 @@ Config parse(int argc, char **argv)
             throw std::invalid_argument("unknown option: " + std::string(option));
     }
     if (c.items == 0 || (c.padding != 0 && (c.padding != 16 || !reader_padding_supported)))
-        throw std::invalid_argument("require positive --items and supported --reader-padding 0 or 16");
-    if (c.writer_plus_one && (c.trace != "small" || !reader_padding_supported))
-        throw std::invalid_argument("--reader-padding writer+1 requires --trace small and instruction padding support");
+        throw std::invalid_argument("require positive --items and --reader-padding 0, 16 or schedule on a supported target");
+    if (c.scheduled != c.schedule.has_value() || (c.scheduled && !byte_calibration::supported))
+        throw std::invalid_argument("scheduled padding requires --reader-padding schedule and --padding-schedule on x86-64 or AArch64");
+    if (c.uniform_padding && (!c.schedule || c.schedule->front() > 12 || c.copy_correction ||
+        !std::ranges::all_of(*c.schedule, [&](unsigned n) { return n == c.schedule->front(); })))
+        throw std::invalid_argument("--uniform-padding needs a constant schedule between 0 and 12");
+    if (c.copy_correction && (!c.schedule || std::ranges::max(*c.schedule) > byte_calibration::max_nops - 2))
+        throw std::invalid_argument("--copy-class-correction needs a padding schedule with headroom for two NOPs");
+    if (c.calibration_probe && (c.probe_first < 16 || c.probe_first % 16 || !c.schedule || c.validate || c.capacity_probe))
+        throw std::invalid_argument("calibration probes require scheduled timing-mode reads and a --probe-first multiple of 16 >= 16");
     if (!c.capacity_probe &&
         (c.writer_cpu < 0 || c.reader_cpu < 0 || physical_core(c.writer_cpu) == physical_core(c.reader_cpu)))
         throw std::invalid_argument("--writer-cpu and --reader-cpu must select different physical cores");
@@ -141,7 +177,35 @@ template <class Queue> void probe_capacity(const Config &c, const Trace &sizes)
               << ",\"accepted_payload_bytes\":" << payload << "}\n";
 }
 
-template <class Queue, bool Validate, unsigned Padding>
+// A four-byte reader can be within a few instructions of its writer before
+// padding. These specializations avoid a phase lookup and indirect jump.
+template <bool Validate, class Reader>
+auto uniform_kernel(const Config &c)
+{
+    using Kernel = decltype(&consume<Validate, 0, Reader>);
+    static constexpr auto kernels = []<std::size_t... N>(std::index_sequence<N...>) {
+        return std::array<Kernel, sizeof...(N)>{&byte_calibration::consume_constant<Validate, N, Reader>...};
+    }(std::make_index_sequence<13>{});
+    return c.uniform_padding ? kernels[c.schedule->front()] : Kernel{};
+}
+
+void report_padding(const Config &c)
+{
+    if (!c.schedule)
+    {
+        std::cout << ",\"reader_padding_mode\":\"fixed\",\"reader_padding\":" << c.padding;
+        return;
+    }
+    std::cout << ",\"reader_padding_mode\":\"schedule\",\"reader_padding\":null,\"reader_padding_basis\":\""
+              << (c.uniform_padding ? "explicit-uniform-schedule" : "explicit-phase-schedule")
+              << "\",\"reader_padding_by_phase\":[" << c.schedule->front();
+    for (std::size_t i = 1; i < c.schedule->size(); ++i)
+        std::cout << ',' << (*c.schedule)[i];
+    std::cout << "],\"copy_class_correction\":" << c.copy_correction
+              << ",\"libc_memcpy_offset\":" << byte_calibration::memcpy_offset();
+}
+
+template <class Queue, bool Validate>
 int run(const Config &c, const Trace &sizes)
 {
     broadcast_bench::AffinityScope affinity({c.writer_cpu, c.reader_cpu});
@@ -163,9 +227,23 @@ int run(const Config &c, const Trace &sizes)
             return;
         }
         reader_pinned.count_down();
-        warm_valid = consume<Validate, Padding>(endpoints.reader, sizes, 0, c.warmup);
-        warm_done.arrive_and_wait();
-        valid = consume<Validate, Padding>(endpoints.reader, sizes, c.warmup, c.items);
+        auto &reader = endpoints.reader;
+        using Reader = std::remove_reference_t<decltype(reader)>;
+        auto measure = [&](auto kernel, const auto &...extra) {
+            warm_valid = kernel(reader, sizes, 0, c.warmup, extra...);
+            warm_done.arrive_and_wait();
+            valid = kernel(reader, sizes, c.warmup, c.items, extra...);
+        };
+        if (auto kernel = uniform_kernel<Validate, Reader>(c))
+            measure(kernel);
+        else if (c.schedule && c.copy_correction)
+            measure(&byte_calibration::consume<Validate, true, Reader>, *c.schedule);
+        else if (c.schedule)
+            measure(&byte_calibration::consume<Validate, false, Reader>, *c.schedule);
+        else if (c.padding)
+            measure(&consume<Validate, 16, Reader>);
+        else
+            measure(&consume<Validate, 0, Reader>);
         reader_finish = Clock::now();
     });
     reader_pinned.wait();
@@ -180,10 +258,8 @@ int run(const Config &c, const Trace &sizes)
     const auto ns = std::chrono::duration<double, std::nano>(std::max(reader_finish, writer_finish) - start).count();
     const auto payload_bytes = byte_workload::payload_bytes(sizes, c.warmup, c.items);
     std::cout << std::setprecision(10) << std::boolalpha
-              << "{\"policy\":\"" << c.policy << "\",\"trace\":\"" << c.trace << "\",\"reader_padding\":" << Padding
-              << ",\"reader_padding_mode\":\"" << (c.writer_plus_one ? "writer+1" : "fixed") << '"';
-    if (c.writer_plus_one)
-        std::cout << ",\"reader_padding_source\":\"reference-clang-22.1.8-x86_64-thinlto\"";
+              << "{\"policy\":\"" << c.policy << "\",\"trace\":\"" << c.trace << '"';
+    report_padding(c);
     std::cout << ",\"items\":" << c.items << ",\"warmup\":" << c.warmup << ",\"payload_bytes\":" << payload_bytes
               << ",\"capacity_bytes\":" << capacity;
     if constexpr (requires { Queue::segment_size; })
@@ -195,20 +271,28 @@ int run(const Config &c, const Trace &sizes)
     return warm_valid && valid ? 0 : 1;
 }
 
-// The writer+1 counts are calibrated on the four-byte steady success path of
-// the documented x86-64 ThinLTO build. Other toolchains require a new audit.
-template <class Queue, unsigned MatchedNops> int compare(const Config &c, const Trace &sizes)
+template <class Queue> int compare(const Config &c, const Trace &sizes)
 {
     if (c.capacity_probe)
     {
         probe_capacity<Queue>(c, sizes);
         return 0;
     }
-    if (c.writer_plus_one)
-        return c.validate ? run<Queue, true, MatchedNops>(c, sizes) : run<Queue, false, MatchedNops>(c, sizes);
-    if (c.validate)
-        return c.padding ? run<Queue, true, 16>(c, sizes) : run<Queue, true, 0>(c, sizes);
-    return c.padding ? run<Queue, false, 16>(c, sizes) : run<Queue, false, 0>(c, sizes);
+    if (c.calibration_probe)
+    {
+        broadcast_bench::AffinityScope affinity({c.writer_cpu, c.reader_cpu});
+        auto endpoints = Queue::create();
+        const auto result = byte_calibration::probe<0>(endpoints.writer, endpoints.reader, sizes, c.probe_first,
+            &*c.schedule, c.copy_correction, uniform_kernel<false, decltype(endpoints.reader)>(c));
+        std::cout << std::boolalpha << "{\"calibration_probe\":true,\"policy\":\"" << c.policy
+                  << "\",\"trace\":\"" << c.trace << "\",\"probe_first\":" << c.probe_first
+                  << ",\"valid\":" << result.valid << ",\"writer_function_ip\":" << result.writer_function
+                  << ",\"reader_function_ip\":" << result.reader_function << ",\"marker_ip\":" << result.marker_function;
+        report_padding(c);
+        std::cout << "}\n";
+        return result.valid ? 0 : 1;
+    }
+    return c.validate ? run<Queue, true>(c, sizes) : run<Queue, false>(c, sizes);
 }
 } // namespace
 
@@ -217,10 +301,9 @@ int main(int argc, char **argv)
     if (argc == 2 && std::string_view(argv[1]) == "--help")
     {
         std::cout << "Options: --policy record|cached|aeron|quill --trace small|mixed|alias"
-                     " --reader-padding 0|16|writer+1 --items N --warmup N"
+                     " --reader-padding 0|16|schedule [--padding-schedule N[,N...]] --items N --warmup N"
                      " --writer-cpu ID --reader-cpu ID --validate --capacity-probe\n"
-                     "writer+1 reuses per-policy NOP counts from the reference Clang 22.1.8 x86-64"
-                     " ThinLTO build for four-byte records. Audit this executable to verify its counts.\n";
+                     "Use run_spsc_byte_comparison.py for verified writer+1 runs.\n";
         return 0;
     }
     try
@@ -228,16 +311,16 @@ int main(int argc, char **argv)
         const auto c = parse(argc, argv);
         const auto sizes = frame_sizes(c.trace);
         if (c.policy == "record")
-            return compare<Record, 11>(c, sizes);
+            return compare<Record>(c, sizes);
         if (c.policy == "cached")
-            return compare<Cached, 9>(c, sizes);
+            return compare<Cached>(c, sizes);
 #ifdef BRING_HAS_AERON_BYTE_RING
         if (c.policy == "aeron")
-            return compare<byte_bench::AeronByteRing<capacity>, 49>(c, sizes);
+            return compare<byte_bench::AeronByteRing<capacity>>(c, sizes);
 #endif
 #ifdef BRING_HAS_QUILL_BYTE_RING
         if (c.policy == "quill")
-            return compare<byte_bench::QuillByteRing<capacity>, 1>(c, sizes);
+            return compare<byte_bench::QuillByteRing<capacity>>(c, sizes);
 #endif
         throw std::invalid_argument("unknown or disabled --policy: " + std::string(c.policy));
     }

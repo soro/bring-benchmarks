@@ -40,6 +40,8 @@ class DisruptorAdapter
     };
 
   public:
+    static constexpr std::size_t ring_slots = Buffer::BUFFER_SIZE;
+
     explicit DisruptorAdapter(std::size_t readers)
     {
         std::vector<disruptor4cpp::sequence *> gates;
@@ -77,5 +79,5 @@ static void BM_Disruptor_MultiReader(benchmark::State &state)
     broadcast_bench::measure<DisruptorAdapter>(state, state.range(0));
 }
 BENCHMARK(BM_Disruptor_WriteOnly)->UseManualTime();
-BENCHMARK(BM_Disruptor_MultiReader)->Apply(broadcast_bench::reader_arguments);
+BENCHMARK(BM_Disruptor_MultiReader)->Arg(1)->Arg(2)->Arg(4)->Arg(7)->Arg(8)->ArgName("readers")->UseManualTime();
 BENCHMARK_MAIN();

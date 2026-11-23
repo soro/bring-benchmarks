@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from provenance import run_identity
+from provenance import snapshot_binary
 
 
 def rounds(args):
@@ -51,20 +51,22 @@ def main():
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error("repetitions must be positive")
-    with args.output.open("x") as output:
+    with (snapshot_binary(args.bin_dir / "mpmc_compare") as timed_binary,
+          snapshot_binary(args.bin_dir / "mpmc_compare_diagnostics") as diagnostics_binary,
+          args.output.open("x") as output):
         for repetition, cases in enumerate(rounds(args)):
             diagnostic = repetition == 0
             items = min(args.items, 262144) if diagnostic else args.items
             for name, padding in cases:
-                binary = args.bin_dir / ("mpmc_compare_diagnostics" if diagnostic else "mpmc_compare")
-                command = [str(binary), "--implementation", name, "--reader-padding", str(padding),
+                binary = diagnostics_binary if diagnostic else timed_binary
+                command = [str(binary.path), "--implementation", name, "--reader-padding", str(padding),
                            "--items", str(items), "--warmup", str(args.warmup), "--cpus", args.cpus]
                 result = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE, timeout=90)
                 row = json.loads(result.stdout)
                 if (row["implementation"] != name or row["reader_padding"] != padding or
                         row["diagnostics"] != diagnostic or not row["valid"]):
                     raise RuntimeError(f"unexpected benchmark result: {row}")
-                row.update(repetition=repetition, **run_identity(binary))
+                row.update(repetition=repetition, **binary.identity)
                 print(json.dumps(row), file=output, flush=True)
             print("diagnostics complete" if diagnostic else f"round {repetition}/{args.repetitions}", flush=True)
 

@@ -1,6 +1,10 @@
 find_package(Threads REQUIRED)
 
 if(BUILD_TESTING)
+  add_test(NAME test_byte_calibration
+    COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_byte_calibration.py")
+  add_test(NAME test_binary_provenance
+    COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_provenance.py")
   find_package(GTest CONFIG QUIET)
   if(NOT GTest_FOUND)
     include(FetchContent)
@@ -18,9 +22,15 @@ endif()
 add_executable(spsc_probe queues/spsc/spsc_probe.cpp)
 target_link_libraries(spsc_probe PRIVATE bring::bring Threads::Threads)
 bring_bench_warnings(spsc_probe)
+if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_test(NAME test_spsc_probe_affinity
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_spsc_probe_affinity.py"
+      "$<TARGET_FILE:spsc_probe>")
+  set_tests_properties(test_spsc_probe_affinity PROPERTIES TIMEOUT 30)
+endif()
 
 add_executable(spsc_byte_compare buffers/spsc/spsc_byte_compare.cpp)
-target_link_libraries(spsc_byte_compare PRIVATE bring::bring Threads::Threads)
+target_link_libraries(spsc_byte_compare PRIVATE bring::bring Threads::Threads ${CMAKE_DL_LIBS})
 include(comparisons/aeron_byte_ring.cmake)
 include(comparisons/quill_byte_ring.cmake)
 foreach(adapter IN ITEMS bring_aeron_byte_ring bring_quill_byte_ring)
@@ -32,7 +42,7 @@ bring_bench_warnings(spsc_byte_compare)
 
 add_executable(spmc_byte_compare buffers/spmc/spmc_byte_compare.cpp)
 target_compile_definitions(spmc_byte_compare PRIVATE BRING_SPMC_BYTE_BENCHMARK=1)
-target_link_libraries(spmc_byte_compare PRIVATE bring::bring Threads::Threads)
+target_link_libraries(spmc_byte_compare PRIVATE bring::bring Threads::Threads ${CMAKE_DL_LIBS})
 include(comparisons/tango_byte_ring.cmake)
 if(TARGET bring_tango_byte_ring)
   target_link_libraries(spmc_byte_compare PRIVATE bring_tango_byte_ring)
@@ -105,7 +115,12 @@ foreach(target IN ITEMS mpmc_compare mpmc_compare_diagnostics)
 endforeach()
 target_compile_definitions(mpmc_compare_diagnostics PRIVATE BRING_MPMC_DIAGNOSTICS=1)
 
-foreach(target IN ITEMS spsc_probe spsc_byte_compare spmc_byte_compare spmc_byte_final_latency
+if(TARGET bring_quill_byte_ring)
+  bring_record_provenance(spsc_byte_compare --quill-headers-sha256 "${quill_headers_sha256}")
+else()
+  bring_record_provenance(spsc_byte_compare)
+endif()
+foreach(target IN ITEMS spsc_probe spmc_byte_compare spmc_byte_final_latency
                         spsc_compare spsc_compare_diagnostics mpmc_compare mpmc_compare_diagnostics)
   bring_record_provenance(${target})
 endforeach()

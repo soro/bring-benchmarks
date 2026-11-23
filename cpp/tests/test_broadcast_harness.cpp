@@ -1,4 +1,5 @@
 #include "../comparisons/broadcast_adapters.hpp"
+#include "../comparisons/broadcast_calibration.hpp"
 #include "bring/queues/spmc/spmc_broadcast_queue.hpp"
 
 #include <gtest/gtest.h>
@@ -115,6 +116,74 @@ TEST_F(BroadcastHarness, ChecksumDetectsCorruptionOutsideSequenceWord)
 {
     EXPECT_THROW(fake<false>(Fault::corrupt_payload), std::runtime_error);
     EXPECT_THROW(fake<true>(Fault::corrupt_payload), std::runtime_error);
+}
+
+TEST_F(BroadcastHarness, MinimalReaderTouchesOnlyTheSequenceAndFullValidationChecksAllWords)
+{
+    config.reader_work = ReaderWork::sequence;
+    if (runtime_reader_padding::supported)
+        config.padding = {1u, 19u};
+    for (const auto &reader : fake<false>(Fault::corrupt_payload).readers)
+        EXPECT_EQ(reader.checksum, expected_reader_sum(ReaderWork::sequence, config.messages));
+    EXPECT_THROW(fake<true>(Fault::corrupt_payload), std::runtime_error);
+    config.timeout = std::chrono::milliseconds(20);
+    EXPECT_THROW(fake<false>(Fault::drop_tail), std::runtime_error);
+}
+
+TEST(BroadcastHarnessConfig, EvenASingleRetryInvalidatesAnInstructionWindow)
+{
+    std::atomic<bool> cancelled{false};
+    RetryWatchdog watchdog(cancelled, Clock::now() + std::chrono::seconds(1));
+    EXPECT_FALSE(watchdog.retried());
+    watchdog.failed();
+    EXPECT_TRUE(watchdog.retried());
+}
+
+TEST(BroadcastHarnessConfig, CalibrationMeasuresFiveCompleteLapsInBoundedBursts)
+{
+    static_assert(calibration_window_laps >= 5);
+    for (const std::size_t slots : {16384u, 32768u})
+    {
+        std::vector<std::vector<std::size_t>> schedules;
+        for (const auto burst_limit : verification_burst_limits)
+        {
+            std::size_t published = 0;
+            bool crossed_segment = false;
+            bool crossed_wrap = false;
+            std::vector<std::size_t> ends;
+            for_calibration_bursts(slots, calibration_window_laps, burst_limit, [&](std::size_t count) {
+                EXPECT_GT(count, 0u);
+                EXPECT_LE(count, std::min(slots / 4, burst_limit));
+                const auto last = published + count - 1;
+                crossed_segment |= published % slots < slots / 2 && last % slots >= slots / 2;
+                crossed_wrap |= published / slots != last / slots;
+                published += count;
+                ends.push_back(published);
+            });
+            EXPECT_EQ(published, slots * calibration_window_laps);
+            EXPECT_TRUE(crossed_segment);
+            EXPECT_TRUE(crossed_wrap);
+            EXPECT_EQ(std::find(schedules.begin(), schedules.end(), ends), schedules.end());
+            schedules.push_back(std::move(ends));
+        }
+    }
+}
+
+TEST(BroadcastHarnessConfig, WriterPlusOneUsesTheMeasuredReaderPath)
+{
+    EXPECT_FALSE(select_padding(0, -3).has_value());
+    EXPECT_EQ(select_padding(4, 0), ReaderPadding{0});
+    EXPECT_EQ(select_padding(12, 8), ReaderPadding{8});
+    EXPECT_THROW(select_padding(-1, -5), std::runtime_error);
+    EXPECT_THROW(select_padding(1986, 1982), std::runtime_error);
+}
+
+TEST_F(BroadcastHarness, InvalidPaddingFailsBeforeStarting)
+{
+    config.padding = {5u};
+    EXPECT_THROW(fake(), std::invalid_argument);
+    config.padding = {std::nullopt, runtime_reader_padding::max_nops + 1};
+    EXPECT_THROW(fake(), std::invalid_argument);
 }
 
 TEST_F(BroadcastHarness, FullValidationDetectsChecksumPreservingReordering)

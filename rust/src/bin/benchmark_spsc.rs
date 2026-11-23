@@ -1,10 +1,12 @@
 //! Compare the same 64-byte SPSC workload through the two Bring publishers and rtrb.
 
+use bring::queues::init::array_from_fn;
 use bring::queues::spsc::{BankedSpscQueue, TwoTierSpscQueue};
 use rtrb::RingBuffer;
 use std::hint::black_box;
+use std::ops::Range;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Barrier, OnceLock};
+use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -13,25 +15,20 @@ const SEGMENTS: usize = 4;
 const BLOCK: usize = 4;
 const CHUNK: usize = 64;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-#[repr(C)]
-struct Item {
-    sequence: u64,
-    payload: [u64; 7],
+type Item = [u64; 8];
+
+fn item_words(seq: usize) -> impl Fn(usize) -> u64 {
+    move |index| if index < 2 { seq as u64 } else { 0 }
 }
 
-impl Item {
-    fn new(seq: usize) -> Self {
-        let sequence = seq as u64;
-        Self {
-            sequence,
-            payload: [sequence, 0, 0, 0, 0, 0, 0],
-        }
-    }
+fn item(seq: usize) -> Item {
+    std::array::from_fn(item_words(seq))
 }
 
 struct Config {
     items: usize,
+    warmup: usize,
+    seed: u64,
     repetitions: usize,
     consumer_work: usize,
     validate: bool,
@@ -43,6 +40,8 @@ struct Config {
 fn arguments() -> Result<Config, String> {
     let mut c = Config {
         items: 50_000_000,
+        warmup: 65_536,
+        seed: 20261008,
         repetitions: 5,
         consumer_work: 0,
         validate: false,
@@ -55,7 +54,7 @@ fn arguments() -> Result<Config, String> {
         match key.as_str() {
             "--help" | "-h" => {
                 println!(
-                    "benchmark_spsc [--items N] [--repetitions N] [--consumer-work N] [--validate] [--benchmark NAME] [--writer-cpu N] [--reader-cpu N]"
+                    "benchmark_spsc [--items N] [--warmup N] [--repetitions N] [--seed N] [--consumer-work N] [--validate] [--benchmark NAME] [--writer-cpu N] [--reader-cpu N]"
                 );
                 println!("Available cases:");
                 for case in cases() {
@@ -65,7 +64,15 @@ fn arguments() -> Result<Config, String> {
             }
             "--validate" => c.validate = true,
             "--benchmark" => c.filter = Some(args.next().ok_or("missing benchmark name")?),
-            "--items" | "--repetitions" | "--consumer-work" | "--writer-cpu" | "--reader-cpu" => {
+            "--seed" => {
+                c.seed = args
+                    .next()
+                    .ok_or("missing seed")?
+                    .parse()
+                    .map_err(|_| "invalid seed")?;
+            }
+            "--items" | "--warmup" | "--repetitions" | "--consumer-work" | "--writer-cpu"
+            | "--reader-cpu" => {
                 let value = args
                     .next()
                     .ok_or_else(|| format!("missing value for {key}"))?
@@ -73,6 +80,7 @@ fn arguments() -> Result<Config, String> {
                     .map_err(|_| format!("invalid nonnegative integer for {key}"))?;
                 match key.as_str() {
                     "--items" => c.items = value,
+                    "--warmup" => c.warmup = value,
                     "--repetitions" => c.repetitions = value,
                     "--consumer-work" => c.consumer_work = value,
                     "--writer-cpu" => c.writer_cpu = value,
@@ -85,9 +93,9 @@ fn arguments() -> Result<Config, String> {
     if c.items == 0 || c.repetitions == 0 {
         return Err("items and repetitions must be positive".into());
     }
-    if c.writer_cpu == c.reader_cpu {
-        return Err("select distinct CPUs for the writer and reader".into());
-    }
+    c.warmup
+        .checked_add(c.items)
+        .ok_or("warmup plus items exceeds usize")?;
     if let Some(name) = &c.filter
         && !cases().iter().any(|case| case.name == name)
     {
@@ -106,11 +114,11 @@ struct Observations {
 
 impl Observations {
     #[inline]
-    fn read(&mut self, item: &Item, expected: usize, c: &Config) {
+    fn read(&mut self, value: &Item, expected: usize, c: &Config) {
         if c.validate {
-            self.corrupt |= *item != Item::new(expected);
+            self.corrupt |= *value != item(expected);
         }
-        let sum = item.sequence.wrapping_add(item.payload[0]);
+        let sum = value[0].wrapping_add(value[1]);
         self.checksum = self.checksum.wrapping_add(sum);
         if c.consumer_work > 0 {
             let mut state = sum;
@@ -123,12 +131,28 @@ impl Observations {
             black_box(state);
         }
     }
+
+    fn check(&self, records: Range<usize>) -> Result<(), String> {
+        // Each record contributes its sequence twice.
+        let count = records.len() as u64;
+        let expected = count.wrapping_mul(
+            (records.start as u64)
+                .wrapping_mul(2)
+                .wrapping_add(count)
+                .wrapping_sub(1),
+        );
+        if self.corrupt || self.checksum != expected {
+            return Err(format!(
+                "payload/order or checksum mismatch for records {records:?}"
+            ));
+        }
+        Ok(())
+    }
 }
 
 struct ResultRow {
     elapsed: Duration,
     reads: Observations,
-    written: u64,
 }
 
 #[derive(Clone, Copy)]
@@ -215,49 +239,69 @@ fn cases() -> Vec<Case> {
     .collect()
 }
 
-// The worker threads report affinity errors before the shared start. Both workers
-// leave the barrier even if pinning fails, so a rejected configuration cannot hang.
+// The calling thread is the pinned writer. Keep both endpoints alive across
+// the warmup and measured phases, including their cursor and allocation state.
 fn threaded(
     c: &Config,
-    produce: impl FnOnce() -> u64 + Send,
-    consume: impl FnOnce() -> Observations + Send,
+    mut produce: impl FnMut(Range<usize>),
+    mut consume: impl FnMut(Range<usize>) -> Observations + Send,
 ) -> Result<ResultRow, String> {
-    let ready = Barrier::new(3);
+    let (ready, status) = mpsc::channel();
     let start = AtomicBool::new(false);
-    let failure = OnceLock::new();
-    let prepare = |cpu| {
-        if let Err(error) = pin_thread(cpu) {
-            let _ = failure.set(error);
-        }
-        ready.wait();
-        while !start.load(Ordering::Acquire) {
-            std::hint::spin_loop();
-        }
-        failure.get().is_none()
-    };
     thread::scope(|scope| {
-        let writer = scope.spawn(|| if prepare(c.writer_cpu) { produce() } else { 0 });
-        let reader = scope.spawn(|| {
-            if prepare(c.reader_cpu) {
-                consume()
-            } else {
-                Observations::default()
+        let start_gate = &start;
+        let reader = scope.spawn(move || {
+            if let Err(error) = pin_thread(c.reader_cpu) {
+                ready.send(Err(error)).unwrap();
+                return None;
             }
+            ready.send(Ok(())).unwrap();
+            let warm = consume(0..c.warmup);
+            ready.send(Ok(())).unwrap();
+            while !start_gate.load(Ordering::Acquire) {
+                std::hint::spin_loop();
+            }
+            let reads = consume(c.warmup..c.warmup + c.items);
+            Some((Instant::now(), warm, reads))
         });
-        ready.wait();
-        let now = Instant::now();
+        status.recv().expect("reader exited during startup")?;
+        produce(0..c.warmup);
+        status.recv().expect("reader exited during warmup")?;
+        let begin = Instant::now();
         start.store(true, Ordering::Release);
-        let written = writer.join().expect("writer thread panicked");
-        let reads = reader.join().expect("reader thread panicked");
-        if let Some(err) = failure.get() {
-            return Err(err.clone());
-        }
+        produce(c.warmup..c.warmup + c.items);
+        let writer_end = Instant::now();
+        let (reader_end, warm, reads) = reader.join().expect("reader panicked").unwrap();
+        warm.check(0..c.warmup)?;
         Ok(ResultRow {
-            elapsed: now.elapsed(),
+            elapsed: writer_end.max(reader_end) - begin,
             reads,
-            written,
         })
     })
+}
+
+#[cfg(target_os = "linux")]
+fn check_allowed_cpus(cpus: impl Iterator<Item = usize>) -> Result<(), String> {
+    // SAFETY: sched_getaffinity writes the current thread's mask into a cpu_set_t.
+    let allowed = unsafe {
+        let mut set: libc::cpu_set_t = std::mem::zeroed();
+        if libc::sched_getaffinity(0, std::mem::size_of_val(&set), &mut set) != 0 {
+            return Err(format!(
+                "reading CPU affinity: {}",
+                std::io::Error::last_os_error()
+            ));
+        }
+        set
+    };
+    for cpu in cpus {
+        // SAFETY: short-circuit the mask lookup if the index exceeds cpu_set_t.
+        if cpu >= libc::CPU_SETSIZE as usize || !unsafe { libc::CPU_ISSET(cpu, &allowed) } {
+            return Err(format!(
+                "CPU {cpu} is outside the process's initial affinity mask"
+            ));
+        }
+    }
+    Ok(())
 }
 
 #[cfg(target_os = "linux")]
@@ -282,35 +326,32 @@ fn pin_thread(cpu: usize) -> Result<(), String> {
 
 #[cfg(not(target_os = "linux"))]
 fn pin_thread(_cpu: usize) -> Result<(), String> {
-    Err("threaded measurements with fixed affinity require Linux".into())
+    Err("measurements with fixed affinity require Linux".into())
 }
 
 // Each queue supplies monomorphized operations. Selection of the publisher,
 // copy/borrow API and threaded/same-thread mode happens before the timed loops.
-fn stream(
+fn stream<P: Copy>(
     c: &Config,
     mode: Mode,
-    mut push: impl FnMut(Item) -> bool + Send,
+    prepare: impl Fn(usize) -> P,
+    mut push: impl FnMut(P) -> bool,
     mut read: impl FnMut(usize, &mut Observations) -> bool + Send,
 ) -> Result<ResultRow, String> {
     match mode {
         Mode::Threaded => threaded(
             c,
-            move || {
-                let mut sum = 0u64;
-                for seq in 0..c.items {
-                    let item = Item::new(seq);
-                    while !push(item) {
+            |records| {
+                for seq in records {
+                    let input = prepare(seq);
+                    while !push(input) {
                         std::hint::spin_loop();
                     }
-                    sum = sum.wrapping_add(2u64.wrapping_mul(seq as u64));
-                    black_box(item);
                 }
-                sum
             },
-            move || {
+            |records| {
                 let mut reads = Observations::default();
-                for seq in 0..c.items {
+                for seq in records {
                     while !read(seq, &mut reads) {
                         std::hint::spin_loop();
                     }
@@ -319,20 +360,23 @@ fn stream(
             },
         ),
         Mode::SameThread => {
-            pin_thread(c.writer_cpu)?;
-            let mut reads = Observations::default();
-            let mut written = 0u64;
-            let now = Instant::now();
-            for seq in 0..c.items {
-                let item = black_box(Item::new(seq));
-                assert!(push(item), "single-record handoff found a full ring");
-                assert!(read(seq, &mut reads), "published record missing");
-                written = written.wrapping_add(2u64.wrapping_mul(seq as u64));
-            }
+            let mut transfer = |records: Range<usize>| {
+                let mut reads = Observations::default();
+                for seq in records {
+                    assert!(
+                        push(black_box(prepare(seq))),
+                        "single-record handoff found a full ring"
+                    );
+                    assert!(read(seq, &mut reads), "published record missing");
+                }
+                reads
+            };
+            transfer(0..c.warmup).check(0..c.warmup)?;
+            let begin = Instant::now();
+            let reads = transfer(c.warmup..c.warmup + c.items);
             Ok(ResultRow {
-                elapsed: now.elapsed(),
+                elapsed: begin.elapsed(),
                 reads,
-                written,
             })
         }
     }
@@ -344,8 +388,16 @@ macro_rules! run_bring {
     ($queue:ty, $case:expr, $c:expr) => {{
         let (mut writer, mut reader) = <$queue>::create();
         let push = |item| writer.try_push(item).is_ok();
+        let consume = |seq, out: &mut Observations| {
+            reader
+                .try_consume(|item| {
+                    out.read(item, seq, $c);
+                    black_box(item);
+                })
+                .is_some()
+        };
         match $case.access {
-            Access::Copy => stream($c, $case.mode, push, |seq, out| {
+            Access::Copy => stream($c, $case.mode, item, push, |seq, out| {
                 reader
                     .try_pop()
                     .map(|item| {
@@ -354,26 +406,13 @@ macro_rules! run_bring {
                     })
                     .is_some()
             }),
-            Access::Borrow => stream($c, $case.mode, push, |seq, out| {
-                reader
-                    .try_consume(|item| {
-                        out.read(item, seq, $c);
-                        black_box(item);
-                    })
-                    .is_some()
-            }),
+            Access::Borrow => stream($c, $case.mode, item, push, consume),
             Access::Construct => stream(
                 $c,
                 $case.mode,
-                |item| writer.try_push_with(|| item),
-                |seq, out| {
-                    reader
-                        .try_consume(|item| {
-                            out.read(item, seq, $c);
-                            black_box(item);
-                        })
-                        .is_some()
-                },
+                |seq| seq,
+                |seq| writer.try_emplace(array_from_fn(item_words(seq))),
+                consume,
             ),
         }
     }};
@@ -384,21 +423,17 @@ fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
     if case.chunk == CHUNK {
         return threaded(
             c,
-            move || {
-                let mut seq = 0;
-                let mut checksum = 0u64;
-                while seq < c.items {
-                    let count = (c.items - seq).min(CHUNK);
+            move |records| {
+                let mut seq = records.start;
+                while seq < records.end {
+                    let count = (records.end - seq).min(CHUNK);
                     let Ok(mut chunk) = writer.write_chunk_uninit(count) else {
                         std::hint::spin_loop();
                         continue;
                     };
                     let (a, b) = chunk.as_mut_slices();
                     for slot in a.iter_mut().chain(b) {
-                        let item = Item::new(seq);
-                        slot.write(item);
-                        checksum = checksum.wrapping_add(2u64.wrapping_mul(seq as u64));
-                        black_box(item);
+                        slot.write(item(seq));
                         seq += 1;
                     }
                     // SAFETY: initialized every slot of both slices of this chunk.
@@ -406,13 +441,12 @@ fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
                         chunk.commit_all();
                     }
                 }
-                checksum
             },
-            move || {
-                let mut seq = 0;
+            move |records| {
+                let mut seq = records.start;
                 let mut out = Observations::default();
-                while seq < c.items {
-                    let count = (c.items - seq).min(CHUNK);
+                while seq < records.end {
+                    let count = (records.end - seq).min(CHUNK);
                     let Ok(chunk) = reader.read_chunk(count) else {
                         std::hint::spin_loop();
                         continue;
@@ -433,6 +467,7 @@ fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
         Access::Copy => stream(
             c,
             case.mode,
+            item,
             |item| writer.push(item).is_ok(),
             |seq, out| {
                 reader
@@ -447,6 +482,7 @@ fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
         _ => stream(
             c,
             case.mode,
+            item,
             |item| {
                 let Ok(mut chunk) = writer.write_chunk_uninit(1) else {
                     return false;
@@ -474,12 +510,27 @@ fn run_rtrb(case: &Case, c: &Config) -> Result<ResultRow, String> {
     }
 }
 
+// Fisher-Yates with a reproducible SplitMix64 stream. Each round visits
+// every selected case exactly once, including filtered one-case runs.
+fn shuffle(cases: &mut [Case], state: &mut u64) {
+    for i in (1..cases.len()).rev() {
+        *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = *state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^= z >> 31;
+        cases.swap(i, (z % (i + 1) as u64) as usize);
+    }
+}
+
 fn benchmark() -> Result<(), String> {
     let c = arguments()?;
     println!(
-        "items={} repetitions={} capacity={} segments={} block={} consumer_work={} validate={} cpus={},{}",
+        "items={} warmup={} repetitions={} seed={} capacity={} segments={} block={} consumer_work={} validate={} cpus={},{}",
         c.items,
+        c.warmup,
         c.repetitions,
+        c.seed,
         CAPACITY,
         SEGMENTS,
         BLOCK,
@@ -488,12 +539,22 @@ fn benchmark() -> Result<(), String> {
         c.writer_cpu,
         c.reader_cpu
     );
-    println!("benchmark,run,elapsed_ns,million_items_per_second,ns_per_item,checksum");
-    for case in cases()
-        .into_iter()
-        .filter(|case| c.filter.as_deref().is_none_or(|name| name == case.name))
-    {
-        for rep in 1..=c.repetitions {
+    println!(
+        "benchmark,run,round_position,elapsed_ns,million_items_per_second,ns_per_item,checksum"
+    );
+    let mut cases = cases();
+    cases.retain(|case| c.filter.as_deref().is_none_or(|name| name == case.name));
+    let threaded = cases.iter().any(|case| matches!(case.mode, Mode::Threaded));
+    if threaded && c.writer_cpu == c.reader_cpu {
+        return Err("select distinct CPUs for the writer and reader".into());
+    }
+    #[cfg(target_os = "linux")]
+    check_allowed_cpus(std::iter::once(c.writer_cpu).chain(threaded.then_some(c.reader_cpu)))?;
+    pin_thread(c.writer_cpu)?;
+    let mut state = c.seed;
+    for rep in 1..=c.repetitions {
+        shuffle(&mut cases, &mut state);
+        for (index, case) in cases.iter().enumerate() {
             let row = match case.queue {
                 Queue::Banked => {
                     run_bring!(BankedSpscQueue<Item,CAPACITY,SEGMENTS,BLOCK>, case, &c)
@@ -501,16 +562,18 @@ fn benchmark() -> Result<(), String> {
                 Queue::TwoTier => {
                     run_bring!(TwoTierSpscQueue<Item,CAPACITY,SEGMENTS,BLOCK>, case, &c)
                 }
-                Queue::Rtrb => run_rtrb(&case, &c),
-            }?;
-            if row.reads.corrupt || row.reads.checksum != row.written {
-                return Err(format!("{} payload/order or checksum mismatch", case.name));
+                Queue::Rtrb => run_rtrb(case, &c),
             }
+            .map_err(|error| format!("{}: {error}", case.name))?;
+            row.reads
+                .check(c.warmup..c.warmup + c.items)
+                .map_err(|error| format!("{}: {error}", case.name))?;
             let elapsed = row.elapsed.as_secs_f64();
             println!(
-                "{},{},{},{:.3},{:.3},{}",
+                "{},{},{},{},{:.3},{:.3},{}",
                 case.name,
                 rep,
+                index + 1,
                 row.elapsed.as_nanos(),
                 c.items as f64 / elapsed / 1e6,
                 elapsed * 1e9 / c.items as f64,
@@ -525,5 +588,57 @@ fn main() {
     if let Err(error) = benchmark() {
         eprintln!("{error}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn slot_construction_only_writes_admitted_records() {
+        macro_rules! check {
+            ($queue:ty) => {{
+                let (mut writer, mut reader) = <$queue>::create();
+                let mut words_written = 0;
+                for seq in 0..=2 {
+                    let words = item_words(seq);
+                    let placed = writer.try_emplace(array_from_fn(|index| {
+                        words_written += 1;
+                        words(index)
+                    }));
+                    assert_eq!(placed, seq < 2);
+                }
+                assert_eq!(words_written, 16);
+                assert_eq!(reader.try_pop(), Some(item(0)));
+                assert_eq!(reader.try_pop(), Some(item(1)));
+                assert_eq!(reader.try_pop(), None);
+            }};
+        }
+        check!(BankedSpscQueue<Item, 2>);
+        check!(TwoTierSpscQueue<Item, 2>);
+    }
+
+    #[test]
+    fn each_round_is_a_reproducible_permutation() {
+        fn rounds(mut state: u64) -> Vec<Vec<&'static str>> {
+            let mut selected = cases();
+            (0..3)
+                .map(|_| {
+                    shuffle(&mut selected, &mut state);
+                    selected.iter().map(|case| case.name).collect()
+                })
+                .collect()
+        }
+        let order = rounds(123);
+        assert_eq!(order, rounds(123));
+        assert_ne!(order, rounds(124));
+        assert_ne!(order[0], order[1]);
+        let mut names: Vec<_> = cases().iter().map(|case| case.name).collect();
+        names.sort_unstable();
+        for mut round in order {
+            round.sort_unstable();
+            assert_eq!(round, names);
+        }
     }
 }

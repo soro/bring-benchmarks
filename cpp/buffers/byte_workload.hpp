@@ -13,7 +13,6 @@
 #include <span>
 #include <stdexcept>
 #include <string_view>
-#include <type_traits>
 
 namespace byte_workload
 {
@@ -77,14 +76,12 @@ inline constexpr auto pattern = [] {
 }();
 
 // Keep one compiled writer loop per queue across all reader-padding settings.
-template <bool MarkIterations = false>
 [[gnu::noinline]] void produce(auto &writer, const Trace &sizes, std::uint64_t first, std::uint64_t count)
 {
     for (auto seq = first; seq < first + count; ++seq)
     {
 #if defined(__ELF__) && (defined(__clang__) || defined(__GNUC__))
-        if constexpr (MarkIterations)
-            asm volatile(".local bring_cal_writer_iter_%=\nbring_cal_writer_iter_%=:" : : "r"(seq));
+        asm volatile(".local bring_cal_writer_iter_%=\nbring_cal_writer_iter_%=:" : : "r"(seq));
 #endif
         const auto size = sizes[seq % sizes.size()];
         const auto wire_seq = static_cast<std::uint32_t>(seq); // CLI bounds keep warmup + items below 2^32.
@@ -99,7 +96,7 @@ template <bool MarkIterations = false>
     }
 }
 
-template <bool Validate, bool MarkIterations>
+template <bool Validate>
 [[gnu::always_inline]] inline bool consume_loop(auto &reader, const Trace &sizes, std::uint64_t first,
                                                std::uint64_t count, const auto &pad)
 {
@@ -108,8 +105,7 @@ template <bool Validate, bool MarkIterations>
     for (auto seq = first; seq < first + count; ++seq)
     {
 #if defined(__ELF__) && (defined(__clang__) || defined(__GNUC__))
-        if constexpr (MarkIterations)
-            asm volatile(".local bring_cal_reader_iter_%=\nbring_cal_reader_iter_%=:" : : "r"(seq));
+        asm volatile(".local bring_cal_reader_iter_%=\nbring_cal_reader_iter_%=:" : : "r"(seq));
 #endif
         const auto read = [&](std::span<const std::byte> bytes) noexcept {
             std::uint32_t value;
@@ -126,12 +122,7 @@ template <bool Validate, bool MarkIterations>
                 valid &= value == seq && bytes.size() == size &&
                          std::memcmp(bytes.data() + sizeof(value), pattern.data() + (seq & 255u), size - sizeof(value)) == 0;
             }
-            // Keep the historical SPSC instruction path for its fixed padding.
-            // Its calibration depends on inserting the instructions directly in this callback.
-            if constexpr (MarkIterations)
-                pad(seq, bytes);
-            else
-                reader_padding<std::remove_cvref_t<decltype(pad)>::value>();
+            pad(seq, bytes);
         };
         while (!reader.try_consume(read))
         {
@@ -140,14 +131,11 @@ template <bool Validate, bool MarkIterations>
     return valid && checksum == count * first + count * (count - 1) / 2;
 }
 
-template <bool Validate, unsigned Padding, bool MarkIterations = false>
+template <bool Validate, unsigned Padding>
 [[gnu::noinline]] bool consume(auto &reader, const Trace &sizes, std::uint64_t first, std::uint64_t count)
 {
-    if constexpr (!MarkIterations)
-        return consume_loop<Validate, false>(reader, sizes, first, count, std::integral_constant<unsigned, Padding>{});
-    else
-        return consume_loop<Validate, MarkIterations>(reader, sizes, first, count,
-            [](std::uint64_t, std::span<const std::byte>) noexcept { reader_padding<Padding>(); });
+    return consume_loop<Validate>(reader, sizes, first, count,
+        [](std::uint64_t, std::span<const std::byte>) noexcept { reader_padding<Padding>(); });
 }
 
 } // namespace byte_workload

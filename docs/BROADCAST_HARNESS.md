@@ -1,18 +1,18 @@
 # Broadcast comparison harness
 
 The broadcast executables use one runner in
-`cpp/comparisons/broadcast_harness.hpp`. The SPMC queue and optional
-Disruptor comparison run the workload described below. The Folly/BBQ/SPSC
-executable uses a different workload.
+`cpp/comparisons/broadcast_harness.hpp`. Bring SPMC, optional Disruptor, and the optional
+single-reader Folly and PEX BBQ adapters all use the payload, drain checks,
+placement, and timing described here.
 
 ## Workload and timing
 
 Each Google Benchmark iteration is one complete round, with a fresh queue and a
 fixed message count (default 1,048,576). The writer publishes sequences starting
 at zero. Every 64-byte payload contains eight initialized words: sequence through
-sequence + 7. Every reader consumes every word into a thread-local checksum and
-receives exactly the configured number of messages. Checksums and delivery counts
-are checked after the round. An error invalidates the result.
+sequence + 7. By default each reader sums all eight words. Every reader must
+drain the configured number of messages and produce the sum expected for its
+selected workload. An error invalidates the row.
 
 All subscriptions and thread creation happen before timing starts. Queue
 allocation and initialization occur with the writer pinned. Readers report ready
@@ -63,7 +63,7 @@ The harness records logical IDs; it does not infer topology or classify SMT.
 
 ## Validation and execution
 
-Every broadcast executable has a companion with suffix `_validate`. That build
+Each typed comparison executable has a companion with suffix `_validate`. Its validation build
 additionally checks the sequence and every payload word on every delivery, and
 reports writer retries per publication and reader retries per delivery. These
 checks and counters are compiled out of the normal build. The normal checksum
@@ -105,10 +105,57 @@ BRING_BENCH_CPUS=0,2,4,6,8,10,12,14 \
 
 `BRING_BENCH_MESSAGES` changes messages per round, and
 `BRING_BENCH_TIMEOUT_MS` changes the retry deadline. Both accept integers in
-1..1,000,000,000. Labels record message count, selected CPUs, and checksum versus
-validation mode. Google Benchmark controls rounds and repetitions; it does not
-change the messages within a round. No inter-implementation randomization or
-reader-phase/client-work controls are provided yet.
+1..1,000,000,000. Labels record message count, placement, reader work, validation,
+and padding mode. Google Benchmark controls rounds and repetitions. Inspect
+`error_occurred` in JSON output before using a row, including when the process
+exits successfully.
+
+## Reader work and instruction padding
+
+Set `BRING_BENCH_READER_WORK=minimal` to sum just the sequence word or
+`checksum` to sum the entire payload (default). Both modes use the final sum
+to keep the reads observable. Only the validation executable checks every word
+against its expected value on every delivery.
+
+Use `BRING_BENCH_READER_PADDING` to choose the work after each delivery.
+
+| Value | Work after a successful delivery |
+|---|---|
+| `0` (default) | Ordinary reader loop, no padding dispatch. |
+| `1`–`1024` | Every reader executes the specified number of NOPs and the jump into the NOP sequence. A fixed NOP count is a workload control. |
+| `writer+1` | In the timed executable, calibrate each reader for the selected adapter, queue geometry, reader work, fan-out, and CPU placement. |
+
+For example, run the same multi-reader case with `minimal` and
+`BRING_BENCH_READER_PADDING=0`, then with `writer+1`. Each executable
+selects its own padding. The writer-only rows have no reader work to match.
+
+Typed `writer+1` targets **mean user-mode retired instructions per successful
+loop iteration**. Before timing, the running binary opens a Linux hardware
+counter on each selected worker CPU in turn. A lap publishes one record per
+physical ring slot. The calibration uses one queue for all 27 laps. It warms
+up for two laps so every slot has been both filled and reused. It then measures
+five laps with the bare reader and five with the zero-NOP dispatch path to
+select a whole number of NOPs for each reader. Three fresh five-lap windows
+verify the selection. Each must put every reader within 0.25 instructions of
+that window's writer mean plus one.
+
+Within each window, the producer fills a bounded burst and every subscriber
+drains it before the next fill. The three verification windows use different
+burst lengths to vary where those fills end relative to queue boundaries. Each
+worker calls the same compiled loop used for timing. Its mean is the sum of
+retired instructions across bursts divided by the number of records in the
+window. A retry, missing counter, unreachable target, or failed verification
+marks the case as an error. Explicit numeric padding runs without hardware
+counters.
+
+The JSON counters include the ring size, warmup writes, writes per window and
+verification window count, along with the verified writer and reader means,
+the maximum absolute error for each reader, and the NOP count and dispatch
+choice for each reader. These counts include payload work, loop overhead, and periodic queue
+maintenance in the calibration windows. Threaded retries, live producer/reader
+spacing and coherence stalls can change the paths taken during throughput
+measurement. This typed window-average calibration and the byte comparison's
+per-trace-phase calibration answer different questions.
 
 ## Queue configurations and comparison limits
 

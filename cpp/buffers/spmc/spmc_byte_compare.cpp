@@ -27,15 +27,6 @@
 #include <utility>
 #include <vector>
 
-extern "C" [[gnu::noinline, gnu::used]] void bring_calibration_marker(unsigned phase)
-{
-#if defined(__GNUC__) || defined(__clang__)
-    asm volatile("" : : "r"(phase) : "memory");
-#else
-    (void)phase;
-#endif
-}
-
 namespace
 {
 using broadcast_bench::Clock;
@@ -73,7 +64,7 @@ bool uses_inline_small_padding(const Config &c)
 template <bool Validate, class Reader>
 auto inline_small_kernel(const Config &c)
 {
-    using Kernel = decltype(&byte_workload::consume<Validate, 0, true, Reader>);
+    using Kernel = decltype(&byte_workload::consume<Validate, 0, Reader>);
     using TwoSegments = bring::InlineHeaderSpmcByteRing<capacity, 2>::Reader;
     using FourSegments = bring::InlineHeaderSpmcByteRing<capacity, 4>::Reader;
     if constexpr (std::is_same_v<Reader, TwoSegments> || std::is_same_v<Reader, FourSegments>)
@@ -247,9 +238,9 @@ Sample measure(const Config &c, const Trace &sizes, auto &writer, auto &readers)
                 // Each thread keeps its mutable cursor on its own stack.
                 auto reader = std::move(readers[i]);
                 auto run = [&]<unsigned Padding>() {
-                    const bool warm_valid = byte_workload::consume<Validate, Padding, true>(reader, sizes, 0, c.warmup);
+                    const bool warm_valid = byte_workload::consume<Validate, Padding>(reader, sizes, 0, c.warmup);
                     warm_done.arrive_and_wait();
-                    const bool valid = byte_workload::consume<Validate, Padding, true>(reader, sizes, c.warmup, c.items);
+                    const bool valid = byte_workload::consume<Validate, Padding>(reader, sizes, c.warmup, c.items);
                     result.finish = Clock::now();
                     result.valid = warm_valid && valid;
                 };
@@ -296,9 +287,9 @@ Sample measure(const Config &c, const Trace &sizes, auto &writer, auto &readers)
         throw;
     }
     start_warmup.count_down();
-    byte_workload::produce<true>(writer, sizes, 0, c.warmup);
+    byte_workload::produce(writer, sizes, 0, c.warmup);
     warm_done.arrive_and_wait();
-    byte_workload::produce<true>(writer, sizes, c.warmup, c.items);
+    byte_workload::produce(writer, sizes, c.warmup, c.items);
     auto finish = Clock::now();
     all_finished.arrive_and_wait();
     bool valid = true;
@@ -322,7 +313,7 @@ void report_padding(const Config &c)
         std::cout << "null";
     else
         std::cout << c.reader_padding;
-    std::cout << ",\"reader_padding_mode\":\"" << (c.writer_plus_one ? "writer+1" : "fixed") << '"';
+    std::cout << ",\"reader_padding_mode\":\"" << (c.schedule ? "schedule" : "fixed") << '"';
     if (c.schedule)
     {
         if (uses_inline_small_padding(c))

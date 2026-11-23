@@ -23,7 +23,7 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 function(bring_record_provenance target)
   add_custom_command(TARGET ${target} POST_BUILD
     COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/cpp/provenance.py"
-      --binary "$<TARGET_FILE:${target}>" --bring-source "${BRING_SOURCE_DIR}"
+      --binary "$<TARGET_FILE:${target}>" --bring-source "${BRING_SOURCE_DIR}" ${ARGN}
     COMMENT "Recording build inputs for ${target}"
     VERBATIM)
 endfunction()
