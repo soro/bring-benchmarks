@@ -1,5 +1,7 @@
 # Benchmark measurements
 
+The [banked broadcast comparison](2026-11-24-banked-broadcast/README.md) compares Bring's two-tier baseline, banked coarse with global fine, fully banked pairs, and likewise/BBQ across sixteen one-reader workloads, including useful digest work and literal pacing.
+
 These runs describe the binaries and hardware recorded with each experiment. Use the [benchmark instructions](../../README.md) to measure the current checkout. Reader padding varies by experiment. A fixed number of NOPs and padding calibrated to each implementation's writer answer different questions.
 
 | Workload | Measurements |
