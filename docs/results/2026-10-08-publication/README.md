@@ -18,8 +18,9 @@ planning later measurements under controlled conditions.
   50M items. Dynamic instruction counts include the harness, warmup, and startup;
   cycle/time results have the same interference limitation as the other runs.
 
-Each run has a full environment record, summary/spread, paired timing ratios,
-and gzip-compressed raw JSON lines with the exact per-trial commands. There are
+Each timing and validation run has an environment record and gzip-compressed
+raw JSON lines with the exact per-trial commands. Commit `01d606f` also
+contains the derived CSV summaries and paired timing ratios. There are
 1,908 primary timing trials, plus 351 validation trials. Every transfer passed
 its checksum check; aggregate checksums do not prove ordering. Ordering and all
 payload words are checked in the validation executable and the correctness suite.

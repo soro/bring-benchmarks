@@ -1,4 +1,4 @@
-# bring-bench
+# bring-benchmarks
 
 Comparative workloads for Bring's typed queues and variable-length byte buffers.
 Both languages use the Bring commit selected by the `deps/bring` submodule.
